@@ -1,0 +1,1 @@
+importScripts('./bg-engine.js');onmessage=e=>postMessage(rankBG(e.data.pos,e.data.level)[0]?.seq||[])

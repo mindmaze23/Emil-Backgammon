@@ -122,13 +122,53 @@ function sound(){
 }
 function best(l){const m=search(c,b,t,l);return chess?moves.find(x=>x.from===m.from&&x.to===m.to&&x.promotion===m.promotion):m}
 function notation(m){return m.path.map(sq).join(' → ')}
-function hint(){let m=best(4);selected=m.path[0];path=[selected];mark=m.path.slice(1);$('note').textContent='הצעה: ‎'+notation(m)+(m.promotion?' · הכתרה למלכה':'');paint()}
+function reason(m){
+ const dest=m.path.at(-1);
+ if(!chess){
+  let why=[];
+  if(m.taken.length)why.push(m.taken.length>1?'אכילה של '+m.taken.length+' כלים ברצף':'אכילת חובה');
+  if(Math.abs(b[m.path[0]])===1&&(dest<8||dest>=56))why.push('הכלי הופך למלך');
+  const replies=checkers(applyD(b,m),-t);
+  if(!replies.length)why.push('ליריב לא נשאר מהלך');
+  else if(replies.some(x=>x.taken.includes(dest)))why.push('היריב יוכל לאכול את הכלי בתור הבא');
+  else why.push('היריב לא יכול לאכול את הכלי מיד');
+  return why.join(' · ')
+ }
+ const names={p:'רגלי',n:'פרש',b:'רץ',r:'צריח',q:'מלכה',k:'מלך'};
+ const move=c.move(m);
+ if(!move)return '';
+ try{
+  if(c.in_checkmate())return 'שח ומט במהלך אחד';
+  if(c.in_draw())return 'העמדה מסתיימת בתיקו';
+  const why=[];
+  if(move.flags.includes('k')||move.flags.includes('q'))why.push('הצרחה מפתחת את הצריח ומרחיקה את המלך מהמרכז');
+  if(move.captured)why.push('לקיחת '+names[move.captured]);
+  if(move.promotion)why.push('הכתרה לכלי מסוג '+names[move.promotion]);
+  if(c.in_check())why.push('שח מחייב את היריב להגיב');
+  const threats=c.fast.list().filter(x=>x.captured).sort((x,y)=>value[y.captured]-value[x.captured]);
+  if(threats.length){
+   const x=threats[0];
+   why.push('היריב יכול לקחת '+names[x.captured]+' באמצעות ‎'+c.fast.square(x.from)+' → '+c.fast.square(x.to))
+  }
+  if(!why.length){
+   const center=i=>Math.abs(i%8-3.5)+Math.abs((i>>3)-3.5);
+   why.push(center(dest)<center(m.path[0])?'הכלי מתקרב למרכז הלוח':'ליריב אין הכאה מיידית')
+  }
+  return why.join(' · ')
+ }finally{c.undo()}
+}
+function hint(){let m=best(6);selected=m.path[0];path=[selected];mark=m.path.slice(1);$('note').textContent='הצעה: ‎'+notation(m)+' · '+reason(m);paint()}
 function play(m){
- const advice=$('coach').checked&&!cpuTurn()?best(3):null;
+ const advice=$('coach').checked&&!cpuTurn()?best(6):null;
+ const feedback=advice?((notation(advice)===notation(m)&&advice.promotion===m.promotion?'גם המאמן בחר כך':'המאמן מציע ‎'+notation(advice))+' · '+reason(advice)):'';
  const from=m.path[0],to=m.path.at(-1),before=$('board').children[rev?63-from:from].getBoundingClientRect();
  if(chess){if(!c.move(m))return}else{m.king=Math.abs(b[from])===2;b=applyD(b,m)}
  sound();state.log.push(m);t=-t;update(true);
- if(!over&&advice&&notation(m)!==notation(advice))$('note').textContent='המאמן מציע גם ‎'+notation(advice);
+ if(!over&&advice){
+  const reply=chess?c.fast.list().filter(x=>x.captured).sort((x,y)=>value[y.captured]-value[x.captured])[0]:null;
+  const warn=chess?(reply?'אחרי המהלך שלך היריב יכול להכות ב־'+c.fast.square(reply.to)+'. ':''):(moves.some(x=>x.taken.includes(to))?'הכלי שהזזת חשוף לאכילה. ':'');
+  $('note').textContent=(notation(m)===notation(advice)?'':warn)+feedback;
+ }
  if(mode===2&&state.log.length===1&&!over){
  let solved=chess?[false,!!m.promotion,m.to==='c7',m.to==='g1'][state.lesson]:[false,to<8,false,m.taken.length===2][state.lesson];
  $('note').textContent=solved?'מצוין! התרגיל נפתר. אפשר לבחור תרגיל נוסף.':'נסו שוב בעזרת חזרה או המשיכו לשחק.'
@@ -139,7 +179,23 @@ function play(m){
 function computer(){
  if(!cpuTurn()||busy)return;
  busy=true;paint();const id=++serial;
- setTimeout(()=>{if(id!==serial)return;const m=best(+$('level').value);busy=false;play(m)},400)
+ const level=+$('level').value;
+ let worker,finished=false;
+ const finish=result=>{
+  if(finished)return;finished=true;worker?.terminate();
+  if(id!==serial)return;
+  const m=result?(chess?moves.find(x=>x.from===result.from&&x.to===result.to&&x.promotion===result.promotion):result):null;
+  busy=false;play(m||best(Math.min(6,level)));
+ };
+ setTimeout(()=>{
+  if(id!==serial)return;
+  try{
+   worker=new Worker('./think.js');
+   worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish();
+   worker.postMessage({fen:c?.fen(),historyMoves:state.log.slice(-8),board:b,turn:t,level});
+   setTimeout(()=>finish(),4500)
+  }catch{finish()}
+ },400)
 }
 function undo(){
  if(path.length<2){state.log.pop();if(mode!==1&&state.log.length%2)state.log.pop()}
