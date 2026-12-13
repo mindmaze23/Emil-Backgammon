@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 218" role="img" aria-label="אמיל מחייך">
+<g stroke="#402934" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#efa17d" d="M36 116C-4 88 7 169 40 158M164 116C204 88 193 169 160 158"/>
+<path fill="#f1ae85" d="M29 92Q25 28 100 26T171 92L164 148Q159 181 124 201Q100 214 76 201Q41 181 36 148Z"/>
+<path fill="#ffd1a1" stroke="none" d="M35 91Q38 33 100 33T166 94L159 148Q152 179 120 194Q88 205 60 176Q44 160 35 91"/>
+<path fill="#f5c451" d="M29 115Q12 54 44 36L36 29L57 28Q68 8 105 14L96 6Q181 9 174 100L169 118L159 78L148 59L153 73Q124 67 101 46L114 66Q95 62 73 39Q62 63 42 75Z"/>
+<path fill="#fff09a" stroke="none" d="M48 43Q65 15 108 21Q144 25 154 57Q117 26 91 27L101 34Q71 22 48 43"/>
+<path fill="none" stroke="#a86e27" stroke-width="6" d="M48 89Q61 80 76 86M124 86Q139 80 152 89"/>
+<g fill="#f59178" stroke="none"><ellipse cx="55" cy="144" rx="15" ry="7"/><ellipse cx="145" cy="144" rx="15" ry="7"/></g>
+<path fill="none" stroke="#c47356" stroke-width="4" d="M99 129Q88 143 105 140"/>
+<g fill="#fff" fill-opacity=".16" stroke="#48505c"><circle cx="61" cy="116" r="32"/><circle cx="139" cy="116" r="32"/><path fill="none" d="M93 112Q100 105 107 112M29 111L19 114M171 111L181 114"/></g>
+<g fill="#392735" stroke="none"><ellipse cx="65" cy="116" rx="9" ry="12"/><ellipse cx="135" cy="116" rx="9" ry="12"/></g>
+<g fill="white" stroke="white" stroke-width="3"><circle cx="62" cy="112" r="2"/><circle cx="132" cy="112" r="2"/><path fill="none" d="M38 109Q41 99 50 96M116 109Q119 99 128 96"/></g>
+<path fill="#612739" d="M72 155Q100 161 128 155Q100 202 72 155Z"/>
+<path fill="#fffaf1" stroke="none" d="M78 159Q100 163 122 159L116 166Q100 170 84 166Z"/>
+<path stroke="#f48686" stroke-width="4" d="M94 175Q100 172 106 175"/>
+</g></svg>
