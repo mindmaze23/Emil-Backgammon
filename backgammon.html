@@ -108,9 +108,9 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 <path fill="#fffaf1" stroke="none" d="M78 159Q100 163 122 159L116 166Q100 170 84 166Z"/>
 <path stroke="#f48686" stroke-width="4" d="M94 175Q100 172 106 175"/>
 </g></svg>
-<a href="./" style="color:inherit;text-decoration:none">שש־בש של אמיל</a></h1><nav><button onclick="resumeGame('ai')">שחקן אחד</button><button onclick="resumeGame('two')">שני שחקנים</button><button onclick="resumeGame('train')">אימון מצבים</button><button onclick="quiz()">סטטיסטיקה</button></nav></header><section id="game"><div class="settings"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option></select></label> <label><input type="checkbox" id="coach"> מאמן</label> <label><input type="checkbox" id="sound" checked> צליל</label><button id="fresh" onclick="if(confirm('להתחיל סיבוב חדש?'))start(mode)">משחק חדש</button>
+<a href="./" style="color:inherit;text-decoration:none">שש־בש של <span id="activePlayer">אמיל</span></a></h1><nav><button onclick="resumeGame('ai')">שחקן אחד</button><button onclick="resumeGame('two')">שני שחקנים</button><button onclick="resumeGame('train')">אימון מצבים</button><button onclick="quiz()">סטטיסטיקה</button></nav></header><section id="game"><div class="settings"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option></select></label> <label><input type="checkbox" id="coach"> מאמן</label> <label><input type="checkbox" id="sound" checked> צליל</label><button id="fresh" onclick="if(confirm('להתחיל סיבוב חדש?'))start(mode)">משחק חדש</button>
 </div><div class="info"><div id="total" style="color:#ffe0a5;font-weight:bold;margin:10px auto"></div>
-<div id="status"></div><div id="dice"></div></div><div id="board"></div><div class="controls"><button id="next" hidden onclick="start(mode)">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><button id="flip" onclick="flipHome()"></button><p id="score"></p><button id="reset" onclick="resetScore()">איפוס ניקוד</button></footer><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><script src="./bg-engine.js"></script><script>
+<div id="status"></div><div id="dice"></div></div><div id="board"></div><div class="controls"><button id="next" hidden onclick="start(mode)">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><button id="flip" onclick="flipHome()"></button><p id="score"></p><button id="reset" onclick="resetScore()">איפוס ניקוד</button></footer><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><script src="profiles.js"></script><script>document.getElementById("activePlayer").textContent=player.label;document.title="שש־בש של "+player.label;</script><script src="./bg-engine.js"></script><script>
 const $=id=>document.getElementById(id);let s,mode='ai',sel=null,history=[],timer=0,epoch=0;const clone=x=>JSON.parse(JSON.stringify(x));const rnd=()=>1+Math.floor(Math.random()*6);let ctx;
 function sound(dice){
  if(!$('sound').checked)return;
@@ -132,8 +132,8 @@ function sound(dice){
  }catch{}
 }
 const scores={ai:[0,0],two:[0,0],train:[0,0]};
-try{for(const key in scores){const x=JSON.parse(localStorage.getItem('emil.score.'+key));if(Array.isArray(x)&&x.length===2&&x.every(n=>Number.isSafeInteger(n)&&n>=0))scores[key]=x}}catch{}
-function saveScore(){try{localStorage.setItem('emil.score.'+mode,JSON.stringify(scores[mode]))}catch{}}
+try{for(const key in scores){const x=JSON.parse(playerData.getItem('emil.score.'+key));if(Array.isArray(x)&&x.length===2&&x.every(n=>Number.isSafeInteger(n)&&n>=0))scores[key]=x}}catch{}
+function saveScore(){try{playerData.setItem('emil.score.'+mode,JSON.stringify(scores[mode]))}catch{}}
 function resetScore(){if(confirm('לאפס את הניקוד במצב המשחק הנוכחי?')){scores[mode]=[0,0];saveScore();draw()}}
 function points(n){
  const loser=1-n.win,home=n.win===0?0:18;
@@ -152,9 +152,9 @@ function adviceBG(){
 let planned=[];
 function persist(){
  try{
- localStorage.setItem('emil.v4.'+mode,JSON.stringify({s,undo:history.slice(-24)}));
- localStorage.setItem('emil.last',mode);
- localStorage.setItem('emil.prefs',JSON.stringify([$('level').value,$('sound').checked,$('coach').checked]));
+ playerData.setItem('emil.v4.'+mode,JSON.stringify({s,undo:history.slice(-24)}));
+ playerData.setItem('emil.last',mode);
+ playerData.setItem('emil.prefs',JSON.stringify([$('level').value,$('sound').checked,$('coach').checked]));
  }catch{}
 }
 let waiting=false,throwing=false;
@@ -194,7 +194,7 @@ function toss(){
 function resumeGame(m){planned=[];
  waiting=throwing=false;
  let data;
- try{data=JSON.parse(localStorage.getItem('emil.v4.'+m))}catch{}
+ try{data=JSON.parse(playerData.getItem('emil.v4.'+m))}catch{}
  if(!data?.s?.p||data.s.p.length!==24)return start(m);
  clearTimeout(timer);epoch++;mode=m;s=data.s;history=data.undo||[];sel=null;
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';draw();
@@ -206,12 +206,12 @@ function resumeGame(m){planned=[];
 function boot(){
  let m='ai';
  try{
- m=localStorage.getItem('emil.last')||'ai';
- $('help').checked=localStorage.getItem('emil.help')!=='off';let prefs=JSON.parse(localStorage.getItem('emil.prefs'));
+ m=playerData.getItem('emil.last')||'ai';
+ $('help').checked=playerData.getItem('emil.help')!=='off';let prefs=JSON.parse(playerData.getItem('emil.prefs'));
  if(prefs)[$('level').value,$('sound').checked,$('coach').checked]=prefs;
  }catch{}
  for(let id of ['level','sound','coach'])$(id).onchange=persist;
- $('help').onchange=()=>{try{localStorage.setItem('emil.help',$('help').checked?'on':'off')}catch{}draw()};
+ $('help').onchange=()=>{try{playerData.setItem('emil.help',$('help').checked?'on':'off')}catch{}draw()};
  resumeGame(m);
 }
 function center(i){
@@ -272,10 +272,10 @@ function pick(i){if(throwing)return;if(s.win!==null)return;if(!s.rolled||isAI()|
  board.style.setProperty('--disc',Math.max(1,d)+'px');
 }
 let homeRight=false;
-try{homeRight=localStorage.getItem('emil.home')==='right'}catch{}
+try{homeRight=playerData.getItem('emil.home')==='right'}catch{}
 function flipHome(){
  homeRight=!homeRight;
- try{localStorage.setItem('emil.home',homeRight?'right':'left')}catch{}
+ try{playerData.setItem('emil.home',homeRight?'right':'left')}catch{}
  draw();
 }
 function draw(){
@@ -304,7 +304,7 @@ let a=s.rolled&&s.win===null?legal():[];let board=$('board');board.innerHTML='';
  const b=document.createElement('button');b.textContent='סיבוב נוסף';b.onclick=()=>start(mode);v.append(b);board.append(v);
  }
  if(typeof document.querySelectorAll==='function')document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===['ai','two','train'].indexOf(mode)));
-}const qs=[['מה הסיכוי להטיל לפחות שש אחת?',['1/6','11/36','1/3'],1,'11 מתוך 36: שש בקובייה הראשונה או השנייה, בלי לספור דאבל שש פעמיים.'],['מה הסיכוי לדאבל?',['1/6','1/12','1/36'],0,'6 מתוך 36 תוצאות אפשריות.'],['מה הסיכוי לסכום 7?',['1/12','1/6','1/9'],1,'שישה זוגות מתוך 36 נותנים סכום 7.'],['מה הסיכוי לסכום 2?',['1/6','1/18','1/36'],2,'רק 1 ו־1.'],['מה הסיכוי שלפחות קובייה אחת תראה 1 או 2?',['5/9','1/3','2/3'],0,'המשלים: שתי קוביות מתוך 3–6, כלומר 16/36. לכן 20/36.'],['מה הסיכוי לקבל בדיוק דאבל 6?',['1/6','1/36','1/12'],1,'תוצאה אחת מתוך 36.']];let qi=0,correct=0;function quiz(){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3));clearTimeout(timer);epoch++;$('game').hidden=true;$('quiz').hidden=false;qi=0;correct=0;question();}function question(){let el=$('quiz');if(qi===qs.length){el.innerHTML='<h2>סיימת: '+correct+' מתוך '+qs.length+'</h2><button onclick="quiz()">שוב</button>';try{localStorage.setItem('quizBest',Math.max(correct,+localStorage.getItem('quizBest')||0));}catch{}return;}let q=qs[qi];el.innerHTML='<h2>שאלה '+(qi+1)+' / '+qs.length+'</h2><p>'+q[0]+'</p>';q[1].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(i===q[2])correct++;el.querySelectorAll('button').forEach(b=>b.disabled=true);let p=document.createElement('p');p.textContent=(i===q[2]?'נכון! ':'לא הפעם. ')+q[3];el.append(p);let next=document.createElement('button');next.textContent='הבא';next.onclick=()=>{qi++;question()};el.append(next);};el.append(b);});}boot();
+}const qs=[['מה הסיכוי להטיל לפחות שש אחת?',['1/6','11/36','1/3'],1,'11 מתוך 36: שש בקובייה הראשונה או השנייה, בלי לספור דאבל שש פעמיים.'],['מה הסיכוי לדאבל?',['1/6','1/12','1/36'],0,'6 מתוך 36 תוצאות אפשריות.'],['מה הסיכוי לסכום 7?',['1/12','1/6','1/9'],1,'שישה זוגות מתוך 36 נותנים סכום 7.'],['מה הסיכוי לסכום 2?',['1/6','1/18','1/36'],2,'רק 1 ו־1.'],['מה הסיכוי שלפחות קובייה אחת תראה 1 או 2?',['5/9','1/3','2/3'],0,'המשלים: שתי קוביות מתוך 3–6, כלומר 16/36. לכן 20/36.'],['מה הסיכוי לקבל בדיוק דאבל 6?',['1/6','1/36','1/12'],1,'תוצאה אחת מתוך 36.']];let qi=0,correct=0;function quiz(){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3));clearTimeout(timer);epoch++;$('game').hidden=true;$('quiz').hidden=false;qi=0;correct=0;question();}function question(){let el=$('quiz');if(qi===qs.length){el.innerHTML='<h2>סיימת: '+correct+' מתוך '+qs.length+'</h2><button onclick="quiz()">שוב</button>';try{playerData.setItem('quizBest',Math.max(correct,+playerData.getItem('quizBest')||0));}catch{}return;}let q=qs[qi];el.innerHTML='<h2>שאלה '+(qi+1)+' / '+qs.length+'</h2><p>'+q[0]+'</p>';q[1].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(i===q[2])correct++;el.querySelectorAll('button').forEach(b=>b.disabled=true);let p=document.createElement('p');p.textContent=(i===q[2]?'נכון! ':'לא הפעם. ')+q[3];el.append(p);let next=document.createElement('button');next.textContent='הבא';next.onclick=()=>{qi++;question()};el.append(next);};el.append(b);});}boot();
 if(location.protocol==='https:'&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('fresh').title='מוכן למשחק ללא אינטרנט';$('note').textContent='המשחק מוכן גם ללא אינטרנט ✓'}).catch(()=>{$('note').textContent='שמירה לשימוש ללא אינטרנט נכשלה'});
 }

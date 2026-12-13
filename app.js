@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id), put=(k,v)=>{try{localStorage.setItem('club.'+k,JSON.stringify(v))}catch{}},get=(k,d)=>{try{return JSON.parse(localStorage.getItem('club.'+k))??d}catch{return d}};
+const $=id=>document.getElementById(id), put=(k,v)=>{try{playerData.setItem('club.'+k,JSON.stringify(v))}catch{}},get=(k,d)=>{try{return JSON.parse(playerData.getItem('club.'+k))??d}catch{return d}};
 const lessons=[
  ['מט במהלך אחד','נסו לסגור את השורה האחרונה עם הצריח.','6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1'],
  ['הכתרה','הביאו את הרגלי לשורה האחרונה ובחרו כלי.','7k/P7/8/8/8/8/8/4K3 w - - 0 1'],
@@ -37,7 +37,7 @@ function route(){
  serial++;busy=false;$('pop').close();
  let hash=location.hash,home=!['#chess','#draughts'].includes(hash);
  $('lobby').hidden=!home;$('play').hidden=home;if(home)return;
- chess=hash==='#chess';$('title').textContent=(chess?'שחמט':'דמקה')+' של אמיל';
+ chess=hash==='#chess';$('title').textContent=(chess?'שחמט':'דמקה')+' של '+player.label;
  enter(get(hash,0),true)
 }
 function enter(n,restore=false){
