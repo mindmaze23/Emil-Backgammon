@@ -91,6 +91,7 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 @media(max-width:520px){.settings,.prefs{flex-wrap:wrap;gap:4px;font-size:12px;height:auto}#level{font-size:12px;min-width:89px}.settings label{gap:1px}.settings input{margin:1px}}
 @media(max-width:380px){.settings,.prefs{font-size:11px}#fresh{padding:0 2px}}
 #note{overflow:auto;max-height:56px}
+.auto-pref{font-size:12px;flex:none}.auto-pref label{display:inline-flex;align-items:center;min-height:26px;cursor:pointer}
 </style><main><header><h1><a href="./" style="color:#ffd69b;text-decoration:none;font-size:20px" aria-label="כל המשחקים">⌂ </a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 218" role="img" aria-label="אמיל מחייך">
 <g stroke="#402934" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path fill="#efa17d" d="M36 116C-4 88 7 169 40 158M164 116C204 88 193 169 160 158"/>
@@ -110,7 +111,7 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 </g></svg>
 <a href="./" style="color:inherit;text-decoration:none">שש־בש של <span id="activePlayer">אמיל</span></a></h1><nav><button onclick="resumeGame('ai')">שחקן אחד</button><button onclick="resumeGame('two')">שני שחקנים</button><button onclick="resumeGame('train')">אימון מצבים</button><button onclick="quiz()">סטטיסטיקה</button></nav></header><section id="game"><div class="settings"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option></select></label> <label><input type="checkbox" id="coach"> מאמן</label> <label><input type="checkbox" id="sound" checked> צליל</label><button id="fresh" onclick="if(confirm('להתחיל סיבוב חדש?'))start(mode)">משחק חדש</button>
 </div><div class="info"><div id="total" style="color:#ffe0a5;font-weight:bold;margin:10px auto"></div>
-<div id="status"></div><div id="dice"></div></div><div id="board"></div><div class="controls"><button id="next" hidden onclick="start(mode)">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><button id="flip" onclick="flipHome()"></button><p id="score"></p><button id="reset" onclick="resetScore()">איפוס ניקוד</button></footer><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><script src="profiles.js"></script><script>document.getElementById("activePlayer").textContent=player.label;document.title="שש־בש של "+player.label;</script><script src="./bg-engine.js"></script><script>
+<div id="status"></div><div id="dice"></div></div><div id="board"></div><div class="controls"><button id="next" hidden onclick="start(mode)">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><button id="flip" onclick="flipHome()"></button><p id="score"></p><button id="reset" onclick="resetScore()">איפוס ניקוד</button></footer><div class="auto-pref"><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><script src="profiles.js"></script><script>document.getElementById("activePlayer").textContent=player.label;document.title="שש־בש של "+player.label;</script><script src="./bg-engine.js"></script><script>
 const $=id=>document.getElementById(id);let s,mode='ai',sel=null,history=[],timer=0,epoch=0;const clone=x=>JSON.parse(JSON.stringify(x));const rnd=()=>1+Math.floor(Math.random()*6);let ctx;
 function sound(dice){
  if(!$('sound').checked)return;
@@ -199,7 +200,7 @@ function resumeGame(m){planned=[];
  clearTimeout(timer);epoch++;mode=m;s=data.s;history=data.undo||[];sel=null;
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';draw();
  if(s.win!==null)return;
- if(isAI()&&s.rolled&&s.d.length){waiting=true;draw()}
+ if(isAI()&&s.rolled&&s.d.length){waiting=!$('autoComputer').checked;draw();if(!waiting)ai()}
  else if(s.rolled&&!legal().length)later(end,450);
  else if(isAI())later(roll,1200);
 }
@@ -207,11 +208,17 @@ function boot(){
  let m='ai';
  try{
  m=playerData.getItem('emil.last')||'ai';
+ $('autoComputer').checked=playerData.getItem('emil.autoComputer')==='on';
  $('help').checked=playerData.getItem('emil.help')!=='off';let prefs=JSON.parse(playerData.getItem('emil.prefs'));
  if(prefs)[$('level').value,$('sound').checked,$('coach').checked]=prefs;
  }catch{}
  for(let id of ['level','sound','coach'])$(id).onchange=persist;
  $('help').onchange=()=>{try{playerData.setItem('emil.help',$('help').checked?'on':'off')}catch{}draw()};
+ $('autoComputer').onchange=()=>{
+  try{playerData.setItem('emil.autoComputer',$('autoComputer').checked?'on':'off')}catch{}
+  if($('autoComputer').checked&&waiting&&!throwing&&isAI()&&s.win===null)action();
+  else draw()
+ };
  resumeGame(m);
 }
 function center(i){
@@ -234,8 +241,9 @@ function motion(){return !!$('dice').animate&&!window.matchMedia('(prefers-reduc
 function start(m){planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;s=initial();history=[];sel=null;$('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train'){s.p=Array(24).fill(0);s.p[5]=4;s.p[3]=3;s.p[1]=3;s.p[0]=2;s.p[7]=1;s.p[10]=2;s.p[18]=-5;s.p[20]=-4;s.p[22]=-3;s.p[23]=-3;s.d=[6,3];s.rolled=true;$('note').textContent='תרגיל: נסה להכניס את הכלים הביתה בלי להשאיר כלים חשופים.';}draw();}function roll(){if(s.rolled||s.win!==null)return;sound(true);history.push(clone(s));let a=rnd(),b=rnd();s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();throwing=true;waiting=false;
  if(!isAI())$('note').textContent='';draw();
  later(()=>{
-  throwing=false;waiting=isAI();draw();
-  if(!isAI()&&!legal().length)later(end,1100);
+  throwing=false;waiting=isAI()&&!$('autoComputer').checked;draw();
+  if(isAI()){if(!waiting)ai()}
+  else if(!legal().length)later(end,1100);
  },motion()?990:320);
 }
 function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e===epoch)fn()},ms);}function isAI(){return mode!=='two'&&s.t===1;}function end(){waiting=throwing=false;if(s.win!==null)return;s.t=1-s.t;s.d=[];s.rolled=false;sel=null;draw();if(isAI())later(roll,1200);}function play(m){history.push(clone(s));let best=$('coach').checked&&!isAI()?adviceBG():null;const origin=motion()?center(m.a):null,t=s.t;sound(false);s=apply(s,m);sel=null;if(best){
@@ -282,7 +290,7 @@ function draw(){
  $('flip').textContent=homeRight?'⇄ בית לשמאל':'⇄ בית לימין';
  $('flip').title=homeRight?'הבית כעת מימין':'הבית כעת משמאל';
 let a=s.rolled&&s.win===null?legal():[];let board=$('board');board.innerHTML='';for(let row of [0,1])for(let j=0;j<13;j++){if(j===6){let el=document.createElement('div');el.className='bar';el.textContent='בר';board.append(el);continue;}let k=j>6?j-1:j;if(homeRight)k=11-k;let i=row===0?23-k:k;let el=document.createElement('div');el.className='pt '+(i%2?'dark ':'')+(row?'bottom':'')+(sel===i?' selected':'')+($('help').checked&&a.some(m=>m.a===sel&&m.b===i)?' legal':'');el.setAttribute('data-index',i);el.onclick=()=>pick(i);let num=document.createElement('span');num.className='num';num.textContent=i+1;el.append(num);let n=s.p[i];for(let z=0;z<Math.min(5,Math.abs(n));z++){let p=document.createElement('div');p.className='piece '+(n>0?'white':'black');if(z===4&&Math.abs(n)>5)p.textContent=Math.abs(n)-4;el.append(p);}board.append(el);}$('status').textContent=s.win!==null?(s.win===0?'הלבן ניצח!':'השחור ניצח!'):'תור '+(s.t===0?'לבן':'שחור')+(s.rolled&&!a.length?' — אין מהלך חוקי':'');const done=s.win!==null;
- $('next').hidden=!done;$('roll').hidden=done;
+ $('next').hidden=!done;$('roll').hidden=done||(isAI()&&$('autoComputer').checked);
  $('reset').hidden=mode==='train'||!scores[mode].some(Boolean);
  $('total').textContent=mode==='train'?'אימון ללא ניקוד':('לבן '+scores[mode][0]+'  ·  '+(mode==='ai'?'מחשב':'שחור')+' '+scores[mode][1]);
  if(done){const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}

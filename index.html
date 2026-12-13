@@ -21,6 +21,8 @@ header,nav,.line,.actions,.prefs{display:flex;align-items:center;justify-content
 @media(max-width:520px){.settings,.prefs{flex-wrap:wrap;gap:4px;font-size:12px;height:auto}#level{font-size:12px;min-width:89px}.settings label{gap:1px}.settings input{margin:1px}}
 @media(max-width:380px){.settings,.prefs{font-size:11px}#fresh{padding:0 2px}}
 #note{overflow:auto;max-height:56px}
+.auto-pref{font-size:12px;flex:none}.auto-pref label{display:inline-flex;align-items:center;min-height:26px;cursor:pointer}
+@media(max-height:500px) and (orientation:landscape){#play{grid-template-rows:auto auto auto auto 1fr auto}#well{grid-row:1/7}}
 #profiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #profiles button{min-width:108px;font-size:17px;padding:10px 18px;border-radius:24px}
 #profiles button[aria-pressed=true]{background:#f5c784;color:#251d18;border-color:#ffe5af}
@@ -32,6 +34,6 @@ header,nav,.line,.actions,.prefs{display:flex;align-items:center;justify-content
 <div class="prefs"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option></select></label><label><input id="help" type="checkbox" checked>סימון צעדים</label><label><input type="checkbox" id="coach">מאמן</label><label><input type="checkbox" id="sound" checked>צליל</label></div>
 <div class="line"><strong id="status"></strong><span id="score"></span><button id="new" onclick="fresh()">משחק חדש</button></div>
 <div id="well"><div id="board"></div></div>
-<div class="actions"><button class="gold" id="cpu" onclick="computer()">מחשב שחק!</button><button id="undo" onclick="undo()">חזרה</button><button id="hint" onclick="hint()">רמז</button><button onclick="flip()">⇅ הפוך לוח</button><button onclick="rules()">כללים</button><button id="exercise" onclick="training()">תרגילים</button></div><p id="note"></p></main>
+<div class="actions"><button class="gold" id="cpu" onclick="computer()">מחשב שחק!</button><button id="undo" onclick="undo()">חזרה</button><button id="hint" onclick="hint()">רמז</button><button onclick="flip()">⇅ הפוך לוח</button><button onclick="rules()">כללים</button><button id="exercise" onclick="training()">תרגילים</button></div><div class="auto-pref"><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><p id="note"></p></main>
 <dialog id="pop"></dialog>
-<script src="profiles.js"></script><script src="chess.js"></script><script src="engine.js"></script><script src="app.js?profiles=1"></script></html>
+<script src="profiles.js"></script><script src="chess.js"></script><script src="engine.js"></script><script src="app.js?auto-computer=1"></script></html>
