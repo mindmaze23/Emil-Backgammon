@@ -24,7 +24,7 @@ const questions=[
  ['כמה כלים יש לכל צד בהתחלה?',['8','12','16'],1,'שלוש שורות של ארבעה כלים.'],
  ['כמה כיווני תנועה יש למלך במרכז לוח ריק?',['4','2','8'],0,'שני אלכסונים קדימה ושניים אחורה.']
 ];
-let chess,mode,key,state,c,b,t,moves,over,selected=-1,path=[],mark=[],busy=false,rev=false,audio,serial=0;
+let chess,mode,key,state,c,b,t,moves,over,selected=-1,path=[],mark=[],busy=false,rev=false,audio,serial=0,autoTimer=0;
 const lesson=()=> (chess?lessons:drills)[state.lesson], cpuTurn=()=>mode!==1&&t<0&&!over;
 function popup(title,msg,options=[]){
  const p=$('pop');p.replaceChildren();
@@ -73,8 +73,8 @@ function update(scoring){
  let score=get(key+'score',[0,0,0]);
  if(over&&scoring&&mode!==2){score[draw?2:t===1?1:0]++;put(key+'score',score)}
  put(key,state);$('score').textContent=mode===2?lesson()[0]:'לבן '+score[0]+' · שחור '+score[1]+' · תיקו '+score[2];
- $('note').textContent=mode===2?lesson()[1]:(cpuTurn()?'לחצו על ״מחשב שחק!״ כשאתם מוכנים.':'');
- paint();
+ $('note').textContent=mode===2?lesson()[1]:(cpuTurn()&&!$('autoComputer').checked?'לחצו על ״מחשב שחק!״ כשאתם מוכנים.':'');
+ paint();scheduleComputer();
  if(over&&scoring)popup(over,$('score').textContent,[[mode===2?'תרגיל נוסף':'סיבוב נוסף',()=>mode===2?training():reset()]])
 }
 function piece(i){return chess?c.get(sq(i)):b[i]}
@@ -98,7 +98,7 @@ function paint(){
  el.setAttribute('aria-label',name);el.onclick=()=>choose(i);board.append(el)
  }
  $('status').textContent=over||(busy?'המחשב חושב…':cpuTurn()?'תור המחשב':t>0?'תור לבן':'תור שחור')+(!over&&chess&&c.in_check()?' · שח!':'');
- $('cpu').hidden=mode===1;$('cpu').disabled=!cpuTurn()||busy;
+ $('cpu').hidden=mode===1||$('autoComputer').checked;$('cpu').disabled=!cpuTurn()||busy;
  $('hint').disabled=!!over||cpuTurn()||path.length>1;
  $('undo').disabled=busy||!!over||(!state.log.length&&path.length<2)
 }
@@ -176,6 +176,14 @@ function play(m){
  const target=$('board').children[rev?63-to:to],after=target.getBoundingClientRect();
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)target.querySelector('span')?.animate([{transform:'translate('+(before.x-after.x)+'px,'+(before.y-after.y)+'px)'},{transform:'none'}],{duration:t===1&&mode!==1?500:200,easing:'ease-out'})
 }
+function scheduleComputer(){
+ clearTimeout(autoTimer);
+ if(!$('autoComputer').checked||!cpuTurn()||busy||$('play').hidden)return;
+ const id=serial;
+ autoTimer=setTimeout(()=>{
+  if(id===serial&&$('autoComputer').checked&&!$('play').hidden)computer()
+ },0)
+}
 function computer(){
  if(!cpuTurn()||busy)return;
  busy=true;paint();const id=++serial;
@@ -211,5 +219,11 @@ function quiz(i,points){
 for(let id of ['level','coach','sound','help']){
  let e=$(id),k=id==='level'?'value':'checked';e[k]=get(id,e[k]);e.onchange=()=>{put(id,e[k]);paint()}
 }
+try{$('autoComputer').checked=playerData.getItem('emil.autoComputer')==='on'}catch{}
+$('autoComputer').onchange=()=>{
+ try{playerData.setItem('emil.autoComputer',$('autoComputer').checked?'on':'off')}catch{}
+ if(cpuTurn())$('note').textContent=$('autoComputer').checked?'':'לחצו על ״מחשב שחק!״ כשאתם מוכנים.';
+ paint();scheduleComputer()
+};
 window.onhashchange=route;route();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='✓ אפשר לשחק גם ללא אינטרנט').catch(()=>$('offline').textContent='לא הצלחנו לשמור את המשחקים לשימוש ללא חיבור')
