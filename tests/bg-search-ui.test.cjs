@@ -43,7 +43,7 @@ test('cancelled and stale search results never play in a new game',()=>{
   x.workers[0].onmessage({data:{seq:[x.move],done:true}});
   assert.deepEqual(x.played,[]);assert.equal(x.workers[0].terminated,true);
  }
- for(const prefix of ['function resumeGame(m){','function start(m){','function quiz(){']){
+ for(const prefix of ['function resumeGame(m){','function start(m,reset=false){','function quiz(){']){
   assert.ok(html.includes(prefix+'bgSearch?.cancel();'));
  }
  assert.match(html,/function undo\(\)\{[^\n]*bgSearch\?\.cancel\(\)/);
@@ -54,4 +54,9 @@ test('older difficulty responses and worker failures still produce a legal fallb
  assert.deepEqual(x.played,[x.move]);
  const y=setup();y.run('ai()');y.workers[0].onerror();
  assert.deepEqual(y.played,[y.move]);
+});
+
+test('professional sends exactly level ten to the existing master worker',()=>{
+ const x=setup(11);x.run('ai()');assert.equal(x.workers[0].data.level,10);
+ assert.match(x.status.textContent,/6/);
 });

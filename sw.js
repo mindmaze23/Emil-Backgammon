@@ -1,5 +1,5 @@
-const version='emil-club-school-1';
-const files=['school.html','school.js','lessons.js','practice.js','bg-routes.js','bg-journal.js','bg-journal-config.js','profiles.js','think.js','bg-engine.js','bg-master.js','bg-worker.js','index.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
+const version='emil-club-match25-1';
+const files=['bg-match.js','school.html','school.js','lessons.js','practice.js','bg-routes.js','bg-journal.js','bg-journal-config.js','profiles.js','think.js','bg-engine.js','bg-master.js','bg-worker.js','index.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version);
  await Promise.all(files.map(async file=>{
