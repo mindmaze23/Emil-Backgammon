@@ -1,7 +1,9 @@
 // Add a player with a permanent id and label. Never reuse an id.
 const players=Object.freeze([
  {id:'emil',label:'אמיל',icon:'🎲'},
- {id:'dad',label:'אבא',icon:'☕'}
+ {id:'nur',label:'נור',icon:'🐲'},
+ {id:'dad',label:'אבא',icon:'☕'},
+ {id:'guest',label:'אורח',icon:'👋'}
 ]);
 const profileKey='emil.club.active.v1';
 function currentPlayer(){
@@ -17,16 +19,22 @@ const playerData=(()=>{
 function showProfiles(){
  const box=document.getElementById('profiles');
  if(!box)return;
+ const menu=document.createElement('details'),label=document.createElement('summary'),list=document.createElement('div');
+ label.textContent=player.icon+' '+player.label+'  ▾';
+ label.setAttribute('aria-label','החלפת שחקן, עכשיו '+player.label);
+ menu.append(label,list);box.append(menu);
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;label.focus()}});
  for(const p of players){
   const button=document.createElement('button'),selected=p.id===player.id;
   button.type='button';button.setAttribute('aria-pressed',String(selected));
   button.textContent=p.icon+' '+p.label+(selected?' ✓':'');
   button.onclick=()=>{
-   if(selected)return;
+   menu.open=false;if(selected)return;
    try{localStorage.setItem(profileKey,p.id);if(currentPlayer().id!==p.id)throw Error();location.reload()}
    catch{alert('אי אפשר לשמור בחירת שחקן במכשיר כרגע. בדקו שהדפדפן מאפשר אחסון מקומי.')}
   };
-  box.append(button)
+  list.append(button)
  }
 }
 window.addEventListener('pageshow',()=>{if(currentPlayer().id!==player.id)location.reload()});
