@@ -4,13 +4,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'..','backgammon.html'),'utf8');
-const ai=html.slice(html.indexOf('function ai(){'),html.indexOf('function pick(i)'));
+const ai=html.slice(html.indexOf('function ai(){'),html.indexOf('function playRoute(route)'));
 function setup(level=10){
  const workers=[],timers=new Map(),played=[];
  const move={a:1,b:4,d:3},status={textContent:''};
  const c=vm.createContext({
   s:{rolled:true,win:null,t:1},epoch:1,waiting:false,planned:[],bgSearch:null,
-  isAI:()=>true,legal:()=>[move],$:id=>id==='level'?{value:String(level)}:status,
+  BGJournal:{snapshot:x=>x},logGameEvent:()=>{},isAI:()=>true,legal:()=>[move],$:id=>id==='level'?{value:String(level)}:status,
   play:m=>played.push(m),end:()=>played.push('pass'),
   rankBG:()=>[{seq:[move]}],
   Worker:class {constructor(){workers.push(this)}terminate(){this.terminated=true}postMessage(data){this.data=data}},
