@@ -1,5 +1,5 @@
-const version='emil-club-auto-computer-1';
-const files=['profiles.js','think.js','bg-engine.js','bg-worker.js','index.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
+const version='emil-club-master-bg-2';
+const files=['profiles.js','think.js','bg-engine.js','bg-master.js','bg-worker.js','index.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version);
  await Promise.all(files.map(async file=>{

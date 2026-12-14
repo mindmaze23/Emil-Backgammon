@@ -150,7 +150,7 @@ function adviceBG(){
  const why=hits?'אכילה של '+hits+' כלים':made>0?'בניית חסימה':r.n.off[s.t]>s.off[s.t]?'הוצאת כלים':'התקדמות לבית';
  return {seq:r.seq,risk,text:r.seq.map(m=>name(m.a)+' ← '+name(m.b)).join(' · ')+' | '+why+' | אפשרות לאכילה נגדך ב־'+risk+'/36 הטלות ('+(100*risk/36).toFixed(1)+'%) בסוף הרצף'}
 }
-let planned=[];
+let planned=[],bgSearch=null;
 function persist(){
  try{
  playerData.setItem('emil.v4.'+mode,JSON.stringify({s,undo:history.slice(-24)}));
@@ -192,7 +192,7 @@ function toss(){
  });
  $('board').append(layer)
 }
-function resumeGame(m){planned=[];
+function resumeGame(m){bgSearch?.cancel();planned=[];
  waiting=throwing=false;
  let data;
  try{data=JSON.parse(playerData.getItem('emil.v4.'+m))}catch{}
@@ -238,7 +238,7 @@ function slide(m,start,t){
  piece.animate([{translate:(start[0]-x)+'px '+(start[1]-y)+'px'},{translate:'0px 0px'}],{duration:isAI()?430:215,easing:'ease-out'}).onfinish=()=>{piece.remove();if(dst)dst.style.visibility=''};
 }
 function motion(){return !!$('dice').animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-function start(m){planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;s=initial();history=[];sel=null;$('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train'){s.p=Array(24).fill(0);s.p[5]=4;s.p[3]=3;s.p[1]=3;s.p[0]=2;s.p[7]=1;s.p[10]=2;s.p[18]=-5;s.p[20]=-4;s.p[22]=-3;s.p[23]=-3;s.d=[6,3];s.rolled=true;$('note').textContent='תרגיל: נסה להכניס את הכלים הביתה בלי להשאיר כלים חשופים.';}draw();}function roll(){if(s.rolled||s.win!==null)return;sound(true);history.push(clone(s));let a=rnd(),b=rnd();s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();throwing=true;waiting=false;
+function start(m){bgSearch?.cancel();planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;s=initial();history=[];sel=null;$('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train'){s.p=Array(24).fill(0);s.p[5]=4;s.p[3]=3;s.p[1]=3;s.p[0]=2;s.p[7]=1;s.p[10]=2;s.p[18]=-5;s.p[20]=-4;s.p[22]=-3;s.p[23]=-3;s.d=[6,3];s.rolled=true;$('note').textContent='תרגיל: נסה להכניס את הכלים הביתה בלי להשאיר כלים חשופים.';}draw();}function roll(){if(s.rolled||s.win!==null)return;sound(true);history.push(clone(s));let a=rnd(),b=rnd();s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();throwing=true;waiting=false;
  if(!isAI())$('note').textContent='';draw();
  later(()=>{
   throwing=false;waiting=isAI()&&!$('autoComputer').checked;draw();
@@ -251,28 +251,36 @@ function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e
  const actual=!same&&(!s.d.length||!legal().length)?'סיכון בסיום שלך: '+danger(s,s.t)+'/36. ':'';
  $('note').textContent=actual+(same?'בחירת המאמן: ':'חלופה: ')+best.text;
 }if(s.off[s.t]===15){s.win=s.t;history=[];$('note').textContent='';if(mode!=='train'){scores[mode][s.win]+=points(s);saveScore()}draw();return;}draw();if(!s.d.length||!legal().length)later(end,isAI()?900:450);else if(isAI())later(ai,700);}function ai(){
- if(!isAI()||!s.rolled||s.win!==null||waiting)return;
+ if(!isAI()||!s.rolled||s.win!==null||waiting||bgSearch)return;
  if(planned.length){play(planned.shift());return}
  if(!legal().length){end();return}
  const level=+$('level').value,e=epoch,pos=s;
- let worker,done=false;
+ let worker,timeout,done=false,bestSeq;
+ const search={cancel(){done=true;clearTimeout(timeout);worker?.terminate();if(bgSearch===search)bgSearch=null}};
+ bgSearch=search;
+ $('status').textContent=level===10?'המחשב חושב… עד 6 שניות':'המחשב חושב…';
  function finish(seq){
-  if(done)return;done=true;worker?.terminate();
+  if(done)return;search.cancel();
   if(e!==epoch||pos!==s||waiting)return;
-  planned=seq?.length?seq:rankBG(s,Math.min(level,6))[0].seq;
-  play(planned.shift())
+  planned=seq?.length?seq:bestSeq?.length?bestSeq:rankBG(s,Math.min(level,5))[0]?.seq||[];
+  if(planned.length)play(planned.shift());else end()
  }
  try{
   worker=new Worker('./bg-worker.js');
-  worker.onmessage=x=>finish(x.data);worker.onerror=()=>finish();
-  worker.postMessage({pos,level});setTimeout(()=>finish(),4200)
+  worker.onmessage=({data})=>{
+   if(Array.isArray(data)){finish(data);return}
+   if(data?.seq?.length)bestSeq=data.seq;
+   if(data?.done)finish(data.seq)
+  };worker.onerror=()=>finish();
+  timeout=setTimeout(()=>finish(),level===10?7600:4200);
+  worker.postMessage({pos,level})
  }catch{finish()}
 }
 function pick(i){if(throwing)return;if(s.win!==null)return;if(!s.rolled||isAI()||s.win!==null)return;let a=legal();if(sel!==null){let m=a.find(x=>x.a===sel&&x.b===i);if(m){play(m);return;}}sel=a.some(x=>x.a===i)?i:null;draw();}function name(i){return i===-1?'בר':i===24?'בית':String(i+1);}function hint(){
  if(throwing||s.win!==null||!s.rolled||isAI())return;
  const suggestion=adviceBG();
  if(suggestion){sel=suggestion.seq[0].a;draw();$('note').textContent='הצעה: '+suggestion.text}
-}function undo(){planned=[];if(!history.length||throwing)return;waiting=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();sel=null;draw();}function fit(){
+}function undo(){planned=[];if(!history.length||throwing)return;bgSearch?.cancel();waiting=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();sel=null;draw();}function fit(){
  const board=$('board');
  if(!board.clientHeight)return;
  const pt=board.querySelector('.pt');
@@ -301,7 +309,7 @@ let a=s.rolled&&s.win===null?legal():[];let board=$('board');board.innerHTML='';
  const label=document.createElement('small');label.textContent='מחשב';$('dice').append(label);
  }
  if(!done&&s.pair&&(throwing||waiting||last&&!s.rolled))toss();
- if(!done&&cpu)$('status').textContent=throwing?'המחשב מטיל…':waiting?(a.length?'המחשב ממתין לך':'אין מהלך למחשב'):'תור המחשב';
+ if(!done&&cpu)$('status').textContent=throwing?'המחשב מטיל…':waiting?(a.length?'המחשב ממתין לך':'אין מהלך למחשב'):bgSearch?'המחשב חושב…':'תור המחשב';
  $('roll').textContent=cpu?'מחשב שחק!':'הטל קוביות';
  $('roll').disabled=done||throwing||(cpu?!waiting:s.rolled);
  $('barBtn').textContent='בר: '+s.bar[s.t];$('offBtn').textContent='הוצאה: '+s.off[s.t];$('score').textContent='הוצאו — לבן '+s.off[0]+' | שחור '+s.off[1];fit();persist();
@@ -312,7 +320,7 @@ let a=s.rolled&&s.win===null?legal():[];let board=$('board');board.innerHTML='';
  const b=document.createElement('button');b.textContent='סיבוב נוסף';b.onclick=()=>start(mode);v.append(b);board.append(v);
  }
  if(typeof document.querySelectorAll==='function')document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===['ai','two','train'].indexOf(mode)));
-}const qs=[['מה הסיכוי להטיל לפחות שש אחת?',['1/6','11/36','1/3'],1,'11 מתוך 36: שש בקובייה הראשונה או השנייה, בלי לספור דאבל שש פעמיים.'],['מה הסיכוי לדאבל?',['1/6','1/12','1/36'],0,'6 מתוך 36 תוצאות אפשריות.'],['מה הסיכוי לסכום 7?',['1/12','1/6','1/9'],1,'שישה זוגות מתוך 36 נותנים סכום 7.'],['מה הסיכוי לסכום 2?',['1/6','1/18','1/36'],2,'רק 1 ו־1.'],['מה הסיכוי שלפחות קובייה אחת תראה 1 או 2?',['5/9','1/3','2/3'],0,'המשלים: שתי קוביות מתוך 3–6, כלומר 16/36. לכן 20/36.'],['מה הסיכוי לקבל בדיוק דאבל 6?',['1/6','1/36','1/12'],1,'תוצאה אחת מתוך 36.']];let qi=0,correct=0;function quiz(){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3));clearTimeout(timer);epoch++;$('game').hidden=true;$('quiz').hidden=false;qi=0;correct=0;question();}function question(){let el=$('quiz');if(qi===qs.length){el.innerHTML='<h2>סיימת: '+correct+' מתוך '+qs.length+'</h2><button onclick="quiz()">שוב</button>';try{playerData.setItem('quizBest',Math.max(correct,+playerData.getItem('quizBest')||0));}catch{}return;}let q=qs[qi];el.innerHTML='<h2>שאלה '+(qi+1)+' / '+qs.length+'</h2><p>'+q[0]+'</p>';q[1].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(i===q[2])correct++;el.querySelectorAll('button').forEach(b=>b.disabled=true);let p=document.createElement('p');p.textContent=(i===q[2]?'נכון! ':'לא הפעם. ')+q[3];el.append(p);let next=document.createElement('button');next.textContent='הבא';next.onclick=()=>{qi++;question()};el.append(next);};el.append(b);});}boot();
+}const qs=[['מה הסיכוי להטיל לפחות שש אחת?',['1/6','11/36','1/3'],1,'11 מתוך 36: שש בקובייה הראשונה או השנייה, בלי לספור דאבל שש פעמיים.'],['מה הסיכוי לדאבל?',['1/6','1/12','1/36'],0,'6 מתוך 36 תוצאות אפשריות.'],['מה הסיכוי לסכום 7?',['1/12','1/6','1/9'],1,'שישה זוגות מתוך 36 נותנים סכום 7.'],['מה הסיכוי לסכום 2?',['1/6','1/18','1/36'],2,'רק 1 ו־1.'],['מה הסיכוי שלפחות קובייה אחת תראה 1 או 2?',['5/9','1/3','2/3'],0,'המשלים: שתי קוביות מתוך 3–6, כלומר 16/36. לכן 20/36.'],['מה הסיכוי לקבל בדיוק דאבל 6?',['1/6','1/36','1/12'],1,'תוצאה אחת מתוך 36.']];let qi=0,correct=0;function quiz(){bgSearch?.cancel();document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3));clearTimeout(timer);epoch++;$('game').hidden=true;$('quiz').hidden=false;qi=0;correct=0;question();}function question(){let el=$('quiz');if(qi===qs.length){el.innerHTML='<h2>סיימת: '+correct+' מתוך '+qs.length+'</h2><button onclick="quiz()">שוב</button>';try{playerData.setItem('quizBest',Math.max(correct,+playerData.getItem('quizBest')||0));}catch{}return;}let q=qs[qi];el.innerHTML='<h2>שאלה '+(qi+1)+' / '+qs.length+'</h2><p>'+q[0]+'</p>';q[1].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(i===q[2])correct++;el.querySelectorAll('button').forEach(b=>b.disabled=true);let p=document.createElement('p');p.textContent=(i===q[2]?'נכון! ':'לא הפעם. ')+q[3];el.append(p);let next=document.createElement('button');next.textContent='הבא';next.onclick=()=>{qi++;question()};el.append(next);};el.append(b);});}boot();
 if(location.protocol==='https:'&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('fresh').title='מוכן למשחק ללא אינטרנט';$('note').textContent='המשחק מוכן גם ללא אינטרנט ✓'}).catch(()=>{$('note').textContent='שמירה לשימוש ללא אינטרנט נכשלה'});
 }
