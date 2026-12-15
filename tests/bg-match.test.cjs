@@ -68,3 +68,26 @@ test('pip counts start at 167 and follow hits, bar, bearoff and score alignment'
  assert.equal(run("$('pip0').textContent"),0);
  assert.equal(run("$('numbers').textContent"),'2   ·   8');
 });
+test('resignation can be cancelled, stops AI and scores once for the computer',()=>{
+ const {run,events}=ui();
+ run("s.t=1;s.off[0]=1;confirm=msg=>{promptText=msg;return false};resign()");
+ assert.equal(run('s.win'),null);assert.match(run('promptText'),/נקודה אחת/);
+ run("confirm=()=>true;bgSearch={cancel(){cancelled=true}};resign();resign()");
+ assert.ok(run('cancelled'));assert.equal(run('scores.ai[1]'),1);
+ assert.equal(run('result().resignedBy'),0);assert.equal(events.filter(t=>t==='result').length,1);
+ run("resumeGame('ai')");assert.equal(run('result().reason'),'resignation');
+ run('nextRound()');assert.equal(run('s.win'),null);
+});
+test('professional resignation pays cube and warns when match ends',()=>{
+ const {run}=ui();
+ run("$('level').value='11';$('level').onchange();resign()");
+ assert.equal(run('s.win'),null);
+ run("match.opening=false;match.cube=4;match.score=[10,17];s.p.fill(0);s.p[5]=15;s.p[15]=-15;confirm=msg=>{promptText=msg;return true};resign()");
+ assert.match(run('promptText'),/8 נקודות.*ינצח במאץ׳/);
+ assert.equal(run('match.score[1]'),25);assert.ok(run('match.over'));
+});
+test('two player resignation uses turn and training cannot resign',()=>{
+ const {run}=ui();
+ run("resumeGame('two');s.t=1;resign()");assert.equal(run('s.win'),0);
+ run("resumeGame('train');resign()");assert.equal(run('s.win'),null);
+});

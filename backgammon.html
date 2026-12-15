@@ -116,6 +116,8 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 #dice:empty{display:none}
 @media(max-width:400px),(max-height:560px){.runner span,.race small{font-size:11px}.runner{padding:2px;gap:4px}.runner strong{font-size:21px}.totals{min-width:64px;padding:0}.race{padding:2px;gap:2px}#numbers{font-size:17px}}
 @media(max-height:560px){#game #board{min-height:155px}.runner i{width:18px}}
+#resign{background:#402f32;color:#ffdfce;border:1px solid #b17a69;font-size:13px;height:28px;padding:0 8px;white-space:nowrap}
+@media(max-width:480px){#resign{font-size:12px;padding:0 5px}#dice{min-width:0}.info{font-size:12px}}
 </style><main><header><h1><a href="./" style="color:#ffd69b;text-decoration:none;font-size:20px" aria-label="כל המשחקים">⌂ </a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 218" role="img" aria-label="אמיל מחייך">
 <g stroke="#402934" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path fill="#efa17d" d="M36 116C-4 88 7 169 40 158M164 116C204 88 193 169 160 158"/>
@@ -139,7 +141,7 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 <div class="totals"><small id="target"></small><div id="numbers" dir="ltr"></div></div>
 <div id="side1" class="runner"><i></i><span><b id="who1">מחשב</b><small>מרחק</small></span><strong id="pip1"></strong></div>
 </div><div class="info"><div hidden id="total" style="color:#ffe0a5;font-weight:bold;margin:10px auto"></div>
-<div id="status"></div><div id="dice"></div></div><div id="matchBar" hidden dir="rtl">
+<div id="status"></div><div id="dice"></div><button id="resign" onclick="resign()">🏳️ להיכנע</button></div><div id="matchBar" hidden dir="rtl">
 <strong id="stake" dir="ltr"></strong><span id="owner"></span>
 <button id="doubleBtn" onclick="offerCube(0)"></button>
 <button id="accept" onclick="answerCube(true)">קבלה</button>
@@ -226,9 +228,25 @@ function newGame(){
 function nextRound(){
  if(s.win!==null)start(mode,!!match?.over);
 }
+function canResign(){
+ return mode!=='train'&&s.win===null&&!match?.opening&&match?.pending==null;
+}
+function resign(){
+ if(!canResign())return;
+ const loser=mode==='two'?s.t:0,winner=1-loser;
+ const recipient=mode==='two'?(winner?'השחור':'הלבן'):'המחשב';
+ const base=points({...s,win:winner}),award=base*(match?.cube||1);
+ const amount=award===1?'נקודה אחת':award+' נקודות';
+ const question=mode==='two'?(loser?'השחור':'הלבן')+' נכנע?':match?'להיכנע במשחקון הזה?':'להיכנע ולסיים את הסיבוב?';
+ const outcome=!match?'':match.score[winner]+award>=25?' המחשב ינצח במאץ׳.':' המאץ׳ יימשך.';
+ const kind=base===1?'':base===2?' (מארס)':' (מארס טורקי)';
+ if(!confirm(question+'\n'+recipient+' יקבל '+amount+kind+'.'+outcome))return;
+ bgSearch?.cancel();clearTimeout(timer);epoch++;sel=null;lastPointTap=null;
+ s.resignedBy=loser;s.win=winner;conclude();
+}
 function result(){
  const base=match?.drop?1:points(s);
- return {winner:s.win,points:match?match.award:base,base,match};
+ return {winner:s.win,points:match?match.award:base,base,match,...(s.resignedBy!=null?{reason:"resignation",resignedBy:s.resignedBy}:{})};
 }
 function conclude(){
  if(match&&!match.drop)Match25.settle(match,s.win,points(s));
@@ -268,6 +286,7 @@ function showRace(){
  $('numbers').textContent=mode==='train'?'⚄':totals[1]+'   ·   '+totals[0];
 }
 function showMatch(){
+ $('resign').hidden=!canResign();
  showRace();
  $('matchBar').hidden=!match;
  $('undoMove').hidden=!!match;
@@ -293,7 +312,7 @@ function showMatch(){
   $('status').textContent='קובייה לכל צד · הגבוה מתחיל';
  }else if(s.win!==null){
   $('status').textContent=(s.win?'המחשב ניצח':'ניצחת')+(m.over?' במאץ׳!':' במשחקון')+' · '+
-   (m.drop?'סירוב להכפלה':['','ניצחון רגיל','מארס','מארס טורקי'][points(s)])+' (+'+m.award+')';
+   (s.resignedBy!=null?'כניעה':m.drop?'סירוב להכפלה':['','ניצחון רגיל','מארס','מארס טורקי'][points(s)])+' (+'+m.award+')';
  }
 }
 
@@ -480,7 +499,7 @@ let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===nul
  $('next').hidden=!done;$('roll').hidden=done||(isAI()&&$('autoComputer').checked);
  $('reset').hidden=mode==='train';$('reset').disabled=!scores[mode].some(Boolean);$('reset').textContent=mode==='ai'?'איפוס מול מחשב':'איפוס תוצאה';
  $('total').textContent=mode==='train'?'אימון ללא ניקוד':('לבן '+scores[mode][0]+'  ·  '+(mode==='ai'?'מחשב':'שחור')+' '+scores[mode][1]);
- if(done){const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
+ if(done){if(s.resignedBy!=null)$('status').textContent=(s.win?'השחור':'הלבן')+' ניצח בעקבות כניעה ·';const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
  const cpu=isAI(),last=s.byComputer&&s.pair;
  const dice=last?s.pair:s.d;
  $('dice').textContent=throwing?'…':dice.map(d=>Array.from('⚀⚁⚂⚃⚄⚅')[d-1]).join(' ');
