@@ -1,5 +1,5 @@
-const version='emil-club-magic-maya-2';
-const files=['club-bootstrap.js','family-access.js','club.css','maya-courses.js','maya-school.js','maya-voice.js','maya-voice-manifest.json','bg-match.js','school.html','school.js','lessons.js','practice.js','bg-routes.js','bg-journal.js','bg-journal-config.js','profiles.js','think.js','bg-engine.js','bg-master.js','bg-worker.js','index.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
+const version='emil-club-clocks-1';
+const files=['club-bootstrap.js','family-access.js','club.css','maya-courses.js','maya-school.js','maya-voice.js','maya-voice-manifest.json','bg-match.js','school.html','school.js','lessons.js','practice.js','bg-routes.js','bg-journal.js','bg-journal-config.js','profiles.js','think.js','bg-engine.js','bg-master.js','bg-worker.js','index.html','clocks.html','avatar.svg','backgammon.html','engine.js','app.js','chess.js','manifest.webmanifest','icon180.png','icon192.png','icon512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version);
  await Promise.all(files.map(async file=>{

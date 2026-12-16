@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e35">
+<title>שעונים · המשחקייה של אמיל</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24515a,#0b2229 85%);min-height:100dvh;color:#fff6e0;font:16px Arial,sans-serif;text-align:center}button,a,select,input{font:inherit}button,a,select{border:1px solid #ffffff42;background:#24474f;color:inherit;border-radius:12px;font-weight:700;padding:12px 16px;cursor:pointer;text-decoration:none;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffdf99;outline-offset:3px}.gold{background:#f5c784;color:#302414;border-color:#ffe9bd}.shell{max-width:850px;margin:auto;padding:16px 16px max(20px,env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center;gap:10px}header img{width:39px;vertical-align:middle}h1{font-size:clamp(24px,5vw,38px);color:#ffdb9e;margin:16px 0 12px}h2{margin:5px 0 14px;color:#ffdb9e;font-size:22px}p{margin:8px 0;line-height:1.5}.tabs,.controls,.setup{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.tabs{margin:12px auto 20px}.tabs a{flex:1;min-width:85px;padding:12px 6px}.tabs a[aria-current=page]{background:#f5c784;color:#302414}.panel{background:#102f37;border:1px solid #648185;border-radius:20px;padding:16px;box-shadow:0 7px 0 #071d24}.setup{margin-bottom:14px}.setup label{display:flex;align-items:center;gap:6px;font-size:14px;color:#ffdb9e}.setup select{padding:8px}select option{background:#24474f;color:#fff6e0}.clocks,.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}.playerclock{display:grid;place-content:center;min-height:150px;gap:10px;padding:15px 4px;border:3px solid transparent;border-radius:16px;background:#e8d5ae;color:#32281b;box-shadow:inset 0 -7px #0002}.playerclock.black{background:#192325;color:#fff1d6}.playerclock.active{border-color:#ffcc70;box-shadow:0 0 0 3px #f5c78444,inset 0 -7px #0002}.playerclock.expired{border-color:#ef8070}.time{font:bold clamp(33px,8vw,72px)/1 monospace;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.05em}.state{font-size:13px;min-height:20px}.playerclock:disabled{opacity:1}.controls{margin-top:14px}.status{min-height:28px;color:#ffd59a;font-weight:bold;margin:12px 0}.scorecard{border:1px solid #ffffff33;border-radius:16px;padding:12px 6px;background:#1f4148}.scorecard.white{background:#e8d5ae;color:#33281d}.scorecard h3{margin:0;font-size:16px}.score{font:bold clamp(44px,10vw,84px)/1.1 Arial;display:block;margin:6px}.scorecard button{font-size:13px;padding:9px 7px}.scorecard.white button{background:#fbefd6;color:#302414;border-color:#946b4b}.cube-area{display:grid;justify-items:center;gap:9px;margin:15px 0}.cube{display:grid;place-items:center;width:76px;aspect-ratio:1;background:#ffe4ad;color:#35251b;border:4px solid #a36638;border-radius:14px;font:bold 34px Georgia,serif;box-shadow:0 6px #60432e}.cube-area p{margin:0}.hint{font-size:13px;color:#e2cda7}.notice{color:#ffd59a;background:#21454d;border-radius:10px;padding:8px}#offerControls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}[hidden]{display:none!important}footer{color:#d5c19e;font-size:12px;margin-top:20px}@media(max-width:420px){.shell{padding:10px}.panel{padding:10px}.clocks,.scores{gap:7px}.tabs{gap:5px}.tabs a{font-size:14px}.playerclock{min-height:137px}.scorecard button{font-size:12px;padding:8px 5px}.controls button{padding:10px 9px}}@media(orientation:landscape) and (max-height:520px){.shell{max-width:900px;padding:6px 12px}h1{font-size:23px;margin:4px 0}.tabs{margin:4px auto 8px}.tabs a{padding:7px}.panel{padding:8px}.playerclock{min-height:105px}.time{font-size:clamp(35px,8vh,60px)}.status{margin:6px 0;min-height:20px}.setup,.controls{margin:6px 0}footer{margin-top:9px}}
+</style>
+</head>
+<body><main class="shell">
+<header><a href="./">⌂ כל המשחקים</a><span><img src="avatar.svg" alt=""> המשחקייה של אמיל</span></header>
+<h1>שעונים וכלי משחק</h1>
+<nav class="tabs" aria-label="כלי משחק"><a href="#chess" data-mode="chess">♞ שעון שחמט</a><a href="#draughts" data-mode="draughts">◉ שעון דמקה</a><a href="#backgammon" data-mode="backgammon">⚄ ניקוד שש־בש</a></nav>
+<section class="panel" id="clockPanel">
+<h2 id="clockTitle">שעון שחמט</h2>
+<div class="setup"><label>זמן לכל שחקן <select id="minutes" aria-label="זמן לכל שחקן">
+<option value="0">שעון עצר (ללא הגבלה)</option><option value="1">1 דקה</option><option value="3">3 דקות</option><option value="5">5 דקות</option><option value="10" selected>10 דקות</option><option value="15">15 דקות</option><option value="25">25 דקות</option><option value="30">30 דקות</option><option value="60">60 דקות</option></select></label>
+<label id="incLabel">תוספת למהלך <select id="increment" aria-label="תוספת למהלך"><option value="0">0 שניות</option><option value="2">2 שניות</option><option value="3">3 שניות</option><option value="5">5 שניות</option><option value="10">10 שניות</option><option value="30">30 שניות</option></select></label></div>
+<div class="clocks">
+<button id="clock0" class="playerclock" aria-label="לחצן שעון הלבן"><strong>לבן</strong><span class="time" id="time0">10:00</span><span class="state" id="state0"></span></button>
+<button id="clock1" class="playerclock black" aria-label="לחצן שעון השחור"><strong>שחור</strong><span class="time" id="time1">10:00</span><span class="state" id="state1"></span></button>
+</div>
+<p class="status" id="clockStatus" aria-live="polite"></p>
+<div class="controls"><button class="gold" id="start">התחלה</button><button id="pause">השהיה</button><button id="reset">איפוס</button></div>
+<p class="hint">לחצו על השעון שלכם בסוף כל תור כדי להעביר את הזמן ליריב.</p>
+</section>
+<section class="panel" id="bgPanel" hidden>
+<h2>לוח ניקוד שש־בש</h2><div class="setup"><label>משחק עד <select id="goal"><option value="0">ללא הגבלה</option><option value="3">3 נקודות</option><option value="5" selected>5 נקודות</option><option value="7">7 נקודות</option><option value="11">11 נקודות</option><option value="15">15 נקודות</option><option value="21">21 נקודות</option><option value="25">25 נקודות</option></select></label></div>
+<div class="scores">
+<div class="scorecard white"><h3>לבן</h3><span class="score" id="score0">0</span><div><button data-win="0,1">ניצחון</button> <button data-win="0,2">מארס</button> <button data-win="0,3">מארס טורקי</button></div><p><button data-double="0">הצע הכפלה</button></p></div>
+<div class="scorecard"><h3>שחור</h3><span class="score" id="score1">0</span><div><button data-win="1,1">ניצחון</button> <button data-win="1,2">מארס</button> <button data-win="1,3">מארס טורקי</button></div><p><button data-double="1">הצע הכפלה</button></p></div>
+</div>
+<div class="cube-area"><div class="cube" id="cube" aria-label="ערך קוביית הכפלה">1</div><p id="owner"></p><div id="offerControls" hidden><button class="gold" id="accept">מקבל הכפלה</button><button id="decline">מסרב ומוותר</button><button id="cancelOffer">ביטול הצעה</button></div></div>
+<p id="bgStatus" class="status" aria-live="polite"></p>
+<div class="controls"><button id="undo">בטל פעולה</button><button id="resetMatch">משחק חדש / איפוס</button></div>
+<p class="hint">ניצחון = 1, מארס = 2, מארס טורקי = 3, כפול ערך הקובייה. בסיום משחקון הקובייה מתאפסת.</p>
+</section>
+<footer>כלי עזר למשחק על לוח אמיתי · ללא צורך בחיבור לרשת</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), names=['לבן','שחור'];
+let mode='chess', clocks={chess:newClock(10,0),draughts:newClock(0,0)}, wakeLock=null;
+function newClock(minutes,inc){return {minutes,inc,remaining:[minutes*60000,minutes*60000],active:0,running:false,started:false,last:0,expired:null}}
+function clock(){return clocks[mode]}
+function timeNow(){return performance.now()}
+function settle(c,now=timeNow()){
+ if(!c.running)return;
+ const delta=Math.max(0,now-c.last);c.last=now;
+ c.remaining[c.active]+=c.minutes?-delta:delta;
+ if(c.minutes&&c.remaining[c.active]<=0){c.remaining[c.active]=0;c.expired=c.active;c.running=false;}
+}
+function startClock(){const c=clock();if(c.running||c.expired!==null)return;c.last=timeNow();c.running=true;c.started=true;renderClock();keepAwake()}
+function pauseClock(){const c=clock();settle(c);c.running=false;renderClock();keepAwake()}
+function switchClock(i){const c=clock();if(!c.running||c.active!==i)return;settle(c);if(c.expired!==null){renderClock();keepAwake();return}if(c.minutes)c.remaining[i]+=c.inc*1000;c.active=1-i;c.last=timeNow();renderClock()}
+function format(ms,down){const s=Math.max(0,down?Math.ceil(ms/1000):Math.floor(ms/1000)),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderClock(){const c=clock();if(!c)return;settle(c);
+ for(let i=0;i<2;i++){el('time'+i).textContent=format(c.remaining[i],!!c.minutes);const b=el('clock'+i);b.classList.toggle('active',c.active===i&&c.expired===null);b.classList.toggle('expired',c.expired===i);b.disabled=!c.running||c.active!==i;el('state'+i).textContent=c.expired===i?'נגמר הזמן':c.active===i?(c.running?'תור עכשיו':c.started?'מושהה':'מתחיל'):'ממתין'}
+ el('clockStatus').textContent=c.expired!==null?'הזמן של '+names[c.expired]+' נגמר!':c.running?'תור '+names[c.active]:c.started?'השעון מושהה':'הלבן מתחיל';
+ el('start').disabled=c.running||c.expired!==null;el('start').textContent=c.started?'המשך':'התחלה';el('pause').disabled=!c.running;el('minutes').disabled=c.started;el('increment').disabled=c.started||!c.minutes;el('incLabel').hidden=!c.minutes;
+}
+function resetClock(){const c=clock();clocks[mode]=newClock(c.minutes,c.inc);renderClock();keepAwake()}
+el('start').onclick=startClock;el('pause').onclick=pauseClock;el('reset').onclick=()=>{if(!clock().started||confirm('לאפס את שני השעונים?'))resetClock()};
+for(let i=0;i<2;i++)el('clock'+i).onclick=()=>switchClock(i);
+function configureClock(){clocks[mode]=newClock(Number(el('minutes').value),Number(el('increment').value));renderClock()}
+el('minutes').onchange=configureClock;el('increment').onchange=configureClock;
+function keepAwake(){
+ const active=mode!=='backgammon'&&clock()?.running;
+ if(!active){if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}return}
+ if(!wakeLock&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(lock=>{if(mode==='backgammon'||!clock()?.running){lock.release().catch(()=>{});return}wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null})}).catch(()=>{})
+}
+document.addEventListener('visibilitychange',()=>{if(mode!=='backgammon')renderClock();keepAwake()});
+setInterval(()=>{if(mode!=='backgammon'&&clock().running){renderClock();if(!clock().running)keepAwake()}},100);
+function newMatch(goal=5){return {goal,scores:[0,0],cube:1,owner:null,pending:null,crawfordUsed:false,crawford:false,last:'',history:[]}}
+let bg=newMatch();
+function matchOver(){return bg.goal>0&&bg.scores.some(s=>s>=bg.goal)}
+function record(){const {history,...state}=bg;history.push(JSON.parse(JSON.stringify(state)))}
+function canDouble(i){return !matchOver()&&bg.pending===null&&!bg.crawford&&bg.cube<64&&(bg.owner===null||bg.owner===i)}
+function offer(i){if(!canDouble(i))return;record();bg.pending=i;bg.last=names[i]+' מציע הכפלה ל־'+bg.cube*2;renderBG()}
+function accept(){if(bg.pending===null)return;record();bg.owner=1-bg.pending;bg.cube*=2;bg.last=names[bg.owner]+' קיבל הכפלה';bg.pending=null;renderBG()}
+function finish(i,factor){const points=factor*bg.cube;bg.scores[i]+=points;bg.last=names[i]+' זכה ב־'+points+' נקודות';if(bg.crawford)bg.crawfordUsed=true;bg.cube=1;bg.owner=null;bg.pending=null;bg.crawford=!bg.crawfordUsed&&!matchOver()&&bg.goal>1&&bg.scores.some(s=>s===bg.goal-1);renderBG()}
+function decline(){if(bg.pending===null)return;record();finish(bg.pending,1)}
+function cancelOffer(){if(bg.pending===null)return;record();bg.pending=null;bg.last='הצעת ההכפלה בוטלה';renderBG()}
+function win(i,factor){if(matchOver()||bg.pending!==null)return;record();finish(i,factor)}
+function renderBG(){
+ for(let i=0;i<2;i++){el('score'+i).textContent=bg.scores[i];document.querySelector('[data-double="'+i+'"]').disabled=!canDouble(i)}
+ document.querySelectorAll('[data-win]').forEach(b=>b.disabled=matchOver()||bg.pending!==null);
+ el('cube').textContent=bg.cube;el('owner').textContent=bg.owner===null?'קובייה במרכז': 'הקובייה אצל '+names[bg.owner];el('offerControls').hidden=bg.pending===null;
+ const winner=bg.scores.findIndex(s=>bg.goal>0&&s>=bg.goal);el('bgStatus').textContent=winner>=0?names[winner]+' ניצח את המשחק!':bg.pending!==null?bg.last+' — '+names[1-bg.pending]+', לקבל או לסרב?':(bg.last?bg.last+' · ':'')+(bg.crawford?'משחקון קרופורד: ללא הכפלות':'');
+ el('undo').disabled=!bg.history.length;el('goal').disabled=bg.history.length>0;el('goal').value=String(bg.goal);
+}
+document.querySelectorAll('[data-win]').forEach(b=>b.onclick=()=>win(...b.dataset.win.split(',').map(Number)));
+document.querySelectorAll('[data-double]').forEach(b=>b.onclick=()=>offer(Number(b.dataset.double)));
+el('accept').onclick=accept;el('decline').onclick=decline;el('cancelOffer').onclick=cancelOffer;el('undo').onclick=()=>{if(!bg.history.length)return;const history=bg.history;bg={...history.pop(),history};renderBG()};
+el('goal').onchange=()=>{bg=newMatch(Number(el('goal').value));renderBG()};el('resetMatch').onclick=()=>{if(!bg.history.length||confirm('לאפס את הניקוד והקובייה?')){bg=newMatch(bg.goal);renderBG()}};
+function route(){const next=['chess','draughts','backgammon'].includes(location.hash.slice(1))?location.hash.slice(1):'chess';if(next!==mode&&mode!=='backgammon'&&clock().running)pauseClock();mode=next;document.querySelectorAll('[data-mode]').forEach(a=>{if(a.dataset.mode===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});el('clockPanel').hidden=mode==='backgammon';el('bgPanel').hidden=mode!=='backgammon';
+ if(mode==='backgammon')renderBG();else{el('clockTitle').textContent=mode==='chess'?'שעון שחמט':'שעון עצר דמקה';el('minutes').value=String(clock().minutes);el('increment').value=String(clock().inc);renderClock()}keepAwake()}
+window.addEventListener('hashchange',route);route();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
