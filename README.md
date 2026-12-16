@@ -39,3 +39,35 @@ under the separate `integration-test` profile and training mode.
 Backgammon interactions include legal multi-die destinations, double-tap
 bear-off and a per-profile, per-mode score reset. Combined routes must traverse
 legal intermediate points and respect maximum dice use and bar-entry rules.
+
+## Public play and the magic door
+
+The default mode has no family selector. `family-access.js` validates a shared
+family PIN through `club-family` and stores an expiring opaque session. PIN
+hashes and salts live only in the new, server-only `club_family_config` table.
+Family profiles, including `mom`, are returned only after authentication.
+A previously verified session also enables local family games offline until its
+expiry; first entry through the door requires internet. This gates family mode
+and server uploads; browser storage on a shared physical device is not encrypted.
+
+Public scores and lesson progress use their own storage namespace. The existing
+Emil and other family storage keys remain compatible. The new collectors
+`club-journal` and `club-practice` enforce the audience and family session on the
+server. Their tables have RLS and no browser read grants. Existing production
+collectors and tables are preserved. Disabling analytics stops new practice
+collection and all uploads; local gameplay and backgammon history still work.
+
+Maya is linked inside each game, never on the launcher. Chess retains its
+10 lessons and 30 exercises. Backgammon and the app's short-king checkers variant
+now each have 10 lessons and 30 tasks, mixing legal board moves and questions.
+All progress is per profile and game. The 60 new tasks are checked against the
+actual engines and run through the interaction handlers in tests.
+
+`maya-voice.js` shares one recording manifest across all three games. Until the
+Shira pack is approved and produced, it explicitly labels device TTS as temporary.
+A ready recording pack never falls back to another voice for a missing clip.
+Run `node scripts/maya-recording-script.cjs` to regenerate the complete deduplicated
+recording script and estimate in `production/`. No paid speech generation has
+been submitted. The current estimate is 236 clips, 9,652 characters and 1,230
+Kolbo credits at 5 credits per started 100 characters **per clip**. Actual charges
+and retakes must be checked at production time.

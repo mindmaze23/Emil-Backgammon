@@ -46,7 +46,7 @@
    // Capture inputs now: board arrays change before the asynchronous transaction.
    const board=snapshot(pos),info=copy(meta),at=now();
    task(()=>store.change(gameId,game=>game||{
-    id:gameId,schema:SCHEMA,app:APP,engine:ENGINE,profile:info.profile,mode:info.mode,
+    id:gameId,schema:SCHEMA,app:APP,engine:ENGINE,profile:info.profile,audience:info.profile==='public'?'public':'family',mode:info.mode,
     level:info.level,partial:!!info.partial,analysisEligible:info.mode==='ai'&&!info.partial,
     hasUndo:false,resumes:0,flags:0,status:board.win!==null?'completed':'in_progress',
     startedAt:at,updatedAt:at,revision:1,ackedRevision:0,
@@ -108,7 +108,7 @@
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
    try{
     const response=await fetcher(config.url+path,{method:'POST',signal:controller.signal,
-     headers:{apikey:config.publishableKey,'Content-Type':'application/json',...(token?{'X-Upload-Token':token}:{})},
+     headers:{apikey:config.publishableKey,'Content-Type':'application/json',...(token?{'X-Upload-Token':token}:{}),...(options.familyHeaders?.()||{})},
      body:JSON.stringify(body)});
     if(!response.ok)throw Error('Sync HTTP '+response.status);
     return response.json();
@@ -127,15 +127,18 @@
   }
   async function sync(){
    if(syncing)return syncing;
+   if(options.analytics?.()===false)return {skipped:true};
    if(!configured()||options.online?.()===false||options.visible?.()===false)return {skipped:true};
    syncing=(async()=>{
     const pending=(await games()).filter(g=>g.revision>g.ackedRevision);
     if(!pending.length)return {sent:0};
     const token=uploadToken();let sent=0;
     for(const game of pending){
+     if(options.canSyncProfile&&!options.canSyncProfile(game.profile))continue;
+     if(options.analytics?.()===false)break;
      const revision=game.revision;
      const {ackedRevision,...payload}=game;
-     const ack=await request('/functions/v1/bg-journal',{game:payload},token);
+     const ack=await request('/functions/v1/club-journal',{game:payload},token);
      if(ack?.id!==game.id||ack?.revision<revision)throw Error('Sync acknowledgment missing');
      await task(()=>store.change(game.id,current=>{
       if(current)current.ackedRevision=Math.max(current.ackedRevision,revision);
@@ -153,6 +156,9 @@
  if(root.document){
   root.BGJournal=createJournal({config:root.BG_JOURNAL_CONFIG||{},
    online:()=>root.navigator.onLine,visible:()=>!root.document.hidden,
+   analytics:()=>root.FamilyAccess?.analytics!==false,
+   familyHeaders:()=>root.FamilyAccess?.headers()||{},
+   canSyncProfile:profile=>profile==='public'||root.FamilyAccess?.isFamily===true,
    onChange:()=>root.dispatchEvent(new Event('bg-journal-change'))});
   const sync=()=>root.BGJournal.sync();
   root.addEventListener('online',sync);

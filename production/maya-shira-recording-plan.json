@@ -1,0 +1,2373 @@
+{
+  "voice": "Shira - Comforting Presence",
+  "voice_id": "d0be495c-5e23-4b88-b12d-bc42d38be9a5",
+  "model": "cartesia_sonic_3_5",
+  "creditsPer100Characters": 5,
+  "clipCount": 236,
+  "characters": 9652,
+  "estimatedCredits": 1230,
+  "status": "estimate_only_no_generation_submitted",
+  "clips": [
+    {
+      "id": "maya_001",
+      "text": "אני מאיה. נשחק בלבן, מהצד הקרוב אלינו. נוגעים בכלי ואז במשבצת שאליה רוצים להגיע. הלבן מתחיל, ואז התור עובר לשחור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 113,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_002",
+      "text": "נזיז את הרגלי הלבן צעד אחד קדימה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_003",
+      "text": "קדימה בשבילנו זה למעלה, באותו טור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_004",
+      "text": "ננסה עם כלי אחר.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_005",
+      "text": "המלך עדיין בשח.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 15,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_006",
+      "text": "אי אפשר לזוז לשם.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 17,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_007",
+      "text": "זה מהלך חוקי! הפעם נחפש יעד אחר.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_008",
+      "text": "קודם נבחר כלי לבן.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 18,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_009",
+      "text": "בצעד הראשון אפשר להתקדם גם שתי משבצות. ננסה שתיים!",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 50,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_010",
+      "text": "שתי המשבצות בדרך צריכות להיות ריקות.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 36,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_011",
+      "text": "רגלי אוכל באלכסון. איזה רגלי שחור אפשר לאכול?",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 45,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_012",
+      "text": "רגלי לא אוכל ישר. נחפש משבצת אחת קדימה והצידה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 46,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_013",
+      "text": "הצריח נראה כמו מגדל. הוא נוסע ישר, כמה משבצות שרוצים, ועוצר לפני כלי שלנו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 74,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_014",
+      "text": "נעלה עם הצריח עד לכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 23,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_015",
+      "text": "נשארים באותו טור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 17,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_016",
+      "text": "עכשיו נאכל את הסוס השחור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_017",
+      "text": "אפשר גם לנסוע הצידה, באותה שורה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_018",
+      "text": "נרד הכי רחוק שאפשר בלי לעבור דרך הרגלי שלנו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 44,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_019",
+      "text": "נעצור ממש לפני הרגלי הלבן.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 26,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_020",
+      "text": "הרץ נע רק באלכסון. בכל צעד הוא עובר הצידה וגם למעלה או למטה. הצבע של המשבצת נשאר אותו צבע.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 90,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_021",
+      "text": "נעלה באלכסון עד לכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 22,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_022",
+      "text": "שלוש משבצות למעלה ושלוש ימינה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_023",
+      "text": "האם הרץ יכול לאכול את הפרש השחור גם בדרך חזרה?",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 46,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_024",
+      "text": "נרד שמאלה באלכסון.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 18,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_025",
+      "text": "איזה משני הרגלים נמצא באלכסון של הרץ? נאכל אותו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 48,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_026",
+      "text": "הרגלי שממש מעלינו נמצא על צבע שונה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_027",
+      "text": "המלכה יודעת לנסוע ישר כמו צריח וגם באלכסון כמו רץ. בכל תור היא בוחרת כיוון אחד.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 79,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_028",
+      "text": "נוביל את המלכה ישר לכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_029",
+      "text": "נעלה ארבע משבצות.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 17,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_030",
+      "text": "נאכל את הצריח באלכסון.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 22,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_031",
+      "text": "נעלה ימינה על אותו צבע.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 23,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_032",
+      "text": "רגלי שלנו חוסם את הדרך למעלה. איזה רגלי שחור אפשר לאכול?",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 56,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_033",
+      "text": "המלכה לא קופצת. נחפש דרך פנויה שמאלה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_034",
+      "text": "הפרש נראה כמו סוס. הוא קופץ שתי משבצות בכיוון אחד ועוד אחת הצידה. רק משבצת הסיום חשובה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 87,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_035",
+      "text": "נקפוץ שתיים למעלה ואחת ימינה אל הכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 38,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_036",
+      "text": "סופרים שתיים ואז פונים פעם אחת.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 31,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_037",
+      "text": "הרגלים עומדים בדרך. נקפוץ מעליהם לכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_038",
+      "text": "הפרש הוא הכלי היחיד שיכול לקפוץ מעל כלים אחרים.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 47,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_039",
+      "text": "מי נמצא במרחק קפיצה? נאכל רגלי שחור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 36,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_040",
+      "text": "שתיים שמאלה ואחת למטה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 22,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_041",
+      "text": "המלך הולך רק משבצת אחת בכל כיוון. אסור לו להיכנס למקום שכלי שחור יכול לאכול בו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 79,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_042",
+      "text": "נזיז את המלך צעד קטן באלכסון אל הכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 38,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_043",
+      "text": "רק צעד אחד למעלה וימינה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_044",
+      "text": "נאכל את הרגלי השחור. אף אחד לא שומר עליו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 41,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_045",
+      "text": "המלך יכול גם לאכול באלכסון.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_046",
+      "text": "הצריח השחור שומר על הרגלי הימני. איזה רגלי בטוח לאכול?",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 54,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_047",
+      "text": "הרגלי הימני חוסם את הצריח. נבחר בשמאלי.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_048",
+      "text": "כשמאיימים על המלך שלנו קוראים לזה שַׁח. חייבים להציל אותו מיד. אפשר לברוח, לחסום או לאכול את הכלי המאיים.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 105,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_049",
+      "text": "הצריח מאיים מלמעלה. נברח לכוכב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 31,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_050",
+      "text": "נצא מהטור של הצריח.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 19,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_051",
+      "text": "הפעם נגן על המלך בעזרת הרץ.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_052",
+      "text": "נעמיד את הרץ בין המלך לבין הצריח.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_053",
+      "text": "הצריח התקרב מדי. נאכל אותו עם המלך.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_054",
+      "text": "הצריח צמוד אלינו ואינו מוגן.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_055",
+      "text": "יש כמה כללים מיוחדים. נתרגל אותם לאט, אחד בכל פעם.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 50,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_056",
+      "text": "בהצרחה מזיזים את המלך שתי משבצות לכיוון הצריח, והצריח עובר לצד השני שלו. ננסה לכיוון ימין.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 90,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_057",
+      "text": "המלך והצריח עוד לא זזו. הדרך פנויה והמלך לא נמצא בשח, לא עובר בשח ולא מסיים בשח.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 80,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_058",
+      "text": "רגלי שמגיע לקצה הלוח יכול להפוך למלכה, לצריח, לרץ או לפרש. נתקדם ונקבל מלכה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 76,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_059",
+      "text": "בתרגיל הזה נכתיר אוטומטית למלכה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_060",
+      "text": "הרגלי השחור התקדם עכשיו שתי משבצות ונחת לידנו. רק בתור הזה אפשר לאכול אותו כאילו התקדם אחת. קוראים לזה הכאה דרך הילוכו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 119,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_061",
+      "text": "נעלה באלכסון שמאלה אל המשבצת הריקה שמאחוריו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 44,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_062",
+      "text": "כשהמלך בשח ואין שום דרך להציל אותו, זה מט. המשחק נגמר בלי לאכול את המלך. אם אין מהלך חוקי אבל המלך לא בשח, זה פַּט, והתוצאה תיקו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 129,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_063",
+      "text": "נעלה עם הצריח לשורה האחרונה ונעשה מט.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_064",
+      "text": "הרגלים השחורים סוגרים על המלך שלהם.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_065",
+      "text": "נקרב את המלכה למלך השחור ונעשה מט. המלך שלנו ישמור עליה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 56,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_066",
+      "text": "נעמיד את המלכה באלכסון צמוד למלך השחור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_067",
+      "text": "עכשיו בלי כוכב. איפה המלכה יכולה לתת מט ליד המלך שלנו?",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 54,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_068",
+      "text": "משבצת אחת למעלה ושמאלה מהמלך הלבן.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_069",
+      "text": "עכשיו משחקים מההתחלה. הלבן מתחיל. אחרי כל מהלך שלנו השחור עונה. נסתכל מה השתנה לפני שנזוז שוב.",
+      "games": [
+        "chess"
+      ],
+      "kind": "intro",
+      "characters": 94,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_070",
+      "text": "נפתח דרך למלכה ולרץ. נקדם את הרגלי של המלך שתי משבצות.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 54,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_071",
+      "text": "הרגלי עומד ממש לפני המלך.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_072",
+      "text": "השחור הזיז רגלי. נפתח את הפרש הימני למקום שממנו הוא מאיים על הרגלי הזה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 71,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_073",
+      "text": "נקפוץ שתיים למעלה ואחת שמאלה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 29,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_074",
+      "text": "עכשיו נמשיך עד הסיום. בכל תור נבדוק אם המלך בטוח, ואם יש כלי שצריך להגן עליו. אפשר לבקש רמז.",
+      "games": [
+        "chess"
+      ],
+      "kind": "instruction",
+      "characters": 92,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_075",
+      "text": "נבחר כלי ונבדוק את הנקודות הירוקות. הן מראות לאן מותר לזוז.",
+      "games": [
+        "chess"
+      ],
+      "kind": "hint",
+      "characters": 59,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_076",
+      "text": "שח! נגן על המלך הלבן.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_077",
+      "text": "סיימנו את השיעור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 17,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_078",
+      "text": "בדיוק כך!",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 9,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_079",
+      "text": "יפה מאוד!",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 9,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_080",
+      "text": "הצלחנו!",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 7,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_081",
+      "text": "שח ומט! המלך לא יכול להינצל.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_082",
+      "text": "התור של השחור.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 14,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_083",
+      "text": "שח ומט! ניצחנו!",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 15,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_084",
+      "text": "השחור עשה מט. כל הכבוד ששיחקנו עד הסוף!",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_085",
+      "text": "תיקו! סיימנו משחק שלם.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 22,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_086",
+      "text": "אפשר להזיז את הכלי המסומן ליעד הכתום.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_087",
+      "text": "השחור הזיז רגלי.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_088",
+      "text": "שח! איך נציל את המלך?",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_089",
+      "text": "עכשיו התור שלנו.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_090",
+      "text": "השחור הזיז צריח.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_091",
+      "text": "השחור הזיז פרש.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 15,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_092",
+      "text": "השחור הזיז רץ.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 14,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_093",
+      "text": "השחור הזיז מלך.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 15,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_094",
+      "text": "השחור הזיז מלכה.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_095",
+      "text": "השחור אכל כלי.",
+      "games": [
+        "chess"
+      ],
+      "kind": "feedback",
+      "characters": 14,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_096",
+      "text": "אני מאיה. בדמקה שלנו משחקים על המשבצות הכהות. אנחנו הכלים הלבנים, שמתחילים בצד הקרוב אלינו ומתקדמים למעלה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 106,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_097",
+      "text": "באילו משבצות משחקים?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 20,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_098",
+      "text": "נחפש את המשבצות הכהות.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 22,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_099",
+      "text": "כמה כלים יש לכל צד בתחילת משחק?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 31,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_100",
+      "text": "שלוש שורות, בכל אחת ארבעה כלים.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 31,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_101",
+      "text": "נבחר את הכלי הלבן ונזיז אותו למשבצת דלת ארבע המסומנת.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 53,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_102",
+      "text": "נעים צעד אחד באלכסון קדימה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_103",
+      "text": "כלי רגיל נע משבצת אחת באלכסון קדימה, אל מקום פנוי. נתרגל לשני הצדדים.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 69,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_104",
+      "text": "נלך באלכסון שמאלה אל בית ארבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_105",
+      "text": "בוחרים קודם את גימל שלוש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_106",
+      "text": "נלך באלכסון ימינה אל וו ארבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 29,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_107",
+      "text": "צעד אחד למעלה וימינה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_108",
+      "text": "האם כלי רגיל יכול לנוע ישר קדימה?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_109",
+      "text": "התנועה היא תמיד באלכסון.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_110",
+      "text": "כלי אינו יכול לעמוד על כלי אחר. במהלך רגיל לא קופצים מעל הכלים שלנו.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 68,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_111",
+      "text": "הכלי שלנו חוסם משמאל. נלך עם גימל שלוש ימינה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 45,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_112",
+      "text": "דלת ארבע פנויה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 15,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_113",
+      "text": "המשבצת תפוסה בכלי שלנו. אפשר לנחות עליה?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 40,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_114",
+      "text": "בכל משבצת יכול לעמוד כלי אחד.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 29,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_115",
+      "text": "הפעם הדרך מימין חסומה. נלך שמאלה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_116",
+      "text": "מדלגים על הכלי שלנו רק בדמיון, במשחק בוחרים דרך פנויה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 54,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_117",
+      "text": "כדי לאכול כלי יריב צמוד קופצים מעליו באלכסון ונוחתים במשבצת פנויה אחריו. הכלי שנאכל יורד מהלוח.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 95,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_118",
+      "text": "נקפוץ מעל הכלי השחור וננחת בהא חמש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_119",
+      "text": "שתי משבצות באלכסון, מעל השחור.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_120",
+      "text": "הפעם נאכל שמאלה וננחת בגימל חמש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_121",
+      "text": "נבחר הא שלוש ואז גימל חמש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 26,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_122",
+      "text": "איפה נוחתים אחרי אכילה?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 23,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_123",
+      "text": "קופצים מעל היריב, ולא עוצרים עליו.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_124",
+      "text": "בכללים של המשחקייה, כשאפשר לאכול חייבים לאכול. מהלך רגיל לא זמין באותו תור.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 75,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_125",
+      "text": "יש אכילה אפשרית. אפשר לבחור צעד רגיל?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_126",
+      "text": "קודם מחפשים אכילות בכל הלוח.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_127",
+      "text": "יש שני כלים לבנים. נבחר את זה שיכול לאכול.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 42,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_128",
+      "text": "גימל שלוש יכול לקפוץ מעל דלת ארבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_129",
+      "text": "נמצא את האכילה משמאל.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_130",
+      "text": "הכלי בהא שלוש יכול לקפוץ לגימל חמש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_131",
+      "text": "אחרי אכילה בודקים אם אותו כלי יכול לאכול שוב. אם כן, ממשיכים באותו תור עד סוף הרצף.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 83,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_132",
+      "text": "נקפוץ מבית שתיים לדלת ארבע, ואז לוו שש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_133",
+      "text": "שתי קפיצות עם אותו כלי. לוחצים על כל נחיתה בנפרד.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 49,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_134",
+      "text": "נקפוץ פעמיים שמאלה: להא חמש ואז לגימל שבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 42,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_135",
+      "text": "אחרי הקפיצה הראשונה לא מחליפים כלי.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_136",
+      "text": "אחרי קפיצה אפשר לאכול שוב. מה עושים?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 36,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_137",
+      "text": "חייבים להשלים את רצף האכילות.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 29,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_138",
+      "text": "כלי רגיל שמגיע לשורה הרחוקה הופך למלך. סימן הכתר מזכיר שהוא יכול לנוע גם לאחור.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 79,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_139",
+      "text": "נעלה לדלת שמונה ונקבל מלך.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 26,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_140",
+      "text": "השורה העליונה היא שורת ההכתרה שלנו.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_141",
+      "text": "נכתיר עוד כלי, הפעם בוו שמונה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_142",
+      "text": "נעים צעד אחד באלכסון אל הקצה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 29,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_143",
+      "text": "מתי כלי הופך למלך?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 18,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_144",
+      "text": "המלך נוצר כשמגיעים לקצה שמול נקודת ההתחלה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 42,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_145",
+      "text": "בגרסה הזאת המלך נע משבצת אחת באלכסון, קדימה או אחורה. הוא אוכל בקפיצה מעל כלי צמוד, גם לאחור.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 93,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_146",
+      "text": "נחזיר את המלך לגימל שלוש.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_147",
+      "text": "צעד באלכסון למטה ושמאלה.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_148",
+      "text": "נאכל לאחור וננחת בבית שתיים.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_149",
+      "text": "מלך יכול לקפוץ גם לכיוון הבית שלנו.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_150",
+      "text": "כמה משבצות מלך נע במהלך רגיל כאן?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_151",
+      "text": "המלך שלנו קצר צעדים, ואינו מלך מעופף.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_152",
+      "text": "לפני כל תור מחפשים אכילות. אחר כך בודקים אם היעד פנוי ומה היריב יוכל לעשות בתור הבא.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 84,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_153",
+      "text": "מה בודקים ראשון?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 16,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_154",
+      "text": "חובת האכילה קודמת לצעד רגיל.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_155",
+      "text": "נבצע רצף של שתי אכילות ונבדוק את כל הדרך.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 41,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_156",
+      "text": "אחרי הא חמש אפשר לקפוץ גם לזין שבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_157",
+      "text": "כדאי לבדוק מה היריב יכול לאכול אחרי המהלך שלנו?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 47,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_158",
+      "text": "מסתכלים גם על התור הבא.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 23,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_159",
+      "text": "נחבר את הכללים: אלכסונים, חובת אכילה, רצף קפיצות והכתרה. אפשר לחזור למשחק ולבקש עזרה בכל רגע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "intro",
+      "characters": 93,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_160",
+      "text": "נמצא את האכילה מגימל חמש להא שבע.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_161",
+      "text": "אוכלים רק קדימה עם כלי רגיל בגרסה שלנו.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_162",
+      "text": "מתי מנצחים?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 11,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_163",
+      "text": "משחק מסתיים גם כשהיריב חסום לגמרי.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_164",
+      "text": "הכלי שלנו הוכתר למלך. לאן הוא יכול לנוע?",
+      "games": [
+        "draughts"
+      ],
+      "kind": "instruction",
+      "characters": 40,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_165",
+      "text": "מלך נע גם לאחור, משבצת אחת באלכסון.",
+      "games": [
+        "draughts"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_166",
+      "text": "אני מאיה. לכל צד חמישה עשר כלים. המטרה היא להביא את כולם לבית שלנו, ואז להוציא אותם מהלוח. הכלים הלבנים שלנו מתקדמים ממספר גבוה למספר נמוך.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 139,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_167",
+      "text": "כמה כלים יש לכל צד?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 19,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_168",
+      "text": "לכל שחקן חמישה עשר כלים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_169",
+      "text": "איפה הבית של הלבן בתרגילים שלנו?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_170",
+      "text": "זה הרבע האחרון לפני היציאה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_171",
+      "text": "נזיז כלי מנקודה שמונה לנקודה שש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_172",
+      "text": "סופרים שתי נקודות לכיוון המספרים הקטנים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 40,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_173",
+      "text": "כל קובייה היא צעד נפרד. אפשר להזיז שני כלים שונים, או אותו כלי בשני צעדים חוקיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 81,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_174",
+      "text": "יצא שלוש. נתקדם מתשע לשש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_175",
+      "text": "תשע פחות שלוש הן שש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 20,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_176",
+      "text": "יצא חמש. נגיע מאחת עשרה לשש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_177",
+      "text": "סופרים חמש נקודות.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 18,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_178",
+      "text": "יצאו שלוש ושתיים. האם זה תמיד צעד אחד של חמש?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 45,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_179",
+      "text": "כל קובייה היא צעד נפרד.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 23,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_180",
+      "text": "ננסה להשתמש בשתי הקוביות. חייבים להשתמש בשתיהן כשאפשר. אותו כלי יכול לנוע פעמיים אם כל נחיתה מותרת.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 99,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_181",
+      "text": "נלך משמונה לחמש, ואז מחמש לשלוש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_182",
+      "text": "קודם שלוש, אחר כך שתיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_183",
+      "text": "נשתמש בארבע ואז באחת עם אותו כלי.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_184",
+      "text": "עשר לשש, ואז שש לחמש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_185",
+      "text": "אפשר להשתמש בשתי קוביות. מותר לוותר על אחת?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 43,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_186",
+      "text": "חובה להשתמש במספר הקוביות המרבי שאפשר.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 38,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_187",
+      "text": "שני כלים של היריב או יותר סוגרים נקודה. אי אפשר לנחות בה. כלים שלנו אינם חוסמים אותנו.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 86,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_188",
+      "text": "על הנקודה יש שני כלים שחורים. אפשר לנחות בה?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 44,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_189",
+      "text": "שני כלים של היריב סוגרים את הנקודה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_190",
+      "text": "על שש יש כלים לבנים שלנו. נצרף אליהם עוד כלי.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 45,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_191",
+      "text": "מותר לנחות על הכלים שלנו.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 25,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_192",
+      "text": "שש סגורה. נזיז במקום זאת מחמש לשלוש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 36,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_193",
+      "text": "הכלי בשמונה חסום לקובייה שתיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 31,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_194",
+      "text": "כלי יריב שעומד לבד נקרא כלי חשוף. אפשר לנחות עליו ולשלוח אותו אל הבר שבמרכז.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 76,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_195",
+      "text": "ננחת על השחור הבודד בנקודה שש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_196",
+      "text": "כלי אחד אינו סוגר נקודה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_197",
+      "text": "נאכל את הכלי החשוף בשבע.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 24,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_198",
+      "text": "מעשר לשבע עם הקובייה שלוש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 26,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_199",
+      "text": "לאן עובר הכלי שנאכל?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 20,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_200",
+      "text": "הוא יחזור ללוח דרך הבית של היריב.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 33,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_201",
+      "text": "אם יש לנו כלי על הבר, חייבים להחזיר אותו לפני שמזיזים כלי אחר. הלבן חוזר דרך נקודות עשרים וארבע עד תשע עשרה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 108,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_202",
+      "text": "נבחר את הבר ונכניס את הכלי לנקודה עשרים וארבע.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 46,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_203",
+      "text": "קובייה אחת מחזירה את הלבן לעשרים וארבע.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_204",
+      "text": "יצא שלוש. נחזור מהבר לנקודה עשרים ושתיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 41,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_205",
+      "text": "סופרים מהקצה של הבית השחור.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_206",
+      "text": "יש כלי על הבר והכניסה חסומה. אפשר להזיז כלי אחר?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 48,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_207",
+      "text": "קודם חייבים להחזיר את כל הכלים מהבר.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 36,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_208",
+      "text": "כששתי הקוביות מראות אותו מספר, זה דאבל. מקבלים ארבעה צעדים של אותו מספר, כל עוד אפשר לשחק אותם כחוק.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 100,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_209",
+      "text": "כמה צעדים מקבלים בדאבל שלוש?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 28,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_210",
+      "text": "דאבל נותן ארבע קוביות זהות.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_211",
+      "text": "נעשה ארבעה צעדים של שתיים עם אותו כלי.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 38,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_212",
+      "text": "שתים עשרה, עשר, שמונה, שש וארבע.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_213",
+      "text": "כל ארבעת הצעדים חייבים להיות עם אותו כלי?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 41,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_214",
+      "text": "כל צעד יכול להיות עם כלי אחר, לפי המצב.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 39,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_215",
+      "text": "אפשר להתחיל להוציא רק כשכל הכלים שנשארו לנו נמצאים בבית, בנקודות אחת עד שש. כלי על הבר או מחוץ לבית מעכב את ההוצאה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 115,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_216",
+      "text": "נכניס את הכלי האחרון שמחוץ לבית, משבע לשש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 42,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_217",
+      "text": "כל הכלים שלנו יהיו עכשיו בנקודות אחת עד שש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 43,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_218",
+      "text": "נשאר כלי בנקודה שמונה. אפשר כבר להוציא כלי מאחת?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 48,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_219",
+      "text": "קודם מביאים גם את הכלי שבשמונה הביתה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 37,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_220",
+      "text": "נביא את הכלי מתשע אל הבית, לנקודה חמש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 38,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_221",
+      "text": "תשע פחות ארבע הן חמש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 21,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_222",
+      "text": "כשכולם בבית, קובייה מתאימה יכולה להוציא כלי. אם אין כלי בנקודה המתאימה, אפשר להוציא מנקודה נמוכה יותר רק כשאין כלים רחוקים ממנה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 128,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_223",
+      "text": "נוציא את הכלי מנקודה שלוש.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 26,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_224",
+      "text": "בוחרים שלוש ואז את כפתור ההוצאה.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 32,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_225",
+      "text": "יצא שש, והכלי הרחוק ביותר שלנו בשתיים. נוציא אותו.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 50,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_226",
+      "text": "אין כלים שלנו בנקודה גבוהה משתיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_227",
+      "text": "כלי אחד באחת וכלי אחד בשש. יצא שתיים. אפשר להוציא מאחת?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 55,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_228",
+      "text": "הכלי שבשש רחוק יותר, לכן לא מוציאים מאחת עם שתיים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 50,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_229",
+      "text": "עכשיו נחבר את הכל: קוביות, חסימות, אכילה, חזרה מהבר והוצאה. המנצח הוא הראשון שמוציא את כל חמישה עשר הכלים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "intro",
+      "characters": 106,
+      "estimatedCredits": 10
+    },
+    {
+      "id": "maya_230",
+      "text": "נוציא את הכלי האחרון וננצח בתרגיל.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 34,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_231",
+      "text": "נותר כלי אחד באחת. נוציא אותו.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 30,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_232",
+      "text": "שני צעדים אפשריים, אבל רק אחד משתמש בשתי הקוביות. מה בוחרים?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 60,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_233",
+      "text": "צריך להשתמש בכמה שיותר קוביות כחוק.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 35,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_234",
+      "text": "מה כדאי לעשות לפני שמזיזים?",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "instruction",
+      "characters": 27,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_235",
+      "text": "נבדוק אם יש כלים על הבר, חסימות וכלים חשופים.",
+      "games": [
+        "backgammon"
+      ],
+      "kind": "hint",
+      "characters": 45,
+      "estimatedCredits": 5
+    },
+    {
+      "id": "maya_236",
+      "text": "יפה מאוד! פתרנו את המשימה.",
+      "games": [
+        "backgammon",
+        "draughts"
+      ],
+      "kind": "feedback",
+      "characters": 26,
+      "estimatedCredits": 5
+    }
+  ]
+}

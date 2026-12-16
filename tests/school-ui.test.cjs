@@ -4,7 +4,7 @@ function launch(){
  const elements={},timers=[];
  function element(){return {dataset:{},classList:{add(){}},setAttribute(){},append(){},replaceChildren(){}}}
  const context=vm.createContext({localStorage:storage,document:{getElementById:id=>elements[id]??=element(),createElement:element,addEventListener(){}},navigator:{onLine:false},crypto:require('node:crypto').webcrypto,performance,clearTimeout(){},setTimeout(f){timers.push(f)},setInterval(){},addEventListener(){},scrollTo(){}});
- context.window=context;
+ context.window=context;context.MayaVoice={stop(){},speak(){}};context.FamilyAccess={isFamily:true,profiles:[{id:'emil',label:'אמיל',icon:'🎲'},{id:'nur',label:'נור',icon:'🐲'},{id:'dad',label:'אבא',icon:'☕'},{id:'mom',label:'אמא',icon:'🌷'},{id:'guest',label:'אורח',icon:'👋'}]};
  for(const f of ['profiles','practice','chess','engine','lessons','school'])vm.runInContext(fs.readFileSync(__dirname+'/../'+f+'.js','utf8'),context);
  return code=>{if(code==='timer')return timers.pop()();return vm.runInContext(code,context)};
 }

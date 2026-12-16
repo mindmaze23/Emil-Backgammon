@@ -1,7 +1,7 @@
-<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8">
+<!doctype html><html class="club-loading" dir="rtl" lang="he"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>לומדים שחמט עם מאיה</title>
-<style>
+<link rel="stylesheet" href="club.css"><style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#23555a,#0a242c 80%);min-height:100dvh;color:#fff5dc;font:17px/1.4 Arial,sans-serif}
 main{max-width:820px;padding:12px;margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
 button,a,select{background:#21454d;color:inherit;border:1px solid #ffffff35;border-radius:13px;text-decoration:none;font:inherit;font-weight:bold;padding:9px 12px;cursor:pointer;touch-action:manipulation}
@@ -25,9 +25,15 @@ h1,h2,p{margin:.35em 0}h1,h2,b{color:#ffda95}h1{font-size:clamp(24px,5vw,34px)}s
 @media(min-width:760px){#panel{display:grid;grid-template-columns:1fr 55%;align-items:center;gap:16px}#board{width:100%}}
 @media(max-width:520px){button,a,select{font-size:15px;padding:9px}main{padding:9px}#msg{font-size:17px}h2{font-size:21px}}
 [hidden]{display:none!important}
+#board.bg-course{display:grid;grid-template-columns:repeat(12,1fr);aspect-ratio:1.8;width:100%;min-height:240px;background:#d0a16b;gap:1px}
+#board.bg-course button{font:14px/1.7 Arial;white-space:pre-line;background:#975a3e;color:#fff4d5;border-radius:3px}
+#board.bg-course button:nth-child(even){background:#e9c58e;color:#392920}
+#board.bg-course .bg-course-info{grid-column:1/-1;margin:0;padding:3px;color:#fff1d3;background:#23434a;font:16px Arial}
+#board.bg-course .pick{outline:3px solid #ffaa33;outline-offset:-3px}
+#mayaChoices{gap:10px;margin:12px 0}#mayaChoices button{min-height:48px;min-width:110px}
 </style>
 <main>
-<header><a href="./#chess">→ לשחמט</a><strong id="who"></strong><a href="./">⌂ החלפת שחקן</a></header>
+<header><a href="./#chess">→ לשחמט</a><strong id="who"></strong><a href="./">⌂ כל המשחקים</a></header>
 <p id="warning"></p>
 <section id="home">
 <div class="hero"><h1>לומדים שחמט עם מאיה</h1><p id="summary"></p><progress id="meter" max="30"></progress><p id="review"></p>
@@ -42,6 +48,4 @@ h1,h2,p{margin:.35em 0}h1,h2,b{color:#ffda95}h1{font-size:clamp(24px,5vw,34px)}s
 <div id="board" aria-label="לוח שחמט"></div></div>
 </section>
 </main>
-<script src="profiles.js"></script><script src="bg-journal-config.js"></script><script src="practice.js"></script>
-<script src="chess.js"></script><script src="engine.js"></script><script src="lessons.js"></script><script src="school.js"></script>
-</html>
+<script src="club-bootstrap.js" data-page="school"></script></html>

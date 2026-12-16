@@ -17,21 +17,9 @@ function eventLog(type){
  }
  save();try{Practice.record(i+1,j+1,type)}catch{warning()}
 }
-function stopVoice(){voiceId++;window.speechSynthesis?.cancel()}
-function speak(text){
- stopVoice();el('voiceError').textContent='';
- if(!data.sound)return;
- const id=voiceId,synth=window.speechSynthesis;
- const unavailable=()=>{if(id===voiceId)el('voiceError').textContent='אין כרגע קריינות בעברית. אפשר להפעיל קול עברי בהגדרות המכשיר וללחוץ על ״לשמוע שוב״.'};
- if(!synth)return unavailable();
- const voices=synth.getVoices().filter(v=>/^(he|iw)(-|_|$)/i.test(v.lang));
- const voice=voices.find(v=>/carmit|hila|liat|ayala|female|כרמית|הילה/i.test(v.name))||voices[0];
- if(!voice&&synth.getVoices().length)return unavailable();
- const u=new SpeechSynthesisUtterance(text);
- u.lang='he-IL';if(voice)u.voice=voice;u.rate=.87;
- u.onerror=unavailable;synth.speak(u);
-}
-function say(text){last=text;el('msg').textContent=text;speak(text)}
+function stopVoice(){voiceId++;MayaVoice.stop()}
+function speak(text){stopVoice();el('voiceError').textContent='';if(data.sound)MayaVoice.speak(text,el('voiceError'))}
+function say(text){last=text;el('msg').textContent=Array.isArray(text)?text.join(' '):text;speak(text)}
 function soundLabel(){el('sound').textContent=data.sound?'🔊 קול פעיל':'🔇 ללא קול'}
 el('sound').onclick=()=>{data.sound=!data.sound;save();soundLabel();speak(last)};
 el('again').onclick=()=>{data.sound=true;save();soundLabel();speak(last)};
@@ -89,7 +77,7 @@ function openTask(n){
  el('next').hidden=true;el('hint').hidden=false;el('restart').hidden=!full();
  if(full())for(const san of data.history)game.move(san);
  soundLabel();drawBoard();
- say((j===0?course[i][1]+' ':'')+active[2]);
+ say([...(j===0?[course[i][1]]:[]),active[2]]);
  if(full()&&endGame())return;
  if(full()&&game.turn()==='b')computerTurn();
  else if(full()&&game.in_check())say('שח! נגן על המלך הלבן.');
@@ -117,7 +105,7 @@ function drawBoard(){
   btn.onclick=()=>tap(square);board.append(btn);
  }
 }
-function miss(type,text){eventLog(type);say(text+' '+active[3]);drawBoard()}
+function miss(type,text){eventLog(type);say([text,active[3]]);drawBoard()}
 function tap(square){
  if(done||game.turn()!=='w')return;
  const p=game.get(square);
@@ -126,7 +114,7 @@ function tap(square){
   if(!full()&&square!==active[1].slice(0,2))return miss('wrong_piece','ננסה עם כלי אחר.');
   selected=square;drawBoard();return;
  }
- if(!selected){say('קודם נבחר כלי לבן. '+active[2]);return}
+ if(!selected){say(['קודם נבחר כלי לבן.',active[2]]);return}
  const move={from:selected,to:square,promotion:'q'};
  const legal=game.moves({square:selected,verbose:true}).some(m=>m.to===square);
  if(!legal)return miss('illegal',game.in_check()?'המלך עדיין בשח.':'אי אפשר לזוז לשם.');
@@ -140,7 +128,7 @@ function computerTurn(){
  timer=setTimeout(()=>{
   const played=game.move(search(game,null,-1,1));
   data.history.push(played.san);save();drawBoard();
-  if(!endGame())say((played.captured?'השחור אכל כלי. ':'השחור הזיז '+names[played.piece]+'. ')+(game.in_check()?'שח! איך נציל את המלך?':'עכשיו התור שלנו.'));
+  if(!endGame())say([played.captured?'השחור אכל כלי.':'השחור הזיז '+names[played.piece]+'.',game.in_check()?'שח! איך נציל את המלך?':'עכשיו התור שלנו.']);
  },850);
 }
 function endGame(){
@@ -153,7 +141,7 @@ function endGame(){
 function finish(outcome,msg){
  done=true;eventLog(outcome);el('next').hidden=false;el('hint').hidden=true;
  el('next').textContent=j===2?'לשיעורים':'ממשיכים ←';
- say(msg+(j===2?' סיימנו את השיעור.':''));
+ say([msg,...(j===2?['סיימנו את השיעור.']:[])]);
 }
 el('hint').onclick=()=>{
  if(done||game.turn()!=='w')return;

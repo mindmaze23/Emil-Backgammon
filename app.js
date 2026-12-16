@@ -37,7 +37,7 @@ function route(){
  serial++;busy=false;$('pop').close();
  let hash=location.hash,home=!['#chess','#draughts'].includes(hash);
  $('lobby').hidden=!home;$('play').hidden=home;if(home)return;
- chess=hash==='#chess';$('teacher').style.display=chess?'inline-block':'none';$('title').textContent=(chess?'שחמט':'דמקה')+' של '+player.label;
+ chess=hash==='#chess';$('teacher').href='school.html?game='+(chess?'chess':'draughts');$('title').textContent=(chess?'שחמט':'דמקה')+(window.FamilyAccess?.isFamily?' של '+player.label:'');
  enter(get(hash,0),true)
 }
 function enter(n,restore=false){

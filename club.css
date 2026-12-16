@@ -1,0 +1,13 @@
+.club-loading main{visibility:hidden}
+#magicBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0a242c;color:#fff1d6;font:14px Arial,sans-serif}
+#magicBar button{font:700 15px Arial,sans-serif;border:1px solid #f2c47888;background:#21454d;color:#ffe1a9;border-radius:13px;padding:9px 13px;cursor:pointer;min-height:42px}
+#analyticsChoice{display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;max-width:235px}
+#magicDialog{width:min(92vw,430px);background:#12373f;color:#fff0d5;border:2px solid #d3aa70;border-radius:22px;padding:22px;text-align:center}
+#magicDialog::backdrop{background:#06191bd9}
+#magicDialog input{display:block;margin:12px auto;font:28px monospace;text-align:center;width:190px;max-width:100%;padding:9px;border:2px solid #e7c690;border-radius:12px;direction:ltr}
+#magicDialog button{margin:5px;padding:10px;border-radius:12px;cursor:pointer;background:#f5c784;color:#302414}
+#magicDialog [role=alert]{min-height:24px;color:#ffd29b}
+#play{height:calc(100dvh - 70px)}
+@media(max-width:500px){#magicBar{padding:5px 8px;gap:4px}#analyticsChoice{max-width:175px;font-size:11px}}
+
+#clubPrivacy{position:relative;font-size:12px}#clubPrivacy summary{font:inherit;background:none;color:inherit;padding:5px;cursor:pointer}#clubPrivacy p{position:absolute;z-index:20;top:100%;left:0;width:min(85vw,320px);padding:14px;background:#14343c;border:1px solid #e3be80;border-radius:12px;line-height:1.6;box-shadow:0 5px 20px #0008;text-align:right}

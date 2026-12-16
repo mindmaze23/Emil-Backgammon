@@ -1,10 +1,5 @@
 // Add a player with a permanent id and label. Never reuse an id.
-const players=Object.freeze([
- {id:'emil',label:'אמיל',icon:'🎲'},
- {id:'nur',label:'נור',icon:'🐲'},
- {id:'dad',label:'אבא',icon:'☕'},
- {id:'guest',label:'אורח',icon:'👋'}
-]);
+const players=Object.freeze(window.FamilyAccess?.isFamily?window.FamilyAccess.profiles:[{id:'public',label:'שחקן',icon:'🎲'}]);
 const profileKey='emil.club.active.v1';
 function currentPlayer(){
  let id;try{id=localStorage.getItem(profileKey)}catch{}
@@ -18,7 +13,7 @@ const playerData=(()=>{
 })();
 function showProfiles(){
  const box=document.getElementById('profiles');
- if(!box)return;
+ if(!box||!window.FamilyAccess?.isFamily)return;
  const menu=document.createElement('details'),label=document.createElement('summary'),list=document.createElement('div');
  label.textContent=player.icon+' '+player.label+'  ▾';
  label.setAttribute('aria-label','החלפת שחקן, עכשיו '+player.label);
