@@ -10,6 +10,7 @@ function labels(){el('sound').textContent=data.sound?'🔊 קול פעיל':'�
 function record(outcome){try{Practice.record(lessonIndex+1,taskIndex+1,outcome,gameId)}catch{}save()}
 el('who').textContent=player.icon+' '+player.label;
 document.title='לומדים '+name+' עם מאיה';el('home').querySelector('h1').textContent=document.title;
+el('board').setAttribute('aria-label','לוח '+name);
 const back=document.querySelector('header a');back.href=gameId==='draughts'?'./#draughts':'./backgammon.html';back.textContent='→ ל'+name;
 document.querySelector('header a:last-child').textContent='⌂ כל המשחקים';
 const choices=document.createElement('nav');choices.id='mayaChoices';el('msg').after(choices);
