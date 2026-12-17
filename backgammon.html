@@ -289,9 +289,17 @@ function resign(){
  bgSearch?.cancel();clearTimeout(timer);epoch++;sel=null;lastPointTap=null;
  s.resignedBy=loser;s.win=winner;conclude();
 }
+function tryComputerResign(){
+ if(mode!=='ai'||s.win!==null||match?.opening||match?.pending!=null||throwing)return false;
+ const base=BGResign.prove(s);
+ if(!base)return false;
+ bgSearch?.cancel();clearTimeout(timer);epoch++;sel=null;lastPointTap=null;
+ s.resignedBy=1;s.autoResignPoints=base;s.win=0;
+ conclude();return true;
+}
 function result(){
  const base=match?.drop?1:points(s);
- return {winner:s.win,points:match?match.award:base,base,match,...(s.resignedBy!=null?{reason:"resignation",resignedBy:s.resignedBy}:{})};
+ return {winner:s.win,points:match?match.award:base,base,match,...(s.resignedBy!=null?{reason:"resignation",resignedBy:s.resignedBy,...(s.autoResignPoints?{automatic:true,proof:"zero_possible_better_outcome"}:{})}:{})};
 }
 function conclude(){
  if(mode==='train'&&training){gradeTraining();training.turns++;finishTraining();return}
@@ -316,6 +324,7 @@ function answerCube(yes){
  draw();if(by===1)later(roll,900);
 }
 function computerBeforeRoll(){
+ if(tryComputerResign())return;
  if(match&&Match25.wantsDouble(match,s))offerCube(1);else roll();
 }
 function showRace(){
@@ -357,8 +366,10 @@ function showMatch(){
   $('roll').textContent='הטלת פתיחה';
   $('status').textContent='קובייה לכל צד · הגבוה מתחיל';
  }else if(s.win!==null){
-  $('status').textContent=(s.win?'המחשב ניצח':'ניצחת')+(m.over?' במאץ׳!':' במשחקון')+' · '+
-   (s.resignedBy!=null?'כניעה':m.drop?'סירוב להכפלה':['','ניצחון רגיל','מארס','מארס טורקי'][points(s)])+' (+'+m.award+')';
+  const kind=['','ניצחון רגיל','מארס','מארס טורקי'][points(s)];
+  $('status').textContent=s.autoResignPoints?'המחשב נכנע · '+kind+' (+'+m.award+')'+(m.over?' · ניצחת במאץ׳!':''):
+   (s.win?'המחשב ניצח':'ניצחת')+(m.over?' במאץ׳!':' במשחקון')+' · '+
+   (s.resignedBy!=null?'כניעה':m.drop?'סירוב להכפלה':kind)+' (+'+m.award+')';
  }
 }
 
@@ -415,7 +426,7 @@ function resumeGame(m,explicit=false){
  if(!data?.s?.p||data.s.p.length!==24||(slot==='emil.v4.match25'&&!data.match)||(m==='train'&&!data.training?.target))return start(m,true,slot);
  activeSlot=slot;mode=m;match=slot==='emil.v4.match25'?data.match:null;s=data.s;training=m==='train'?data.training:null;history=data.undo||[];sel=null;attachJournal(data.journalId,true);
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';draw();
- if(s.win!==null||match?.pending===1||trainingDone())return;
+ if(s.win!==null||match?.pending===1||trainingDone()||tryComputerResign())return;
  if(isAI()&&s.rolled&&s.d.length&&legal().length){waiting=!$('autoComputer').checked&&mode!=='train';draw();if(!waiting)ai()}
  else if(s.rolled&&(!s.d.length||!legal().length))later(end,450);
  else if(isAI())later(computerBeforeRoll,1200);
@@ -470,7 +481,8 @@ function start(m,reset=false,slot=null){
  s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();if(mode==='train'&&training&&s.t===0)training.turnStart=clone(s);throwing=true;waiting=false;logGameEvent('roll',{position:BGJournal.snapshot(s),level:+$('level').value});
  if(first||!isAI())$('note').textContent='';draw();
  later(()=>{
-  throwing=false;waiting=isAI()&&mode!=='train'&&!$('autoComputer').checked;draw();
+  throwing=false;if(tryComputerResign())return;
+  waiting=isAI()&&mode!=='train'&&!$('autoComputer').checked;draw();
   if(isAI()){if(!waiting)ai()}
   else if(!legal().length)later(end,1100);
  },motion()?990:320);
@@ -479,7 +491,7 @@ function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e
  const same=best.seq[0].a===m.a&&best.seq[0].b===m.b;
  const actual=!same&&(!s.d.length||!legal().length)?'סיכון בסיום שלך: '+danger(s,s.t)+'/36. ':'';
  $('note').textContent=actual+(same?'בחירת המאמן: ':'חלופה: ')+best.text;
-}if(s.off[s.t]===15){s.win=s.t;conclude();return;}draw();if(!s.d.length||!legal().length)later(end,isAI()?900:450);else if(isAI())later(ai,700);}function ai(){
+}if(s.off[s.t]===15){s.win=s.t;conclude();return;}if(tryComputerResign())return;draw();if(!s.d.length||!legal().length)later(end,isAI()?900:450);else if(isAI())later(ai,700);}function ai(){
  if(!isAI()||!s.rolled||s.win!==null||waiting||bgSearch||trainingDone())return;
  if(planned.length){play(planned.shift());return}
  if(!legal().length){end();return}
@@ -555,7 +567,7 @@ let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===nul
  $('next').hidden=!done||mode==='train';$('roll').hidden=done||(isAI()&&($('autoComputer').checked||mode==='train'));
  $('reset').hidden=mode==='train';$('reset').disabled=!scores[mode].some(Boolean);$('reset').textContent=mode==='ai'?'איפוס מול מחשב':'איפוס תוצאה';
  $('total').textContent=mode==='train'?'אימון ללא ניקוד':('לבן '+scores[mode][0]+'  ·  '+(mode==='ai'?'מחשב':'שחור')+' '+scores[mode][1]);
- if(done&&!trainingDone()){if(s.resignedBy!=null)$('status').textContent=(s.win?'השחור':'הלבן')+' ניצח בעקבות כניעה ·';const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
+ if(done&&!trainingDone()){if(s.autoResignPoints)$('status').textContent='המחשב נכנע ·';else if(s.resignedBy!=null)$('status').textContent=(s.win?'השחור':'הלבן')+' ניצח בעקבות כניעה ·';const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
  const cpu=isAI(),last=s.byComputer&&s.pair;
  const dice=last?s.pair:s.d;
  $('dice').textContent=throwing?'…':dice.map(d=>Array.from('⚀⚁⚂⚃⚄⚅')[d-1]).join(' ');

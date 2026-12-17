@@ -6,7 +6,7 @@
   await load('bg-journal-config.js');await load('family-access.js');await FamilyAccess.ready;
   await load('profiles.js');
   if(page==='backgammon'){
-   for(const src of ['bg-engine.js','bg-training.js','celebration.js','bg-master.js','bg-match.js','bg-routes.js','bg-journal.js'])await load(src);
+   for(const src of ['bg-engine.js','bg-training.js','celebration.js','bg-master.js','bg-resign.js','bg-match.js','bg-routes.js','bg-journal.js'])await load(src);
    for(const original of document.querySelectorAll('script[type="text/club"]')){const s=document.createElement('script');s.textContent=original.textContent;document.body.append(s)}
    document.getElementById('activePlayer').textContent=player.label;document.title=FamilyAccess.isFamily?'שש־בש של '+player.label:'שש־בש · המשחקייה של אמיל';
   }else if(page==='puzzles'){
