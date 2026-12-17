@@ -227,4 +227,4 @@ $('autoComputer').onchange=()=>{
  paint();scheduleComputer()
 };
 window.onhashchange=route;route();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='✓ אפשר לשחק גם ללא אינטרנט').catch(()=>$('offline').textContent='לא הצלחנו לשמור את המשחקים לשימוש ללא חיבור')
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Service worker registration failed',error));
