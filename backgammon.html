@@ -264,7 +264,7 @@ function renderTraining(){
  $('trainNext').hidden=!training.done;
 }
 function gradeTraining(){if(s.t!==0||!training.turnStart)return;const g=BGTraining.assess(training.turnStart,s,training);if(g.ok!==null)training.graded++;if(g.ok){training.correct++;if($('sound').checked)window.clubApplause?.()}if(training.turns===0)training.firstRisk=g.risk;training.feedback=g.text;training.turnStart=null;logGameEvent('training_feedback',{correct:g.ok,risk:g.risk,position:BGJournal.snapshot(s)})}
-function finishTraining(){training.done=true;waiting=throwing=false;planned=[];clearTimeout(timer);bgSearch?.cancel();let level=training.level;try{const total=+playerData.getItem('emil.training.streak')||0;const streak=training.correct===training.graded&&training.graded>0?Math.max(0,total)+1:training.correct<training.graded/2?Math.min(0,total)-1:0;if(streak>=2){level=Math.min(5,level+1);playerData.setItem('emil.training.streak','0')}else if(streak<=-2){level=Math.max(1,level-1);playerData.setItem('emil.training.streak','0')}else playerData.setItem('emil.training.streak',String(streak));playerData.setItem('emil.training.level',String(level))}catch{}logGameEvent('training_result',{training,position:BGJournal.snapshot(s)});draw()}
+function finishTraining(){training.done=true;waiting=throwing=passing=false;planned=[];clearTimeout(timer);bgSearch?.cancel();let level=training.level;try{const total=+playerData.getItem('emil.training.streak')||0;const streak=training.correct===training.graded&&training.graded>0?Math.max(0,total)+1:training.correct<training.graded/2?Math.min(0,total)-1:0;if(streak>=2){level=Math.min(5,level+1);playerData.setItem('emil.training.streak','0')}else if(streak<=-2){level=Math.max(1,level-1);playerData.setItem('emil.training.streak','0')}else playerData.setItem('emil.training.streak',String(streak));playerData.setItem('emil.training.level',String(level))}catch{}logGameEvent('training_result',{training,position:BGJournal.snapshot(s)});draw()}
 
 function newGame(){
  if(!confirm(match?'להתחיל מאץ׳ חדש עד 25 ולמחוק את הניקוד הנוכחי?':'להתחיל סיבוב חדש?'))return;
@@ -305,7 +305,7 @@ function conclude(){
  if(mode==='train'&&training){gradeTraining();training.turns++;finishTraining();return}
  if(match&&!match.drop)Match25.settle(match,s.win,points(s));
  logGameEvent('result',result());BGJournal.flush().then(()=>BGJournal.sync());
- history=[];waiting=throwing=false;planned=[];$('note').textContent='';
+ history=[];waiting=throwing=passing=false;planned=[];$('note').textContent='';
  if(!match&&mode!=='train'){scores[mode][s.win]+=points(s);saveScore()}
  draw();
 }
@@ -382,9 +382,24 @@ function persist(levelOverride=null){
  playerData.setItem('emil.prefs',JSON.stringify([$('level').value,$('sound').checked,$('coach').checked]));
  }catch{}
 }
-let waiting=false,throwing=false;
+let waiting=false,throwing=false,passing=false;
+const blockedMessage='אין מהלכים אפשריים והתור חוזר לשחקן השני';
+function closedBar(t=s.t){
+ const home=t===0?s.p.slice(18,24):s.p.slice(0,6);
+ return s.bar[t]>0&&home.every(v=>v*sign(t)<=-2);
+}
+function passNoMoves(){
+ waiting=throwing=false;passing=true;planned=[];sel=null;draw();later(end,1800);
+}
+function scheduleTurn(){
+ if(s.win!==null||trainingDone()||match?.opening||match?.pending!=null)return;
+ if(isAI()){later(computerBeforeRoll,1200);return}
+ // Automatically roll a wholly blocked turn, except when both sides are
+ // closed (avoid a recurring loop) or a match doubling decision is available.
+ if(closedBar()&&!closedBar(1-s.t)&&(!match||!Match25.can(match,s)))later(roll,650);
+}
 function action(){
- if(throwing||s.win!==null||trainingDone())return;
+ if(throwing||passing||s.win!==null||trainingDone())return;
  if(!isAI()){roll();return}
  if(!waiting||!s.rolled)return;
  waiting=false;planned=[];draw();ai();
@@ -419,7 +434,7 @@ function toss(){
 function resumeGame(m,explicit=false){
  const slot=requestedSlot(m,explicit);
  if(s&&activeSlot){let oldLevel;try{oldLevel=JSON.parse(playerData.getItem(activeSlot))?.level}catch{}persist(explicit&&slot!==activeSlot?oldLevel??null:null)}
- bgSearch?.cancel();planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;
+ bgSearch?.cancel();planned=[];waiting=throwing=passing=false;clearTimeout(timer);epoch++;
  let data;try{data=JSON.parse(playerData.getItem(slot))}catch{}
  if(m==='ai'){if(slot==='emil.v4.match25')$('level').value='11';else if(!explicit)$('level').value=data?.level&&data.level!=='11'?data.level:'3'}
  else if($('level').value==='11')$('level').value=data?.level&&data.level!=='11'?data.level:'3';
@@ -428,8 +443,9 @@ function resumeGame(m,explicit=false){
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';draw();
  if(s.win!==null||match?.pending===1||trainingDone()||tryComputerResign())return;
  if(isAI()&&s.rolled&&s.d.length&&legal().length){waiting=!$('autoComputer').checked&&mode!=='train';draw();if(!waiting)ai()}
- else if(s.rolled&&(!s.d.length||!legal().length))later(end,450);
- else if(isAI())later(computerBeforeRoll,1200);
+ else if(s.rolled&&!s.d.length)later(end,450);
+ else if(s.rolled&&!legal().length)passNoMoves();
+ else scheduleTurn();
 }
 function boot(){
  let m='ai';
@@ -471,7 +487,7 @@ function slide(m,start,t){
 function motion(){return !!$('dice').animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function start(m,reset=false,slot=null){
  bgSearch?.cancel();if(s&&journalId&&mode===m&&activeSlot===(slot||saveSlot(m))&&s.win===null&&!trainingDone())logGameEvent('abandon',{position:BGJournal.snapshot(s)});
- planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;activeSlot=slot||saveSlot(m);match=activeSlot==='emil.v4.match25'?Match25.next(reset?null:match):null;s=initial();training=null;history=[];sel=null;
+ planned=[];waiting=throwing=passing=false;clearTimeout(timer);epoch++;mode=m;activeSlot=slot||saveSlot(m);match=activeSlot==='emil.v4.match25'?Match25.next(reset?null:match):null;s=initial();training=null;history=[];sel=null;
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train')startTraining();
  attachJournal(null,false);draw()
 }function roll(){if(s.rolled||s.win!==null||match?.pending===1||trainingDone())return;sound(true);
@@ -482,19 +498,19 @@ function start(m,reset=false,slot=null){
  if(first||!isAI())$('note').textContent='';draw();
  later(()=>{
   throwing=false;if(tryComputerResign())return;
+  if(!legal().length){passNoMoves();return}
   waiting=isAI()&&mode!=='train'&&!$('autoComputer').checked;draw();
-  if(isAI()){if(!waiting)ai()}
-  else if(!legal().length)later(end,1100);
+  if(isAI()&&!waiting)ai();
  },motion()?990:320);
 }
-function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e===epoch)fn()},ms);}function isAI(){return mode!=='two'&&s.t===1;}function end(){waiting=throwing=false;if(s.win!==null||trainingDone())return;if(mode==='train'&&training){gradeTraining();training.turns++;if(training.turns>=2*training.target){finishTraining();return}}logGameEvent('turn_end',{position:BGJournal.snapshot(s)});s.t=1-s.t;s.d=[];s.rolled=false;sel=null;draw();if(isAI())later(computerBeforeRoll,1200);}function play(m){const before=s;if(!match)history.push(clone(s));let best=$('coach').checked&&!isAI()?adviceBG():null;const origin=motion()?center(m.a):null,t=s.t;sound(false);s=apply(s,m);if(mode==='train'&&training){training.hits[t]+=s.bar[1-t]-before.bar[1-t];if(!training.turns&&s.d.length<2)training.chosen ||= 'מהלך עצמאי'}logGameEvent('move',{before:BGJournal.snapshot(before),move:m,after:BGJournal.snapshot(s),computer:isAI(),level:+$('level').value});sel=null;if(best){
+function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e===epoch)fn()},ms);}function isAI(){return mode!=='two'&&s.t===1;}function end(){waiting=throwing=passing=false;if(s.win!==null||trainingDone())return;if(mode==='train'&&training){gradeTraining();training.turns++;if(training.turns>=2*training.target){finishTraining();return}}logGameEvent('turn_end',{position:BGJournal.snapshot(s)});s.t=1-s.t;s.d=[];s.rolled=false;sel=null;draw();scheduleTurn();}function play(m){const before=s;if(!match)history.push(clone(s));let best=$('coach').checked&&!isAI()?adviceBG():null;const origin=motion()?center(m.a):null,t=s.t;sound(false);s=apply(s,m);if(mode==='train'&&training){training.hits[t]+=s.bar[1-t]-before.bar[1-t];if(!training.turns&&s.d.length<2)training.chosen ||= 'מהלך עצמאי'}logGameEvent('move',{before:BGJournal.snapshot(before),move:m,after:BGJournal.snapshot(s),computer:isAI(),level:+$('level').value});sel=null;if(best){
  const same=best.seq[0].a===m.a&&best.seq[0].b===m.b;
  const actual=!same&&(!s.d.length||!legal().length)?'סיכון בסיום שלך: '+danger(s,s.t)+'/36. ':'';
  $('note').textContent=actual+(same?'בחירת המאמן: ':'חלופה: ')+best.text;
 }if(s.off[s.t]===15){s.win=s.t;conclude();return;}if(tryComputerResign())return;draw();if(!s.d.length||!legal().length)later(end,isAI()?900:450);else if(isAI())later(ai,700);}function ai(){
  if(!isAI()||!s.rolled||s.win!==null||waiting||bgSearch||trainingDone())return;
  if(planned.length){play(planned.shift());return}
- if(!legal().length){end();return}
+ if(!legal().length){passNoMoves();return}
  const level=mode==='train'?Math.min(7,training.level+2):Math.min(10,+$('level').value),e=epoch,pos=s;
  let worker,timeout,done=false,bestSeq,diagnostics={engine:level===10?'master-search-2':'classic-level-'+level};const searchStarted=Date.now();
  const search={cancel(){done=true;clearTimeout(timeout);worker?.terminate();if(bgSearch===search)bgSearch=null}};
@@ -545,7 +561,7 @@ function name(i){return i===-1?'בר':i===24?'בית':String(i+1);}function hint
  if(throwing||s.win!==null||!s.rolled||isAI()||trainingDone())return;
  const suggestion=adviceBG();
  if(suggestion){sel=suggestion.seq[0].a;draw();$('note').textContent='הצעה: '+suggestion.text}
-}function undo(){if(match||mode==='train')return;planned=[];if(!history.length||throwing)return;bgSearch?.cancel();waiting=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();logGameEvent('undo',{position:BGJournal.snapshot(s)});sel=null;draw();}function fit(){
+}function undo(){if(match||mode==='train')return;planned=[];if(!history.length||throwing)return;bgSearch?.cancel();waiting=passing=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();logGameEvent('undo',{position:BGJournal.snapshot(s)});sel=null;draw();}function fit(){
  const board=$('board');
  if(!board.clientHeight)return;
  const pt=board.querySelector('.pt');
@@ -593,7 +609,7 @@ let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===nul
  if(opening&&throwing)$('status').textContent='הטלת פתיחה · קובייה לכל צד';
  $('roll').textContent=cpu?'מחשב שחק!':'הטל קוביות';
  $('roll').disabled=done||throwing||(cpu?!waiting:s.rolled);
- $('barBtn').textContent='בר: '+s.bar[s.t];$('offBtn').textContent='הוצאה: '+s.off[s.t];const offRoute=routes.find(r=>r.b===24);$('offBtn').classList.toggle('combined-off',!!($('help').checked&&offRoute));$('offBtn').title=offRoute?'הוצאה: '+offRoute.seq.map(m=>m.d).join(' + '):'להוצאה מהירה: שתי לחיצות מהירות על אבן שאפשר להוציא';showMatch();$('undoMove').hidden=!!match||mode==='train';renderTraining();fit();persist();
+ $('barBtn').textContent='בר: '+s.bar[s.t];$('offBtn').textContent='הוצאה: '+s.off[s.t];const offRoute=routes.find(r=>r.b===24);$('offBtn').classList.toggle('combined-off',!!($('help').checked&&offRoute));$('offBtn').title=offRoute?'הוצאה: '+offRoute.seq.map(m=>m.d).join(' + '):'להוצאה מהירה: שתי לחיצות מהירות על אבן שאפשר להוציא';showMatch();if(passing&&!done){$('status').textContent=blockedMessage;$('roll').disabled=true;}$('undoMove').hidden=!!match||mode==='train';renderTraining();fit();persist();
  if(done&&!trainingDone()){
  const v=document.createElement('div');v.id='victory';v.setAttribute('role','status');
  v.textContent=$('status').textContent+(last?' · '+s.pair.join(' + '):'');
