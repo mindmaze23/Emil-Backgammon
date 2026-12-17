@@ -11,7 +11,8 @@ window.FamilyAccess=(()=>{
  function clear(){session=null;profiles=[];try{localStorage.removeItem(key)}catch{}}
  const api={
   get isFamily(){return !!session&&profiles.length>0},get profiles(){return profiles},headers,
-  get analytics(){if(api.isFamily)return true;try{return localStorage.getItem(consentKey)!=='off'}catch{return false}},
+  get analytics(){return api.isFamily||api.publicAnalytics},
+  get publicAnalytics(){try{return localStorage.getItem(consentKey)!=='off'}catch{return false}},
   async login(pin){const result=await request({action:'login',pin});session={token:result.token,expiresAt:result.expiresAt,profiles:result.profiles};localStorage.setItem(key,JSON.stringify(session));location.reload()},
   async logout(){try{await request({action:'logout'})}catch{}clear();location.reload()},
   ready:(async()=>{

@@ -22,6 +22,7 @@ const Practice=(()=>{
     if(!analytics())break;
     const original=localStorage.getItem(key);if(!original)continue;
     const event=JSON.parse(original);event.game||='chess';
+    if(event.profile==='public'&&window.FamilyAccess?.publicAnalytics===false)continue;
     if(event.profile!=='public'&&!window.FamilyAccess?.isFamily)continue;
     const res=await fetch(config.url+'/functions/v1/club-practice',{method:'POST',headers:{apikey:config.publishableKey,'Content-Type':'application/json','X-Upload-Token':token(),...(window.FamilyAccess?.headers()||{})},body:JSON.stringify(event),signal:AbortSignal.timeout(12000)});
     if(!res.ok)break;

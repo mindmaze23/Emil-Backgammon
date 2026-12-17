@@ -158,7 +158,7 @@
    online:()=>root.navigator.onLine,visible:()=>!root.document.hidden,
    analytics:()=>root.FamilyAccess?.analytics!==false,
    familyHeaders:()=>root.FamilyAccess?.headers()||{},
-   canSyncProfile:profile=>profile==='public'||root.FamilyAccess?.isFamily===true,
+   canSyncProfile:profile=>profile==='public'?root.FamilyAccess?.publicAnalytics!==false:root.FamilyAccess?.isFamily===true,
    onChange:()=>root.dispatchEvent(new Event('bg-journal-change'))});
   const sync=()=>root.BGJournal.sync();
   root.addEventListener('online',sync);
