@@ -27,7 +27,7 @@ test('route cache changes after a new roll on the same board object',()=>{
 });
 test('double tapping bears off once and a combined destination plays the complete legal path',()=>{
  const c=setup(),html=read('backgammon.html');
- c.played=[];c.draw=()=>{};c.isAI=()=>false;c.throwing=false;c.sel=null;c.lastPointTap=null;c.Date=Date;
+ c.played=[];c.trainingDone=()=>false;c.draw=()=>{};c.isAI=()=>false;c.throwing=false;c.sel=null;c.lastPointTap=null;c.Date=Date;
  vm.runInContext('function legal(){return legalTurnSequences(s).filter(a=>a.length).map(a=>a[0])} function play(m){played.push(m);s=apply(s,m);if(s.off[s.t]===15)s.win=s.t}',c);
  vm.runInContext(html.slice(html.indexOf('function playRoute(route)'),html.indexOf('function name(i)')),c);
  let p=empty();p.p[2]=1;p.p[23]=-1;p.d=[3,1];c.s=p;

@@ -118,6 +118,11 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 @media(max-height:560px){#game #board{min-height:155px}.runner i{width:18px}}
 #resign{background:#402f32;color:#ffdfce;border:1px solid #b17a69;font-size:13px;height:28px;padding:0 8px;white-space:nowrap}
 @media(max-width:480px){#resign{font-size:12px;padding:0 5px}#dice{min-width:0}.info{font-size:12px}}
+nav .maya-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1px solid #ffffff24;border-radius:9px;background:#274751;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;white-space:nowrap}
+.settings{justify-content:flex-start;gap:9px}#gamePrefs{display:flex;flex-direction:column;align-items:flex-start;gap:3px;height:auto}#toggles{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;justify-content:flex-start;width:100%}#toggles label{display:inline-flex;align-items:center;white-space:nowrap;gap:3px;font-size:12px}#toggles input{margin:0}#homeRow{display:flex;justify-content:flex-start;width:100%}#homeRow #flip{height:25px;font-size:12px}
+#offScores{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;margin-top:3px;font:700 12px/1.2 Arial;color:#fff1d2}#offScores small{font-size:10px;color:#c9d8d6}
+#trainPanel{background:#0c242b;border-radius:9px;padding:5px 7px;font-size:12px;text-align:right}#trainPanel p{line-height:1.35}#trainChoices{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0}#trainChoices button{flex:1 1 140px;white-space:normal;height:auto;min-height:36px;padding:4px 7px;text-align:right;font-size:11px;line-height:1.35}#trainNext{height:27px;font-size:12px;padding:0 8px}#game:has(#trainPanel:not([hidden])) #board{min-height:155px}
+@media(max-width:740px){nav .maya-link{flex:1;padding:0 6px;font-size:13px;min-height:30px}}@media(max-width:420px){nav{flex-wrap:wrap}nav button,nav .maya-link{flex:1 1 auto}nav .maya-link{min-width:105px}}@media(max-height:650px){nav .maya-link{min-height:30px;font-size:12px}#toggles{gap:3px 9px}#homeRow #flip{height:22px}} 
 </style><main><header><h1><a href="./" style="color:#ffd69b;text-decoration:none;font-size:20px" aria-label="כל המשחקים">⌂ </a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 218" role="img" aria-label="אמיל מחייך">
 <g stroke="#402934" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path fill="#efa17d" d="M36 116C-4 88 7 169 40 158M164 116C204 88 193 169 160 158"/>
@@ -135,10 +140,10 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 <path fill="#fffaf1" stroke="none" d="M78 159Q100 163 122 159L116 166Q100 170 84 166Z"/>
 <path stroke="#f48686" stroke-width="4" d="M94 175Q100 172 106 175"/>
 </g></svg>
-<a href="./" style="color:inherit;text-decoration:none">שש־בש של <span id="activePlayer">שחקן</span></a></h1><nav><a href="school.html?game=backgammon">👩‍🏫 ללמוד עם מאיה</a><button onclick="resumeGame('ai')">שחקן אחד</button><button onclick="resumeGame('two')">שני שחקנים</button><button onclick="resumeGame('train')">אימון מצבים</button><button onclick="quiz()">סטטיסטיקה</button></nav></header><section id="game"><div class="settings"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option><option value="11">11 🏆 מקצועי · עד 25</option></select></label> <label><input type="checkbox" id="coach"> מאמן</label> <label><input type="checkbox" id="sound" checked> צליל</label><button id="fresh" onclick="newGame()">משחק חדש</button>
+<a href="./" style="color:inherit;text-decoration:none">שש־בש של <span id="activePlayer">שחקן</span></a></h1><nav><a class="maya-link" href="school.html?game=backgammon">👩‍🏫 ללמוד עם מאיה</a><button onclick="resumeGame('ai')">שחקן אחד</button><button onclick="resumeGame('two')">שני שחקנים</button><button onclick="resumeGame('train')">אימון מצבים</button><button onclick="quiz()">סטטיסטיקה</button></nav></header><section id="game"><div class="settings"><label>רמת מחשב <select id="level" aria-label="רמת מחשב" dir="rtl"><option value="1">1 🌱 מתחיל</option><option value="2">2 ✏️ תלמיד</option><option value="3" selected>3 🎲 חובבן</option><option value="4">4 🎯 מתקדם</option><option value="5">5 🛡️ מנוסה</option><option value="6">6 ⚔️ תחרותי</option><option value="7">7 🧠 אסטרטג</option><option value="8">8 💎 מומחה</option><option value="9">9 🏆 אלוף</option><option value="10">10 👑 מאסטר</option><option value="11">11 🏆 מקצועי · עד 25</option></select></label><button id="fresh" onclick="newGame()">משחק חדש</button>
 </div><div class="race" aria-label="מרחק להוצאה וניקוד מצטבר">
 <div id="side0" class="runner"><i></i><span><b id="who0">לבן</b><small>מרחק</small></span><strong id="pip0"></strong></div>
-<div class="totals"><small id="target"></small><div id="numbers" dir="ltr"></div></div>
+<div class="totals"><small id="target"></small><div id="numbers" dir="ltr"></div><div id="offScores" aria-label="כלים שהוצאו"><b id="off0">0</b><small>הוצאו</small><b id="off1">0</b></div></div>
 <div id="side1" class="runner"><i></i><span><b id="who1">מחשב</b><small>מרחק</small></span><strong id="pip1"></strong></div>
 </div><div class="info"><div hidden id="total" style="color:#ffe0a5;font-weight:bold;margin:10px auto"></div>
 <div id="status"></div><div id="dice"></div><button id="resign" onclick="resign()">🏳️ להיכנע</button></div><div id="matchBar" hidden dir="rtl">
@@ -146,7 +151,7 @@ h1 svg{width:44px;vertical-align:middle;margin-left:7px;transform:rotate(5deg)}
 <button id="doubleBtn" onclick="offerCube(0)"></button>
 <button id="accept" onclick="answerCube(true)">קבלה</button>
 <button id="decline" onclick="answerCube(false)">סירוב</button>
-</div><div id="board"></div><div class="controls"><button id="next" hidden onclick="nextRound()">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button id="undoMove" onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><button id="flip" onclick="flipHome()"></button><p id="score"></p></footer><div class="auto-pref"><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><div class="journal-tools"><button id="reset" onclick="resetScore()">איפוס מול מחשב</button><button id="flagAI" onclick="flagComputerTurn()" disabled>🚩 המחשב שיחק מוזר</button><button onclick="openJournal()">📒 יומן משחקים</button><span id="journalNotice" role="status"></span></div><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><dialog id="journalDialog" dir="rtl"><h2>יומן המשחקים של <span id="journalPlayer"></span></h2><p id="journalSummary">טוען…</p><p id="journalSync"></p><button onclick="shareJournal()">שתף יומן לניתוח</button><button onclick="syncJournal()">סנכרן עכשיו</button><button onclick="document.getElementById('journalDialog').close()">סגור</button><p>היומן מתעד מהלכים וקוביות. סימון תור עוזר לנו לבדוק את החלטת המחשב.</p></dialog><script type="text/club">
+</div><section id="trainPanel" hidden><p id="trainInfo"></p><div id="trainChoices"></div><p id="trainResult" aria-live="polite"></p><button id="trainNext" hidden onclick="start('train',true)">תרגיל חדש</button></section><div id="board"></div><div class="controls"><button id="next" hidden onclick="nextRound()">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button id="undoMove" onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer id="gamePrefs"><div id="toggles"><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><label><input type="checkbox" id="coach">מאמן</label><label><input type="checkbox" id="sound" checked>צליל</label><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><div id="homeRow"><button id="flip" onclick="flipHome()"></button></div></footer><div class="journal-tools"><button id="reset" onclick="resetScore()">איפוס מול מחשב</button><button id="flagAI" onclick="flagComputerTurn()" disabled>🚩 המחשב שיחק מוזר</button><button onclick="openJournal()">📒 יומן משחקים</button><span id="journalNotice" role="status"></span></div><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><dialog id="journalDialog" dir="rtl"><h2>יומן המשחקים של <span id="journalPlayer"></span></h2><p id="journalSummary">טוען…</p><p id="journalSync"></p><button onclick="shareJournal()">שתף יומן לניתוח</button><button onclick="syncJournal()">סנכרן עכשיו</button><button onclick="document.getElementById('journalDialog').close()">סגור</button><p>היומן מתעד מהלכים וקוביות. סימון תור עוזר לנו לבדוק את החלטת המחשב.</p></dialog><script type="text/club">
 const $=id=>document.getElementById(id);let s,mode='ai',sel=null,history=[],timer=0,epoch=0;const clone=x=>JSON.parse(JSON.stringify(x));const rnd=()=>1+Math.floor(Math.random()*6);let ctx;
 function sound(dice){
  if(!$('sound').checked)return;
@@ -218,15 +223,39 @@ async function shareJournal(){
  }catch(error){if(error.name!=='AbortError')$('journalSync').textContent='לא ניתן לשתף את היומן כרגע.'}
 }
 window.addEventListener('bg-journal-change',()=>{if($('journalDialog').open)refreshJournal()});
-let match=null;
+let match=null,activeSlot=null,training=null;
 function pro(m){return m==='ai'&&$('level').value==='11'}
 function saveSlot(m){return 'emil.v4.'+(pro(m)?'match25':m)}
+function rememberAI(slot){try{playerData.setItem('emil.aiSlot',slot)}catch{}}
+function requestedSlot(m,explicit=false){if(m!=='ai'||explicit)return saveSlot(m);try{const slot=playerData.getItem('emil.aiSlot');if(['emil.v4.ai','emil.v4.match25'].includes(slot))return slot}catch{}return saveSlot(m)}
+function trainingDone(){return mode==='train'&&!!training?.done}
+function trainingLevel(){try{return Math.max(1,Math.min(5,+playerData.getItem('emil.training.level')||1))}catch{return 1}}
+function firstChoice(c){if(mode!=='train'||!training||training.turns||training.chosen||training.done)return;training.chosen=c.kind;playRoute(c.seq)}
+function startTraining(){
+ let recent=[];try{recent=JSON.parse(playerData.getItem('emil.training.recent')||'[]')}catch{}
+ const level=trainingLevel();let generated=null;for(let i=0;!generated&&i<4;i++)generated=BGTraining.generate(Math.random,recent,level);
+ if(!generated)throw Error('לא נמצא תרגיל מתאים. נסו שוב.');
+ s=clone(generated.pos);training={id:generated.id,choices:generated.choices,goal:Math.random()<.5?0:1,level,target:level>=3?3:2,turns:0,hits:[0,0],initialPips:[pipCount(s,0),pipCount(s,1)],firstRisk:null,chosen:null,done:false,correct:0,graded:0,feedback:'',turnStart:clone(s)};
+ try{playerData.setItem('emil.training.recent',JSON.stringify([...recent.slice(-299),generated.id]))}catch{}
+}
+function renderTraining(){
+ $('trainPanel').hidden=mode!=='train';if(mode!=='train'||!training)return;
+ const n=Math.min(Math.floor(training.turns/2)+1,training.target);
+ $('trainInfo').textContent=training.done?'סיכום האימון · '+training.correct+' / '+training.graded+' מהלכים נכונים':'רמה '+training.level+' · מהלך '+n+' מתוך '+training.target+' · '+(training.turns===0?'יעד: '+training.choices[training.goal].kind:'בחרו את ההמשך הטוב ביותר');
+ const choices=$('trainChoices');choices.innerHTML='';
+ if(!training.done&&!training.turns&&!training.chosen&&s.t===0&&s.rolled&&s.d.length===2)for(const c of training.choices){const b=document.createElement('button');b.textContent=c.kind+' · '+c.seq.map(m=>name(m.a)+'→'+name(m.b)).join(' / ')+' · סיכון '+Math.round(c.risk*100/36)+'%';b.title='הטלות שמאפשרות ליריב אכילה חוקית: '+c.risk+' מתוך 36';b.onclick=()=>firstChoice(c);choices.append(b)}
+ $('trainResult').textContent=training.done?(training.feedback+' · אכלת '+training.hits[0]+' כלים, היריב אכל '+training.hits[1]+' · שינוי מרחק: '+(training.initialPips[0]-pipCount(s,0))+' / '+(training.initialPips[1]-pipCount(s,1))):training.feedback||'הסתכלו על הסיכון והסיכוי לאכול; אפשר לבחור חלופה או לשחק ידנית.';
+ $('trainNext').hidden=!training.done;
+}
+function gradeTraining(){if(s.t!==0||!training.turnStart)return;const g=BGTraining.assess(training.turnStart,s,training);if(g.ok!==null)training.graded++;if(g.ok){training.correct++;if($('sound').checked)window.clubApplause?.()}if(training.turns===0)training.firstRisk=g.risk;training.feedback=g.text;training.turnStart=null;logGameEvent('training_feedback',{correct:g.ok,risk:g.risk,position:BGJournal.snapshot(s)})}
+function finishTraining(){training.done=true;waiting=throwing=false;planned=[];clearTimeout(timer);bgSearch?.cancel();let level=training.level;try{const total=+playerData.getItem('emil.training.streak')||0;const streak=training.correct===training.graded&&training.graded>0?Math.max(0,total)+1:training.correct<training.graded/2?Math.min(0,total)-1:0;if(streak>=2){level=Math.min(5,level+1);playerData.setItem('emil.training.streak','0')}else if(streak<=-2){level=Math.max(1,level-1);playerData.setItem('emil.training.streak','0')}else playerData.setItem('emil.training.streak',String(streak));playerData.setItem('emil.training.level',String(level))}catch{}logGameEvent('training_result',{training,position:BGJournal.snapshot(s)});draw()}
+
 function newGame(){
  if(!confirm(match?'להתחיל מאץ׳ חדש עד 25 ולמחוק את הניקוד הנוכחי?':'להתחיל סיבוב חדש?'))return;
  start(mode,true);
 }
 function nextRound(){
- if(s.win!==null)start(mode,!!match?.over);
+ if(s.win!==null||trainingDone())start(mode,!!match?.over);
 }
 function canResign(){
  return mode!=='train'&&s.win===null&&!match?.opening&&match?.pending==null;
@@ -249,6 +278,7 @@ function result(){
  return {winner:s.win,points:match?match.award:base,base,match,...(s.resignedBy!=null?{reason:"resignation",resignedBy:s.resignedBy}:{})};
 }
 function conclude(){
+ if(mode==='train'&&training){gradeTraining();training.turns++;finishTraining();return}
  if(match&&!match.drop)Match25.settle(match,s.win,points(s));
  logGameEvent('result',result());BGJournal.flush().then(()=>BGJournal.sync());
  history=[];waiting=throwing=false;planned=[];$('note').textContent='';
@@ -283,7 +313,7 @@ function showRace(){
   $('side'+t).classList.toggle('activeSide',(s.win??s.t)===t&&!match?.opening);
  }
  $('target').textContent=match?'מאץ׳ עד 25':mode==='train'?'אימון':'ניקוד מצטבר';
- $('numbers').textContent=mode==='train'?'⚄':totals[1]+'   ·   '+totals[0];
+ $('numbers').textContent=mode==='train'?'⚄':totals[1]+'   ·   '+totals[0];$('off0').textContent=s.off[0];$('off1').textContent=s.off[1];
 }
 function showMatch(){
  $('resign').hidden=!canResign();
@@ -316,16 +346,18 @@ function showMatch(){
  }
 }
 
-function persist(){
+function persist(levelOverride=null){
  try{
- playerData.setItem(saveSlot(mode),JSON.stringify({s,undo:match?[]:history.slice(-24),journalId,match}));
+ if(!activeSlot||!s)return;
+ playerData.setItem(activeSlot,JSON.stringify({s,undo:match?[]:history.slice(-24),journalId,match,training,level:levelOverride??(activeSlot==='emil.v4.match25'?'11':$('level').value==='11'?'10':$('level').value)}));
+ if(mode==='ai')rememberAI(activeSlot);
  playerData.setItem('emil.last',mode);
  playerData.setItem('emil.prefs',JSON.stringify([$('level').value,$('sound').checked,$('coach').checked]));
  }catch{}
 }
 let waiting=false,throwing=false;
 function action(){
- if(throwing||s.win!==null)return;
+ if(throwing||s.win!==null||trainingDone())return;
  if(!isAI()){roll();return}
  if(!waiting||!s.rolled)return;
  waiting=false;planned=[];draw();ai();
@@ -357,17 +389,19 @@ function toss(){
  });
  $('board').append(layer)
 }
-function resumeGame(m){bgSearch?.cancel();planned=[];
- waiting=throwing=false;
- let data;
- try{data=JSON.parse(playerData.getItem(saveSlot(m)))}catch{}
- if(!data?.s?.p||data.s.p.length!==24||(pro(m)&&!data.match))return start(m,true);
- match=pro(m)?data.match:null;
- clearTimeout(timer);epoch++;mode=m;s=data.s;history=data.undo||[];sel=null;attachJournal(data.journalId,true);
+function resumeGame(m,explicit=false){
+ const slot=requestedSlot(m,explicit);
+ if(s&&activeSlot){let oldLevel;try{oldLevel=JSON.parse(playerData.getItem(activeSlot))?.level}catch{}persist(explicit&&slot!==activeSlot?oldLevel??null:null)}
+ bgSearch?.cancel();planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;
+ let data;try{data=JSON.parse(playerData.getItem(slot))}catch{}
+ if(m==='ai'){if(slot==='emil.v4.match25')$('level').value='11';else if(!explicit)$('level').value=data?.level&&data.level!=='11'?data.level:'3'}
+ else if($('level').value==='11')$('level').value=data?.level&&data.level!=='11'?data.level:'3';
+ if(!data?.s?.p||data.s.p.length!==24||(slot==='emil.v4.match25'&&!data.match)||(m==='train'&&!data.training?.target))return start(m,true,slot);
+ activeSlot=slot;mode=m;match=slot==='emil.v4.match25'?data.match:null;s=data.s;training=m==='train'?data.training:null;history=data.undo||[];sel=null;attachJournal(data.journalId,true);
  $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';draw();
- if(s.win!==null||match?.pending===1)return;
- if(isAI()&&s.rolled&&s.d.length){waiting=!$('autoComputer').checked;draw();if(!waiting)ai()}
- else if(s.rolled&&!legal().length)later(end,450);
+ if(s.win!==null||match?.pending===1||trainingDone())return;
+ if(isAI()&&s.rolled&&s.d.length&&legal().length){waiting=!$('autoComputer').checked&&mode!=='train';draw();if(!waiting)ai()}
+ else if(s.rolled&&(!s.d.length||!legal().length))later(end,450);
  else if(isAI())later(computerBeforeRoll,1200);
 }
 function boot(){
@@ -379,7 +413,8 @@ function boot(){
  if(prefs)[$('level').value,$('sound').checked,$('coach').checked]=prefs;
  }catch{}
  for(let id of ['level','sound','coach'])$(id).onchange=()=>{if(id==='level'){
-   if($('level').value==='11'||match){resumeGame('ai');return}
+   if(mode==='ai'&&($('level').value==='11'||match)){resumeGame('ai',true);return}
+   if(mode!=='ai'&&$('level').value==='11')$('level').value='10';
    logGameEvent('level',{level:+$('level').value})
   }persist()};
  $('help').onchange=()=>{try{playerData.setItem('emil.help',$('help').checked?'on':'off')}catch{}draw()};
@@ -407,27 +442,32 @@ function slide(m,start,t){
  piece.animate([{translate:(start[0]-x)+'px '+(start[1]-y)+'px'},{translate:'0px 0px'}],{duration:isAI()?430:215,easing:'ease-out'}).onfinish=()=>{piece.remove();if(dst)dst.style.visibility=''};
 }
 function motion(){return !!$('dice').animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-function start(m,reset=false){bgSearch?.cancel();if(s&&journalId&&mode===m&&!!match===pro(m)&&s.win===null)logGameEvent('abandon',{position:BGJournal.snapshot(s)});planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;match=pro(m)?Match25.next(reset?null:match):null;s=initial();history=[];sel=null;$('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train'){s.p=Array(24).fill(0);s.p[5]=4;s.p[3]=3;s.p[1]=3;s.p[0]=2;s.p[7]=1;s.p[10]=2;s.p[18]=-5;s.p[20]=-4;s.p[22]=-3;s.p[23]=-3;s.d=[6,3];s.rolled=true;$('note').textContent='תרגיל: נסה להכניס את הכלים הביתה בלי להשאיר כלים חשופים.';}attachJournal(null,false);draw();}function roll(){if(s.rolled||s.win!==null||match?.pending===1)return;sound(true);
+function start(m,reset=false,slot=null){
+ bgSearch?.cancel();if(s&&journalId&&mode===m&&activeSlot===(slot||saveSlot(m))&&s.win===null&&!trainingDone())logGameEvent('abandon',{position:BGJournal.snapshot(s)});
+ planned=[];waiting=throwing=false;clearTimeout(timer);epoch++;mode=m;activeSlot=slot||saveSlot(m);match=activeSlot==='emil.v4.match25'?Match25.next(reset?null:match):null;s=initial();training=null;history=[];sel=null;
+ $('quiz').hidden=true;$('game').hidden=false;$('note').textContent='';if(m==='train')startTraining();
+ attachJournal(null,false);draw()
+}function roll(){if(s.rolled||s.win!==null||match?.pending===1||trainingDone())return;sound(true);
  if(!match)history.push(clone(s));
  const first=!!match?.opening,[a,b]=first?Match25.opening(rnd):[rnd(),rnd()];
  if(first){match.opening=false;s.t=a>b?0:1}
- s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();throwing=true;waiting=false;logGameEvent('roll',{position:BGJournal.snapshot(s),level:+$('level').value});
+ s.d=a===b?[a,a,a,a]:[a,b];s.rolled=true;s.pair=[a,b];s.byComputer=isAI();if(mode==='train'&&training&&s.t===0)training.turnStart=clone(s);throwing=true;waiting=false;logGameEvent('roll',{position:BGJournal.snapshot(s),level:+$('level').value});
  if(first)$('note').textContent='פתיחה · לבן '+a+' · מחשב '+b+' · '+(s.t?'המחשב מתחיל':'אתה מתחיל');else if(!isAI())$('note').textContent='';draw();
  later(()=>{
-  throwing=false;waiting=isAI()&&!$('autoComputer').checked;draw();
+  throwing=false;waiting=isAI()&&mode!=='train'&&!$('autoComputer').checked;draw();
   if(isAI()){if(!waiting)ai()}
   else if(!legal().length)later(end,1100);
  },motion()?990:320);
 }
-function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e===epoch)fn()},ms);}function isAI(){return mode!=='two'&&s.t===1;}function end(){waiting=throwing=false;if(s.win!==null)return;logGameEvent('turn_end',{position:BGJournal.snapshot(s)});s.t=1-s.t;s.d=[];s.rolled=false;sel=null;draw();if(isAI())later(computerBeforeRoll,1200);}function play(m){const before=s;if(!match)history.push(clone(s));let best=$('coach').checked&&!isAI()?adviceBG():null;const origin=motion()?center(m.a):null,t=s.t;sound(false);s=apply(s,m);logGameEvent('move',{before:BGJournal.snapshot(before),move:m,after:BGJournal.snapshot(s),computer:isAI(),level:+$('level').value});sel=null;if(best){
+function later(fn,ms){clearTimeout(timer);let e=epoch;timer=setTimeout(()=>{if(e===epoch)fn()},ms);}function isAI(){return mode!=='two'&&s.t===1;}function end(){waiting=throwing=false;if(s.win!==null||trainingDone())return;if(mode==='train'&&training){gradeTraining();training.turns++;if(training.turns>=2*training.target){finishTraining();return}}logGameEvent('turn_end',{position:BGJournal.snapshot(s)});s.t=1-s.t;s.d=[];s.rolled=false;sel=null;draw();if(isAI())later(computerBeforeRoll,1200);}function play(m){const before=s;if(!match)history.push(clone(s));let best=$('coach').checked&&!isAI()?adviceBG():null;const origin=motion()?center(m.a):null,t=s.t;sound(false);s=apply(s,m);if(mode==='train'&&training){training.hits[t]+=s.bar[1-t]-before.bar[1-t];if(!training.turns&&s.d.length<2)training.chosen ||= 'מהלך עצמאי'}logGameEvent('move',{before:BGJournal.snapshot(before),move:m,after:BGJournal.snapshot(s),computer:isAI(),level:+$('level').value});sel=null;if(best){
  const same=best.seq[0].a===m.a&&best.seq[0].b===m.b;
  const actual=!same&&(!s.d.length||!legal().length)?'סיכון בסיום שלך: '+danger(s,s.t)+'/36. ':'';
  $('note').textContent=actual+(same?'בחירת המאמן: ':'חלופה: ')+best.text;
 }if(s.off[s.t]===15){s.win=s.t;conclude();return;}draw();if(!s.d.length||!legal().length)later(end,isAI()?900:450);else if(isAI())later(ai,700);}function ai(){
- if(!isAI()||!s.rolled||s.win!==null||waiting||bgSearch)return;
+ if(!isAI()||!s.rolled||s.win!==null||waiting||bgSearch||trainingDone())return;
  if(planned.length){play(planned.shift());return}
  if(!legal().length){end();return}
- const level=Math.min(10,+$('level').value),e=epoch,pos=s;
+ const level=mode==='train'?Math.min(7,training.level+2):Math.min(10,+$('level').value),e=epoch,pos=s;
  let worker,timeout,done=false,bestSeq,diagnostics={engine:level===10?'master-search-2':'classic-level-'+level};const searchStarted=Date.now();
  const search={cancel(){done=true;clearTimeout(timeout);worker?.terminate();if(bgSearch===search)bgSearch=null}};
  bgSearch=search;
@@ -466,7 +506,7 @@ function quickBearOff(i){
  playRoute(route.seq);return true;
 }
 function pick(i){
- if(throwing||s.win!==null||!s.rolled||isAI())return;
+ if(throwing||s.win!==null||!s.rolled||isAI()||trainingDone())return;
  const at=Date.now(),doubleTap=lastPointTap&&lastPointTap.i===i&&lastPointTap.pos===s&&at-lastPointTap.at<350;
  lastPointTap={i,pos:s,at};
  if(doubleTap&&i>=0&&i<24&&quickBearOff(i))return;
@@ -474,10 +514,10 @@ function pick(i){
  sel=legal().some(m=>m.a===i)?i:null;draw();
 }
 function name(i){return i===-1?'בר':i===24?'בית':String(i+1);}function hint(){
- if(throwing||s.win!==null||!s.rolled||isAI())return;
+ if(throwing||s.win!==null||!s.rolled||isAI()||trainingDone())return;
  const suggestion=adviceBG();
  if(suggestion){sel=suggestion.seq[0].a;draw();$('note').textContent='הצעה: '+suggestion.text}
-}function undo(){if(match)return;planned=[];if(!history.length||throwing)return;bgSearch?.cancel();waiting=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();logGameEvent('undo',{position:BGJournal.snapshot(s)});sel=null;draw();}function fit(){
+}function undo(){if(match||mode==='train')return;planned=[];if(!history.length||throwing)return;bgSearch?.cancel();waiting=false;clearTimeout(timer);epoch++;s=history.pop();while(isAI()&&history.length)s=history.pop();logGameEvent('undo',{position:BGJournal.snapshot(s)});sel=null;draw();}function fit(){
  const board=$('board');
  if(!board.clientHeight)return;
  const pt=board.querySelector('.pt');
@@ -495,11 +535,11 @@ function draw(){
  $('flagAI').disabled=!journalId||mode==='two'||(s.win===null&&isAI());
  $('flip').textContent=homeRight?'⇄ בית לשמאל':'⇄ בית לימין';
  $('flip').title=homeRight?'הבית כעת מימין':'הבית כעת משמאל';
-let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===null?routesFor(s,sel):[];let board=$('board');board.innerHTML='';for(let row of [0,1])for(let j=0;j<13;j++){if(j===6){let el=document.createElement('div');el.className='bar';el.textContent='בר';board.append(el);continue;}let k=j>6?j-1:j;if(homeRight)k=11-k;let i=row===0?23-k:k;const route=routes.find(r=>r.b===i);let el=document.createElement('div');el.className='pt '+(i%2?'dark ':'')+(row?'bottom':'')+(sel===i?' selected':'')+($('help').checked&&route?(route.seq.length>1?' legal combined':' legal'):'');el.setAttribute('data-index',i);el.onclick=()=>pick(i);let num=document.createElement('span');num.className='num';num.textContent=i+1;el.append(num);if($('help').checked&&route&&route.seq.length>1){const badge=document.createElement('span');badge.className='route-sum';badge.textContent='Σ '+route.total;el.append(badge);el.title=route.seq.map(m=>m.d).join(' + ')+' = '+route.total}let n=s.p[i];for(let z=0;z<Math.min(5,Math.abs(n));z++){let p=document.createElement('div');p.className='piece '+(n>0?'white':'black');if(z===4&&Math.abs(n)>5)p.textContent=Math.abs(n)-4;el.append(p);}board.append(el);}$('status').textContent=s.win!==null?(s.win===0?'הלבן ניצח!':'השחור ניצח!'):'תור '+(s.t===0?'לבן':'שחור')+(s.rolled&&!a.length?' — אין מהלך חוקי':'');const done=s.win!==null;
- $('next').hidden=!done;$('roll').hidden=done||(isAI()&&$('autoComputer').checked);
+let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===null?routesFor(s,sel):[];let board=$('board');board.innerHTML='';for(let row of [0,1])for(let j=0;j<13;j++){if(j===6){let el=document.createElement('div');el.className='bar';el.textContent='בר';board.append(el);continue;}let k=j>6?j-1:j;if(homeRight)k=11-k;let i=row===0?23-k:k;const route=routes.find(r=>r.b===i);let el=document.createElement('div');el.className='pt '+(i%2?'dark ':'')+(row?'bottom':'')+(sel===i?' selected':'')+($('help').checked&&route?(route.seq.length>1?' legal combined':' legal'):'');el.setAttribute('data-index',i);el.onclick=()=>pick(i);let num=document.createElement('span');num.className='num';num.textContent=i+1;el.append(num);if($('help').checked&&route&&route.seq.length>1){const badge=document.createElement('span');badge.className='route-sum';badge.textContent='Σ '+route.total;el.append(badge);el.title=route.seq.map(m=>m.d).join(' + ')+' = '+route.total}let n=s.p[i];for(let z=0;z<Math.min(5,Math.abs(n));z++){let p=document.createElement('div');p.className='piece '+(n>0?'white':'black');if(z===4&&Math.abs(n)>5)p.textContent=Math.abs(n)-4;el.append(p);}board.append(el);}$('status').textContent=s.win!==null?(s.win===0?'הלבן ניצח!':'השחור ניצח!'):'תור '+(s.t===0?'לבן':'שחור')+(s.rolled&&!a.length?' — אין מהלך חוקי':'');const done=s.win!==null||trainingDone();if(trainingDone())$('status').textContent='האימון הסתיים';
+ $('next').hidden=!done||mode==='train';$('roll').hidden=done||(isAI()&&($('autoComputer').checked||mode==='train'));
  $('reset').hidden=mode==='train';$('reset').disabled=!scores[mode].some(Boolean);$('reset').textContent=mode==='ai'?'איפוס מול מחשב':'איפוס תוצאה';
  $('total').textContent=mode==='train'?'אימון ללא ניקוד':('לבן '+scores[mode][0]+'  ·  '+(mode==='ai'?'מחשב':'שחור')+' '+scores[mode][1]);
- if(done){if(s.resignedBy!=null)$('status').textContent=(s.win?'השחור':'הלבן')+' ניצח בעקבות כניעה ·';const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
+ if(done&&!trainingDone()){if(s.resignedBy!=null)$('status').textContent=(s.win?'השחור':'הלבן')+' ניצח בעקבות כניעה ·';const p=points(s);$('status').textContent+=' '+['','ניצחון רגיל','מארס','מארס טורקי'][p]+(mode==='train'?'':' (+'+p+')')}
  const cpu=isAI(),last=s.byComputer&&s.pair;
  const dice=last?s.pair:s.d;
  $('dice').textContent=throwing?'…':dice.map(d=>Array.from('⚀⚁⚂⚃⚄⚅')[d-1]).join(' ');
@@ -510,8 +550,8 @@ let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===nul
  if(!done&&cpu)$('status').textContent=throwing?'המחשב מטיל…':waiting?(a.length?'המחשב ממתין לך':'אין מהלך למחשב'):bgSearch?'המחשב חושב…':'תור המחשב';
  $('roll').textContent=cpu?'מחשב שחק!':'הטל קוביות';
  $('roll').disabled=done||throwing||(cpu?!waiting:s.rolled);
- $('barBtn').textContent='בר: '+s.bar[s.t];$('offBtn').textContent='הוצאה: '+s.off[s.t];const offRoute=routes.find(r=>r.b===24);$('offBtn').classList.toggle('combined-off',!!($('help').checked&&offRoute));$('offBtn').title=offRoute?'הוצאה: '+offRoute.seq.map(m=>m.d).join(' + '):'להוצאה מהירה: שתי לחיצות מהירות על אבן שאפשר להוציא';$('score').textContent='הוצאו — לבן '+s.off[0]+' | שחור '+s.off[1];showMatch();fit();persist();
- if(done){
+ $('barBtn').textContent='בר: '+s.bar[s.t];$('offBtn').textContent='הוצאה: '+s.off[s.t];const offRoute=routes.find(r=>r.b===24);$('offBtn').classList.toggle('combined-off',!!($('help').checked&&offRoute));$('offBtn').title=offRoute?'הוצאה: '+offRoute.seq.map(m=>m.d).join(' + '):'להוצאה מהירה: שתי לחיצות מהירות על אבן שאפשר להוציא';showMatch();$('undoMove').hidden=!!match||mode==='train';renderTraining();fit();persist();
+ if(done&&!trainingDone()){
  const v=document.createElement('div');v.id='victory';v.setAttribute('role','status');
  v.textContent=$('status').textContent+(last?' · '+s.pair.join(' + '):'');
  const line=document.createElement('div');line.textContent=$('total').textContent;v.append(line);
@@ -520,7 +560,7 @@ let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===nul
  if(typeof document.querySelectorAll==='function')document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===['ai','two','train'].indexOf(mode)));
 }const qs=[['מה הסיכוי להטיל לפחות שש אחת?',['1/6','11/36','1/3'],1,'11 מתוך 36: שש בקובייה הראשונה או השנייה, בלי לספור דאבל שש פעמיים.'],['מה הסיכוי לדאבל?',['1/6','1/12','1/36'],0,'6 מתוך 36 תוצאות אפשריות.'],['מה הסיכוי לסכום 7?',['1/12','1/6','1/9'],1,'שישה זוגות מתוך 36 נותנים סכום 7.'],['מה הסיכוי לסכום 2?',['1/6','1/18','1/36'],2,'רק 1 ו־1.'],['מה הסיכוי שלפחות קובייה אחת תראה 1 או 2?',['5/9','1/3','2/3'],0,'המשלים: שתי קוביות מתוך 3–6, כלומר 16/36. לכן 20/36.'],['מה הסיכוי לקבל בדיוק דאבל 6?',['1/6','1/36','1/12'],1,'תוצאה אחת מתוך 36.']];let qi=0,correct=0;function quiz(){bgSearch?.cancel();document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3));clearTimeout(timer);epoch++;$('game').hidden=true;$('quiz').hidden=false;qi=0;correct=0;question();}function question(){let el=$('quiz');if(qi===qs.length){el.innerHTML='<h2>סיימת: '+correct+' מתוך '+qs.length+'</h2><button onclick="quiz()">שוב</button>';try{playerData.setItem('quizBest',Math.max(correct,+playerData.getItem('quizBest')||0));}catch{}return;}let q=qs[qi];el.innerHTML='<h2>שאלה '+(qi+1)+' / '+qs.length+'</h2><p>'+q[0]+'</p>';q[1].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(i===q[2])correct++;el.querySelectorAll('button').forEach(b=>b.disabled=true);let p=document.createElement('p');p.textContent=(i===q[2]?'נכון! ':'לא הפעם. ')+q[3];el.append(p);let next=document.createElement('button');next.textContent='הבא';next.onclick=()=>{qi++;question()};el.append(next);};el.append(b);});}boot();
 if(location.protocol==='https:'&&'serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('fresh').title='מוכן למשחק ללא אינטרנט';$('note').textContent='המשחק מוכן גם ללא אינטרנט ✓'}).catch(()=>{$('note').textContent='שמירה לשימוש ללא אינטרנט נכשלה'});
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('fresh').title='מוכן למשחק ללא אינטרנט';if(mode!=='train'&&!$('note').textContent)$('note').textContent='המשחק מוכן גם ללא אינטרנט ✓'}).catch(()=>{$('note').textContent='שמירה לשימוש ללא אינטרנט נכשלה'});
 }
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe($('board'));
 if(window.addEventListener)window.addEventListener('resize',fit);

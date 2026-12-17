@@ -41,13 +41,14 @@ function route(){
  enter(get(hash,0),true)
 }
 function enter(n,restore=false){
+ if(chess&&n===2&&!restore){location.href='chess-puzzles.html';return}
  serial++;busy=false;mode=n;key=location.hash+n;put(location.hash,n);
  state=get(key,{log:[],lesson:0});rev=get(location.hash+'flip',false);
  document.querySelectorAll('nav button').forEach((btn,i)=>btn.classList.toggle('on',i===mode));
  $('exercise').hidden=n!==2;$('level').disabled=n===1;
  replay();if(n===2&&!restore)training()
 }
-function training(){popup('אימון מצבים','בחרו תרגיל. אפשר להמשיך לשחק גם אחרי פתרון התרגיל.',(chess?lessons:drills).map(([title],i)=>[title,()=>reset(i)]))}
+function training(){if(chess){location.href='chess-puzzles.html';return}popup('אימון מצבים','בחרו תרגיל. אפשר להמשיך לשחק גם אחרי פתרון התרגיל.',(chess?lessons:drills).map(([title],i)=>[title,()=>reset(i)]))}
 function reset(i=0){serial++;busy=false;state={lesson:i,log:[]};replay()}
 function fresh(){if(!state.log.length||over)reset(state.lesson);else popup('משחק חדש','להתחיל מחדש במצב הנוכחי?',[['כן',()=>reset(state.lesson)]])}
 function replay(){

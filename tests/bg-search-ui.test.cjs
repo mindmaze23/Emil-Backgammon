@@ -9,7 +9,7 @@ function setup(level=10){
  const workers=[],timers=new Map(),played=[];
  const move={a:1,b:4,d:3},status={textContent:''};
  const c=vm.createContext({
-  s:{rolled:true,win:null,t:1},epoch:1,waiting:false,planned:[],bgSearch:null,
+  mode:'ai',trainingDone:()=>false,s:{rolled:true,win:null,t:1},epoch:1,waiting:false,planned:[],bgSearch:null,
   BGJournal:{snapshot:x=>x},logGameEvent:()=>{},isAI:()=>true,legal:()=>[move],$:id=>id==='level'?{value:String(level)}:status,
   play:m=>played.push(m),end:()=>played.push('pass'),
   rankBG:()=>[{seq:[move]}],
@@ -43,8 +43,8 @@ test('cancelled and stale search results never play in a new game',()=>{
   x.workers[0].onmessage({data:{seq:[x.move],done:true}});
   assert.deepEqual(x.played,[]);assert.equal(x.workers[0].terminated,true);
  }
- for(const prefix of ['function resumeGame(m){','function start(m,reset=false){','function quiz(){']){
-  assert.ok(html.includes(prefix+'bgSearch?.cancel();'));
+ for(const prefix of ['function resumeGame(m,explicit=false){','function start(m,reset=false,slot=null){','function quiz(){']){
+  const start=html.indexOf(prefix);assert.ok(start>=0&&html.slice(start,start+600).includes('bgSearch?.cancel();'));
  }
  assert.match(html,/function undo\(\)\{[^\n]*bgSearch\?\.cancel\(\)/);
 });

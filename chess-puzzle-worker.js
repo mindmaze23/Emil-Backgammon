@@ -1,0 +1,1 @@
+importScripts('chess.js','chess-puzzle-core.js');onmessage=({data})=>{try{const result=ChessPuzzles.generate(data.depth,Math.random,data.seen);postMessage({result})}catch(error){postMessage({error:String(error)})}}

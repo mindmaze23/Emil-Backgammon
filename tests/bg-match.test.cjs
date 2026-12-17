@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
-const html=read('backgammon.html'),source=['bg-engine.js','bg-master.js','bg-routes.js','bg-match.js'].map(read).join('\n');
+const html=read('backgammon.html'),source=['bg-engine.js','bg-training.js','bg-master.js','bg-routes.js','bg-match.js'].map(read).join('\n');
 const M=vm.runInNewContext(source+'\nMatch25');
 test('opening ties reroll and doubles require ownership before rolling',()=>{
  const rolls=[2,2,3,6],m=M.next(),s={t:0,rolled:false,win:null};
@@ -41,7 +41,7 @@ test('separate saves, pending offer resumes, refusal and next round',()=>{
  run("$('level').value='11';$('level').onchange();match.opening=false;s.t=1;offerCube(1)");
  assert.equal(run("match.pending"),1);
  run("$('level').value='5';$('level').onchange()");
- assert.equal(run("match"),null);assert.equal(saved['emil.v4.ai'],old);
+ assert.equal(run("match"),null);assert.deepEqual(JSON.parse(saved['emil.v4.ai']).s,JSON.parse(old).s);assert.equal(JSON.parse(saved['emil.v4.ai']).journalId,JSON.parse(old).journalId);
  run("$('level').value='11';$('level').onchange()");
  assert.equal(run("$('accept').hidden"),false);
  run('answerCube(false)');assert.equal(run('match.score[1]'),1);
@@ -90,4 +90,19 @@ test('two player resignation uses turn and training cannot resign',()=>{
  const {run}=ui();
  run("resumeGame('two');s.t=1;resign()");assert.equal(run('s.win'),0);
  run("resumeGame('train');resign()");assert.equal(run('s.win'),null);
+});
+
+test('training cannot overwrite an in-progress normal or professional game',()=>{
+ const {run,saved}=ui();
+ run("s.p[23]--;s.p[22]++;s.d=[3,2];s.pair=[3,2];s.rolled=true;draw()");
+ const ordinary=JSON.parse(saved['emil.v4.ai']);run("resumeGame('train');draw();resumeGame('ai')");
+ assert.equal(run("JSON.stringify(s)"),JSON.stringify(ordinary.s));assert.equal(run("journalId"),ordinary.journalId);
+ run("$('level').value='11';$('level').onchange();match.opening=false;s.p[23]--;s.p[22]++;draw()");
+ const professional=JSON.parse(saved['emil.v4.match25']);run("resumeGame('train');$('level').value='5';$('level').onchange();resumeGame('ai')");
+ assert.equal(run("JSON.stringify(s)"),JSON.stringify(professional.s));assert.equal(run("journalId"),professional.journalId);assert.equal(run("$('level').value"),'11');
+});
+test('training evaluates the intended alternative and stops without affecting score',()=>{
+ const {run,events}=ui();run("resumeGame('train');firstChoice(training.choices[training.goal]);end()");assert.equal(run("training.correct"),1);assert.ok(run("training.firstRisk")>=0);
+ run("while(!training.done)end()");assert.equal(run("training.turns"),run("2*training.target"));assert.ok(events.includes('training_result'));assert.equal(run("scores.train[0]+scores.train[1]"),0);
+ run("resumeGame('ai');resumeGame('train')");assert.equal(run("training.done"),true);const id=run("training.id");run("start('train',true)");assert.notEqual(run("training.id"),id);
 });
