@@ -35,6 +35,7 @@ window.FamilyAccess=(()=>{
   checkbox.onchange=()=>{localStorage.setItem(consentKey,checkbox.checked?'on':'off');dispatchEvent(new Event('club-analytics-change'))};
   privacy.append(checkbox,' שיתוף נתוני משחק לשיפור המנוע');privacy.title='מהלכים, רמת קושי ותוצאות נשלחים עם מזהה מכשיר אקראי. בציבורי אין שם שחקן. הנתונים אינם גלויים לשחקנים אחרים.';bar.append(privacy);
   const details=document.createElement('details');details.id='clubPrivacy';details.innerHTML='<summary>על נתוני המשחק</summary><p>המהלכים, רמת הקושי והתוצאות עוזרים לשפר את המשחקים. במשחק ציבורי נשמר מזהה אקראי בלי שם; במשפחה הנתונים משויכים לפרופיל שבחרתם. שחקנים אחרים אינם יכולים לצפות בהם. אפשר לכבות את השיתוף ולהמשיך לשחק.</p>';bar.append(details);
+  const closePrivacy=document.createElement('button');closePrivacy.type='button';closePrivacy.textContent='סגירה';closePrivacy.onclick=()=>{details.open=false;details.querySelector('summary').focus()};details.querySelector('p').append(closePrivacy);
   if(api.isFamily){
    document.documentElement.classList.add('family-club');
    const place=target=>{const b=door.cloneNode(true);b.removeAttribute('id');b.className='familyExit';b.onclick=door.onclick;target.prepend(b)};
@@ -47,3 +48,4 @@ window.FamilyAccess=(()=>{
  addEventListener('storage',event=>{if(event.key===key)location.reload()});
  return api;
 })();
+
