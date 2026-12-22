@@ -1,0 +1,112 @@
+// Java Edition player movement, 20 ticks/second. MC coordinates: +x east, +y up, +z south, yaw 0 = +z.
+const S3=3/16;
+export const SHAPE={
+  fence:[[.375,0,.375,.625,1.5,.625]], honey:[[1/16,0,1/16,15/16,15/16,15/16]],
+  ladderZ:[[0,0,1-S3,1,1,1]], // hangs on the block at +z
+};
+const FULL=[[0,0,0,1,1,1]];
+export const shapeOf=t=>SHAPE[t]||FULL;
+export const DRAW={...SHAPE,fence:[[.375,0,.375,.625,1,.625]]};
+const SLIP={ice:.98,slime:.8};
+export const key=(x,y,z)=>x+','+y+','+z;
+export class World{
+  constructor(){this.m=new Map()}
+  set(x,y,z,t){this.m.set(key(x,y,z),t)}
+  get(x,y,z){return this.m.get(key(x,y,z))}
+  fill([x0,y0,z0,x1,y1,z1,t]){for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)this.set(x,y,z,t)}
+  boxes(a){const r=[];
+    for(let x=Math.floor(a[0]);x<=Math.floor(a[3]);x++)for(let y=Math.floor(a[1])-1;y<=Math.floor(a[4]);y++)for(let z=Math.floor(a[2]);z<=Math.floor(a[5]);z++){
+      const t=this.get(x,y,z);if(!t)continue;
+      for(const s of shapeOf(t))r.push([x+s[0],y+s[1],z+s[2],x+s[3],y+s[4],z+s[5]]);}
+    return r}
+}
+const E=1e-7,W=.3;
+const hit=(a,b)=>a[0]<b[3]-E&&a[3]>b[0]+E&&a[1]<b[4]-E&&a[4]>b[1]+E&&a[2]<b[5]-E&&a[5]>b[2]+E;
+const mv=(a,x,y,z)=>[a[0]+x,a[1]+y,a[2]+z,a[3]+x,a[4]+y,a[5]+z];
+const ext=(a,x,y,z)=>[a[0]+Math.min(x,0),a[1]+Math.min(y,0),a[2]+Math.min(z,0),a[3]+Math.max(x,0),a[4]+Math.max(y,0),a[5]+Math.max(z,0)];
+function clip(a,bs,ax,d){
+  if(Math.abs(d)<E)return 0;const p=(ax+1)%3,q=(ax+2)%3;
+  for(const b of bs){
+    if(a[p]>=b[p+3]-E||a[p+3]<=b[p]+E||a[q]>=b[q+3]-E||a[q+3]<=b[q]+E)continue;
+    if(d>0&&b[ax]>=a[ax+3]-E)d=Math.min(d,b[ax]-a[ax+3]);
+    else if(d<0&&b[ax+3]<=a[ax]+E)d=Math.max(d,b[ax+3]-a[ax]);
+  }return d}
+function collide(a,bs,v){
+  const o=[0,0,0];let c=a;
+  for(const ax of Math.abs(v[0])<Math.abs(v[2])?[1,2,0]:[1,0,2]){const d=clip(c,bs,ax,v[ax]);o[ax]=d;c=mv(c,ax==0?d:0,ax==1?d:0,ax==2?d:0)}
+  return o}
+export class Player{
+  constructor(x,y,z,yaw=0){Object.assign(this,{x,y,z,yaw,vx:0,vy:0,vz:0,ground:true,sprint:false,sneak:false,h:1.8,jd:0,hc:false,minor:false,tap:0,pf:false,jumped:false,bounced:false,sliding:false})}
+  clone(){return Object.assign(Object.create(Player.prototype),this)}
+  bb(h=this.h){return[this.x-W,this.y,this.z-W,this.x+W,this.y+h,this.z+W]}
+  free(w,a){return!w.boxes(a).some(b=>hit(a,b))}
+  climb(w){const t=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z));return t==='ladderZ'}
+  // i: {f,s,jump,sprint,sneak,yaw}  f: +1 forward, s: +1 left
+  tick(w,i){
+    this.yaw=i.yaw;this.jumped=this.bounced=this.sliding=false;
+    // pose
+    let sneak=i.sneak;if(!sneak&&this.h<1.8&&!this.free(w,this.bb(1.8)))sneak=true;
+    this.sneak=sneak;this.h=sneak?1.5:1.8;
+    // sprint rules
+    const fw=i.f>0;if(this.tap>0)this.tap--;
+    if(fw&&!sneak&&!this.sprint){
+      if(i.sprint)this.sprint=true;
+      else if(!this.pf){if(this.tap>0){this.sprint=true;this.tap=0}else this.tap=7}
+    }
+    if(this.sprint&&(!fw||(this.hc&&!this.minor)))this.sprint=false;
+    this.pf=fw;
+    for(const k of['vx','vy','vz'])if(Math.abs(this[k])<.003)this[k]=0;
+    // jump
+    if(this.jd>0)this.jd--;
+    const r=this.yaw*Math.PI/180,sn=Math.sin(r),cs=Math.cos(r);
+    if(i.jump){
+      if(this.ground&&this.jd===0){
+        const on=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z));
+        this.vy=.42*(on==='honey'?.5:1);this.jumped=true;
+        if(this.sprint){this.vx-=sn*.2;this.vz+=cs*.2}
+        this.jd=10}
+    }else this.jd=0;
+    // input acceleration
+    let st=i.s*.98,f=i.f*.98;if(sneak){st*=.3;f*=.3}
+    const under=w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z));
+    const slip=SLIP[under]||.6,fr=this.ground?slip*.91:.91;
+    const sp=this.ground?(this.sprint?.13:.1)*(.21600002/(slip*slip*slip)):(this.sprint?.026:.02);
+    const L=st*st+f*f;if(L>1e-7){const k=sp/(L>1?Math.sqrt(L):1);st*=k;f*=k;this.vx+=st*cs-f*sn;this.vz+=f*cs+st*sn}
+    if(this.climb(w)){this.vx=Math.max(-.15,Math.min(.15,this.vx));this.vz=Math.max(-.15,Math.min(.15,this.vz));this.vy=Math.max(this.vy,-.15);if(this.vy<0&&sneak)this.vy=0}
+    this.move(w,sneak);
+    if((this.hc||i.jump)&&this.climb(w))this.vy=.2;
+    this.vy=(this.vy-.08)*.98;this.vx*=fr;this.vz*=fr;
+  }
+  move(w,sneak){
+    let{vx:dx,vy:dy,vz:dz}=this;const a=this.bb();
+    if(sneak&&this.ground&&dy<=0){ // edge guard
+      const air=(x,z)=>this.free(w,[a[0]+x,a[1]-.6,a[2]+z,a[3]+x,a[1],a[5]+z]);
+      const st=v=>Math.abs(v)<=.05?0:v-Math.sign(v)*.05;
+      while(dx&&air(dx,0))dx=st(dx);while(dz&&air(0,dz))dz=st(dz);
+      while(dx&&dz&&air(dx,dz)){dx=st(dx);dz=st(dz)}
+      this.vx=dx;this.vz=dz}
+    const v=[dx,dy,dz];let bs=w.boxes(ext(a,dx,dy,dz)),o=collide(a,bs,v);
+    const ch=Math.abs(o[0]-dx)>1e-9||Math.abs(o[2]-dz)>1e-9,down=dy<0&&Math.abs(o[1]-dy)>1e-9;
+    if(ch&&(this.ground||down)){ // step up to 0.6
+      const base=down?mv(a,0,o[1],0):a;bs=w.boxes(ext(base,dx,.6,dz));
+      const up=clip(base,bs,1,.6),b=mv(base,0,up,0),h=collide(b,bs,[dx,0,dz]);
+      if(h[0]**2+h[2]**2>o[0]**2+o[2]**2+1e-12){const c=mv(b,h[0],0,h[2]),dn=clip(c,bs,1,-up);o=[h[0],(down?o[1]:0)+up+dn,h[2]]}
+    }
+    this.x+=o[0];this.y+=o[1];this.z+=o[2];
+    const cx=Math.abs(o[0]-dx)>1e-5,cz=Math.abs(o[2]-dz)>1e-5;
+    this.hc=cx||cz;this.minor=false;
+    if(this.hc){const l1=Math.hypot(dx,dz),l2=Math.hypot(o[0],o[2]);if(l1>1e-5&&l2>1e-5)this.minor=Math.acos(Math.min(1,(dx*o[0]+dz*o[2])/l1/l2))<.13962634}
+    this.ground=dy<0&&Math.abs(o[1]-dy)>1e-9;const cy=Math.abs(o[1]-dy)>1e-9;
+    if(cx)this.vx=0;if(cz)this.vz=0;
+    const on=this.ground&&w.get(Math.floor(this.x),Math.floor(this.y-.2),Math.floor(this.z));
+    if(cy){if(on==='slime'&&!sneak){this.vy=-this.vy;this.bounced=this.vy>.1}else this.vy=0}
+    if(on==='slime'&&!sneak&&Math.abs(this.vy)<.1){const k=.4+Math.abs(this.vy)*.2;this.vx*=k;this.vz*=k}
+    // honey: slide on its sides, slow on top
+    const q=this.bb();
+    if(!this.ground&&this.vy<-.08)for(let x=Math.floor(q[0]);x<=Math.floor(q[3]);x++)for(let z=Math.floor(q[2]);z<=Math.floor(q[5]);z++)for(let y=Math.floor(q[1]);y<=Math.floor(q[4]);y++){
+      if(w.get(x,y,z)!=='honey'||this.sliding||this.y>y+.9375-E)continue;
+      const m=.4375+W;if(Math.abs(x+.5-this.x)+E>m||Math.abs(z+.5-this.z)+E>m){
+        if(this.vy<-.13){const k=-.05/this.vy;this.vx*=k;this.vz*=k}this.vy=-.05;this.sliding=true}}
+    if((w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z)))==='honey'){this.vx*=.4;this.vz*=.4}
+  }
+}

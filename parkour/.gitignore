@@ -1,0 +1,4 @@
+node_modules/
+test/*.jpg
+d_*.json
+dist/emil_parkour_datapack/

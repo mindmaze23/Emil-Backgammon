@@ -1,0 +1,22 @@
+{
+  "name": "emil-parkour",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "solve": "node tools/solve.mjs && node tools/clean.mjs",
+    "datapack": "node tools/datapack.mjs",
+    "test": "node test/browser.mjs",
+    "compare": "node test/compare-prismarine.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "minecraft-data": "^3.120.0",
+    "playwright": "^1.66.1",
+    "prismarine-block": "^1.23.0",
+    "prismarine-physics": "^1.11.1",
+    "three": "^0.188.0",
+    "vec3": "^0.2.0"
+  }
+}
