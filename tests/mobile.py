@@ -27,6 +27,8 @@ with sync_playwright() as pw:
   img=Image.open(BytesIO(p.locator(selector).first.screenshot())).convert("L")
   return ImageStat.Stat(img).median[0]
  white,black=light(".piece.white"),light(".piece.black")
+ assert p.evaluate("getComputedStyle(document.querySelector('#board')).backgroundColor")=='rgb(185, 129, 75)'
+ assert p.evaluate("getComputedStyle(document.querySelector('.piece.black'),'::after').content")=='none'
  print("checker brightness",white,black)
  assert white-black>80
  p.set_default_timeout(2000)
@@ -61,7 +63,8 @@ with sync_playwright() as pw:
  assert p.locator('#board .bottom').first.get_attribute('data-index')=='11'
  p.uncheck('#help')
  p.click('#gameSettings .done')
- assert light('.piece.white')-light('.piece.black')>80
+ assert p.evaluate("getComputedStyle(document.querySelector('#board')).backgroundColor")=='rgb(120, 25, 30)'
+ assert light('.piece.white')-light('.piece.black')>70
  p.reload()
  p.click('#gameSettingsButton')
  assert p.input_value('#clubLook')=='dark' and not p.is_checked('#help')

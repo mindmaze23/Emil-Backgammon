@@ -37,11 +37,18 @@ html[data-look=dark] :where(header button:not(.active):not(.on),.all-games-link,
 html[data-look=dark] :is(#gameSettings,#reportDialog,.race,.info,#trainPanel,#matchBar){background:#111e32;color:#eef4ff}
 html[data-look=dark] .runner{background:#1d2b41}
 html[data-look=dark] .runner.activeSide{background:#263c59}
-html[data-look=dark] #game #board{background:linear-gradient(#472730,#301820);border-color:#23141b}
-html[data-look=dark] #game .bar{background:#1b111b}
-html[data-look=dark] #game .pt:before{background:linear-gradient(#e2b884,#be9266)}
-html[data-look=dark] #game .pt.dark:before{background:linear-gradient(#a04442,#823035)}
-html[data-look=dark] #game .pt.dark .num{color:white}
+html[data-look=dark] #game #board{background:#78191e;border-color:#95554a}
+html[data-look=dark] #game .bar{background:#622027;color:#fff}
+html[data-look=dark] #game .pt:before{background:#91332f}
+html[data-look=dark] #game .pt.dark:before{background:#63121a}
+html[data-look=dark] #game .pt .num{color:#fff}
+html[data-look=dark] .piece.white,html[data-look=dark] #side0 i{background:#fffbea;border-color:#fffbea;color:#19202b}
+html[data-look=dark] .piece.black,html[data-look=dark] #side1 i{background:#62aaf2;border-color:#62aaf2;color:#071932}
+html[data-look=dark] #game :is(.race,.info,.runner){background:#101d2a}
+html[data-look=dark] #game .runner.activeSide{border-color:#d7a046}
+html[data-look=dark] body:has(#game){background:#0e1825}
+html[data-look=dark] body:has(#game) :is(header button,header .maya-link,.all-games-link,.controls button:enabled,.journal-tools button:enabled,#fresh,#flip,#gameSettingsButton){background:#155780;color:white}
+html[data-look=dark] body:has(#game) :is(header nav .active,#level,#game #roll,#game #next){background:#93681f;color:#fff}
 html[data-look=dark] #play #board button:not(.sel){background:#afbdc9}
 html[data-look=dark] #play #board button.dark:not(.sel){background:#526783}
 html[data-look=dark] #play #board span:not(.white){color:#0d1620}
