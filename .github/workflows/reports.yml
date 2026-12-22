@@ -1,0 +1,42 @@
+name: Backgammon reports
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/reports.yml','backgammon.html']
+permissions:
+  issues: write
+concurrency: backgammon-reports
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Create one issue per anonymous report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API_KEY: sb_publishable_FJDfR64nwAqTdvV5fq_fiA_lx1HVLFl
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error -H "apikey: $API_KEY" \
+            https://ztlucxhbzboyopytpfnq.supabase.co/rest/v1/rpc/bg_report_feed > feed.json
+          jq -e 'type=="array"' feed.json >/dev/null
+          if [ "$(jq length feed.json)" = 0 ]; then exit 0; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[].title' > existing
+          jq -r '.[] | [.ticket,.category,.difficulty,.play_mode] | @tsv' feed.json > reports
+          count=0
+          while IFS=$'\t' read -r id kind level mode; do
+            [[ "$id" =~ ^[0-9a-f-]{36}$ && "$level" =~ ^([1-9]|10|11)$ && "$mode" =~ ^(two|ai|train)$ ]] || exit 1
+            if grep -Fq "$id" existing; then continue; fi
+            case "$kind" in
+              ai) title='משחק מוזר של המחשב' ;;
+              tech) title='תקלה טכנית' ;;
+              *) exit 1 ;;
+            esac
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues" \
+              -f title="שש־בש · $title [$id]" \
+              -f body="מצב משחק $mode · רמה $level. הפירוט ומצב הלוח שמורים בטבלת bg_reports לפי ticket $id."
+            count=$((count+1))
+            if [ "$count" -ge 5 ]; then break; fi
+          done < reports
