@@ -25,6 +25,7 @@
    });
   }
   return {
+   get:id=>transaction('readonly',(s,done)=>{s.get(id).onsuccess=e=>done(e.target.result)}),
    all:()=>transaction('readonly',(s,done)=>{s.getAll().onsuccess=e=>done(e.target.result)}),
    change:(id,fn)=>transaction('readwrite',(s,done)=>{
     s.get(id).onsuccess=e=>{const next=fn(e.target.result);if(next)s.put(next);done(next)};
@@ -71,11 +72,14 @@
     return game;
    }).then(game=>{changed();return game?.events.at(-1)||null}));
   }
-  function flag(gameId,position){
+  function lastDecision(gameId){
+   return task(async()=>gameId?(await store.get(gameId))?.events.slice().reverse().find(e=>e.type==='decision'):null);
+  }
+  function flag(gameId,position,decisionId){
    const board=snapshot(position);
    return task(()=>store.change(gameId,game=>{
     if(!game)return null;
-    const decision=game.events.slice().reverse().find(e=>e.type==='decision');
+    const decision=game.events.slice().reverse().find(e=>e.type==='decision'&&(!decisionId||e.id===decisionId));
     if(!decision||game.events.some(e=>e.type==='flag'&&e.data.decisionId===decision.id))return game;
     const event={id:id(),seq:game.revision+1,at:now(),type:'flag',data:{decisionId:decision.id,position:board}};
     game.events.push(event);game.revision=event.seq;game.updatedAt=event.at;game.flags++;
@@ -149,7 +153,7 @@
    })().catch(error=>{lastError=error;changed();return {error:String(error.message||error)}});
    try{return await syncing}finally{syncing=null}
   }
-  return {ensure,record,flag,games,summary,exported,sync,flush:()=>queue,newId:id,snapshot,
+  return {ensure,record,lastDecision,flag,games,summary,exported,sync,flush:()=>queue,newId:id,snapshot,
    engine:ENGINE,app:APP,configured};
  }
  if(typeof module==='object'&&module.exports)module.exports={createJournal,snapshot};

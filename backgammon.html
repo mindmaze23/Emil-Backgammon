@@ -1,4 +1,4 @@
-<!doctype html><html class="club-loading" lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142b32"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>שש־בש של אמיל</title><link rel="stylesheet" href="club.css"><style>
+<!doctype html><html class="club-loading" lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#142b32"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>שש־בש של אמיל</title><link rel="stylesheet" href="club.css"><style>
 *{box-sizing:border-box}body{margin:0;background:#142b32;color:#fff;font:16px system-ui;text-align:center}main{max-width:850px;margin:auto;padding:12px}button,select{font:inherit;border:0;border-radius:9px;padding:10px;background:#e8c58b;color:#17282e;cursor:pointer}button:disabled{opacity:.35}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}h1{margin:8px}#board{direction:ltr;display:grid;grid-template-columns:repeat(6,1fr) 15px repeat(6,1fr);grid-template-rows:1fr 1fr;background:#b9814b;border:8px solid #70472e;border-radius:12px;min-height:280px;height: min(54vw,380px);margin:12px 0;gap:2px}.pt{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;cursor:pointer;min-width:0;padding:3px 0}.pt.bottom{flex-direction:column-reverse}.pt:before{content:'';position:absolute;inset:0;background:#e7b878;clip-path:polygon(0 0,100% 0,50% 90%);z-index:0}.pt:nth-child(even):before{background:#774c40}.pt.bottom:before{transform:rotate(180deg)}.piece{z-index:1;width:85%;max-width:34px;aspect-ratio:1;border-radius:50%;border:2px solid #967b57;box-shadow:0 2px 2px #0006;flex-shrink:1;display:grid;place-items:center;font-size:11px}.white{background:#fff1d3;color:#222}.black{background:#263b43;color:white}.selected{outline:3px solid #ffda66;z-index:2}.legal{background:#85d5a0aa;outline:2px solid #85d5a0;z-index:2}.num{z-index:1;font-size:10px;color:#fff;text-shadow:0 1px 3px black}.bar{background:#70472e;display:grid;place-items:center;font-size:11px}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.panel{background:#203d45;padding:15px;border-radius:12px;margin:12px 0}#quiz button{display:block;margin:8px auto;width:100%}#dice{font-size:32px;direction:ltr}small{color:#d5dfdf}#status{min-height:2.5em} [hidden]{display:none!important}
 body{background:radial-gradient(ellipse at top,#20434b,#0c2229);font-family:Arial,sans-serif}
 main{height:100vh;height:100dvh;max-height:1000px;max-width:940px;display:flex;flex-direction:column;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));gap:6px}
@@ -139,6 +139,38 @@ header h1 svg{flex:none}
 header h1 .game-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header nav{grid-column:1/-1;justify-content:center;width:100%}
 @media(max-height:500px){header{gap:3px}header h1 svg{width:25px}header h1{font-size:14px}}
+
+/* Keep the board palette independent of browser auto-darkening. */
+:root{color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#board,.piece,.runner i{forced-color-adjust:none}
+#board{background:linear-gradient(#c9945d,#b47b46)}
+#board .pt:before{background:linear-gradient(#ffe3ad,#f7cc8e)}
+#board .pt.dark:before{background:linear-gradient(#75332a,#8a392d)}
+.piece.white{background:radial-gradient(circle at 34% 28%,#fff,#fff1ce 68%,#d7b48a);border-color:#513e2b;color:#151619}
+.piece.black{background:radial-gradient(circle at 34% 28%,#46515c,#121a23 65%,#080b10);border-color:#ffe4b9;color:white}
+.piece.black:empty:after{content:"";width:45%;height:45%;border:1px solid #b8c2c9;border-radius:50%}
+#reportDialog{width:min(92vw,400px);max-height:90dvh;overflow:auto;background:#14353d;color:#fff;border:1px solid #d4af79;border-radius:18px;padding:18px;text-align:right}
+#reportDialog::backdrop{background:#04151bbd}
+#reportForm{display:grid;gap:12px}
+#reportForm h2{margin:0;color:#ffe2aa}
+#reportForm label:has(input){display:flex;align-items:center;gap:6px;background:#224750;border:1px solid #487079;border-radius:10px;padding:11px}
+#reportForm label:has(:checked){border-color:#ffda90}
+#reportForm textarea{display:block;width:100%;padding:10px;font:16px Arial;border-radius:8px;margin-top:6px;resize:vertical}
+#reportForm button{height:42px}
+#reportForm button[type=submit]{background:#f2c581;color:#142b32}
+#reportForm small{line-height:1.45}
+#journalNotice:empty{display:none}
+@media(max-width:740px){
+ header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ header nav>*{grid-column:span 2}
+ header nav>:nth-last-child(-n+2){grid-column:span 3}
+ header nav button,header nav .maya-link{min-width:0;font-size:clamp(11px,3.3vw,14px);padding:0;height:32px;min-height:32px}
+ .controls{grid-template-columns:1.2fr 1.25fr 1.25fr 1fr .8fr}
+ .controls button{min-width:0;white-space:normal;font-size:12px}
+ #game #board{min-height:clamp(224px,69vw,320px)}
+ .journal-tools button,#reset{padding:0 5px;font-size:12px;height:32px}
+ #note:empty{display:none}
+}
 </style><main><header><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 218" role="img" aria-label="אמיל מחייך">
 <g stroke="#402934" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path fill="#efa17d" d="M36 116C-4 88 7 169 40 158M164 116C204 88 193 169 160 158"/>
@@ -167,7 +199,18 @@ header nav{grid-column:1/-1;justify-content:center;width:100%}
 <button id="doubleBtn" onclick="offerCube(0)"></button>
 <button id="accept" onclick="answerCube(true)">קבלה</button>
 <button id="decline" onclick="answerCube(false)">סירוב</button>
-</div><section id="trainPanel" hidden><p id="trainInfo"></p><div id="trainChoices"></div><p id="trainResult" aria-live="polite"></p><button id="trainNext" hidden onclick="start('train',true)">תרגיל חדש</button></section><div id="board"></div><div class="controls"><button id="next" hidden onclick="nextRound()">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button id="undoMove" onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer id="gamePrefs" class="game-prefs"><div id="toggles" class="game-toggles"><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><label><input type="checkbox" id="coach">מאמן</label><label><input type="checkbox" id="sound" checked>צליל</label><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><div id="homeRow"><button id="flip" onclick="flipHome()"></button></div></footer><div class="journal-tools"><button id="reset" onclick="resetScore()">איפוס מול מחשב</button><button id="flagAI" onclick="flagComputerTurn()" disabled>🚩 המחשב שיחק מוזר</button><button onclick="openJournal()">📒 יומן משחקים</button><span id="journalNotice" role="status"></span></div><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main><dialog id="journalDialog" dir="rtl"><h2>יומן המשחקים של <span id="journalPlayer"></span></h2><p id="journalSummary">טוען…</p><p id="journalSync"></p><button onclick="shareJournal()">שתף יומן לניתוח</button><button onclick="syncJournal()">סנכרן עכשיו</button><button onclick="document.getElementById('journalDialog').close()">סגור</button><p>היומן מתעד מהלכים וקוביות. סימון תור עוזר לנו לבדוק את החלטת המחשב.</p></dialog><script type="text/club">
+</div><section id="trainPanel" hidden><p id="trainInfo"></p><div id="trainChoices"></div><p id="trainResult" aria-live="polite"></p><button id="trainNext" hidden onclick="start('train',true)">תרגיל חדש</button></section><div id="board"></div><div class="controls"><button id="next" hidden onclick="nextRound()">סיבוב נוסף</button><button id="roll" onclick="action()">הטל קוביות</button><button id="barBtn" onclick="pick(-1)">כלים על הבר</button><button id="offBtn" onclick="pick(24)">הוצאת כלי</button><button id="undoMove" onclick="undo()">חזרה</button><button onclick="hint()">רמז</button></div><footer id="gamePrefs" class="game-prefs"><div id="toggles" class="game-toggles"><label class="helpers"><input type="checkbox" id="help" checked>סימון צעדים</label><label><input type="checkbox" id="coach">מאמן</label><label><input type="checkbox" id="sound" checked>צליל</label><label><input id="autoComputer" type="checkbox">מחשב משחק אוטומטית</label></div><div id="homeRow"><button id="flip" onclick="flipHome()"></button></div></footer><div class="journal-tools"><button id="reset" onclick="resetScore()">איפוס מול מחשב</button><button id="flagAI" onclick="openReport()">🚩 דיווח תקלה</button><button onclick="openJournal()">📒 יומן משחקים</button><span id="journalNotice" role="status"></span></div><p id="note"></p></section><section id="quiz" class="panel" hidden></section></main>
+<dialog id="reportDialog" aria-labelledby="reportTitle">
+<form id="reportForm">
+ <h2 id="reportTitle">דיווח תקלה</h2>
+ <p>מה קרה במשחק?</p>
+ <label><input type="radio" name="kind" value="ai" required>משחק מוזר של המחשב</label>
+ <label><input type="radio" name="kind" value="tech" required>תקלה טכנית</label>
+ <label>פירוט (לא חובה)<textarea name="details" rows="3" maxlength="800" placeholder="מה ראית ומה ציפית שיקרה?"></textarea></label>
+ <small>הפירוט, מצב הלוח וגודל המסך יישמרו באופן פרטי. ב־GitHub יופיעו רק מספר הדיווח, הסוג, מצב המשחק והרמה. אין צורך בפרטים אישיים.</small>
+ <div><button type="submit">שליחת דיווח</button> <button type="button" onclick="$('reportDialog').close()">ביטול</button></div>
+</form></dialog>
+<dialog id="journalDialog" dir="rtl"><h2>יומן המשחקים של <span id="journalPlayer"></span></h2><p id="journalSummary">טוען…</p><p id="journalSync"></p><button onclick="shareJournal()">שתף יומן לניתוח</button><button onclick="syncJournal()">סנכרן עכשיו</button><button onclick="document.getElementById('journalDialog').close()">סגור</button><p>היומן מתעד מהלכים וקוביות. סימון תור עוזר לנו לבדוק את החלטת המחשב.</p></dialog><script type="text/club">
 const $=id=>document.getElementById(id);let s,mode='ai',sel=null,history=[],timer=0,epoch=0;const clone=x=>JSON.parse(JSON.stringify(x));const rnd=()=>1+Math.floor(Math.random()*6);let ctx;
 function sound(dice){
  if(!$('sound').checked)return;
@@ -224,11 +267,67 @@ async function refreshJournal(){
  }catch{$('journalNotice').textContent='שמירת היומן אינה זמינה';$('journalSummary').textContent='לא ניתן לגשת ליומן במכשיר כרגע.'}
 }
 function openJournal(){refreshJournal();$('journalDialog').showModal()}
-async function flagComputerTurn(){
- const saved=await BGJournal.flag(journalId,s).catch(()=>false);
- $('journalNotice').textContent=saved?'התור סומן לבדיקה ✓':'אין עדיין תור מחשב לסימון';
- BGJournal.sync();
+const reportPrefix='bg.report.v1.', reportForm=$('reportForm');
+let reportDraft, sendingReports=false;
+function openReport(){
+ reportForm.reset();
+ reportDraft={client_id:crypto.randomUUID(),play_mode:mode,difficulty:+$('level').value,
+  context:{board:BGJournal.snapshot(s),viewport:[innerWidth,innerHeight],version:'mobile-8'}};
+ const draft=reportDraft, game=journalId;
+ draft.decision=BGJournal.lastDecision(game).catch(()=>null);
+ draft.game=game;
+ $('reportDialog').showModal();
 }
+async function deliverReport(report){
+ const config=window.BG_JOURNAL_CONFIG, controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(config.url+'/rest/v1/rpc/bg_submit_report',{method:'POST',
+   headers:{apikey:config.publishableKey,'Content-Type':'application/json'},
+   signal:controller.signal,body:JSON.stringify(report)});
+  if(!response.ok)throw Error('upload');
+  const id=await response.json();
+  if(typeof id!=='string'||id.length!==36)throw Error('receipt');
+  $('journalNotice').textContent='הדיווח התקבל ✓ מספר '+id.slice(0,8);
+ }finally{clearTimeout(timer)}
+}
+async function sendPendingReports(){
+ if(sendingReports||!navigator.onLine)return;
+ sendingReports=true;
+ try{
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(reportPrefix))){
+   const value=localStorage.getItem(key);
+   if(!value)continue;
+   await deliverReport(JSON.parse(value));
+   localStorage.removeItem(key);
+  }
+ }catch{$('journalNotice').textContent='הדיווח נשמר במכשיר וננסה לשלוח שוב'}
+ finally{sendingReports=false}
+}
+reportForm.onsubmit=async event=>{
+ event.preventDefault();
+ const {decision,game,...report}=reportDraft;
+ report.category=reportForm.elements.kind.value;
+ report.details=reportForm.elements.details.value.trim();
+ $('reportDialog').close();
+ if(report.category==='ai'){
+  const last=await decision;
+  if(last){
+   report.context.lastDecision={position:last.data.position,sequence:last.data.sequence};
+   BGJournal.flag(game,report.context.board,last.id).then(()=>BGJournal.sync()).catch(()=>{});
+  }
+ }
+ try{localStorage.setItem(reportPrefix+report.client_id,JSON.stringify(report))}
+ catch{
+  try{await deliverReport(report)}catch{$('journalNotice').textContent='הדיווח לא נשמר. נסו שוב עם חיבור לאינטרנט'}
+  return;
+ }
+ $('journalNotice').textContent=navigator.onLine?'שולחים את הדיווח…':'הדיווח נשמר ויישלח כשיהיה חיבור';
+ sendPendingReports();
+};
+addEventListener('online',sendPendingReports);
+setInterval(sendPendingReports,60000);
+sendPendingReports();
 async function syncJournal(){await BGJournal.sync();await refreshJournal()}
 async function shareJournal(){
  try{
@@ -576,7 +675,7 @@ function flipHome(){
  draw();
 }
 function draw(){
- $('flagAI').disabled=!journalId||mode==='two'||(s.win===null&&isAI());
+
  $('flip').textContent=homeRight?'⇄ בית לשמאל':'⇄ בית לימין';
  $('flip').title=homeRight?'הבית כעת מימין':'הבית כעת משמאל';
 let a=s.rolled&&s.win===null?legal():[],routes=sel!==null&&s.rolled&&s.win===null?routesFor(s,sel):[];let board=$('board');board.innerHTML='';for(let row of [0,1])for(let j=0;j<13;j++){if(j===6){let el=document.createElement('div');el.className='bar';el.textContent='בר';board.append(el);continue;}let k=j>6?j-1:j;if(homeRight)k=11-k;let i=row===0?23-k:k;const route=routes.find(r=>r.b===i);let el=document.createElement('div');el.className='pt '+(i%2?'dark ':'')+(row?'bottom':'')+(sel===i?' selected':'')+($('help').checked&&route?(route.seq.length>1?' legal combined':' legal'):'');el.setAttribute('data-index',i);el.onclick=()=>pick(i);let num=document.createElement('span');num.className='num';num.textContent=i+1;el.append(num);if($('help').checked&&route&&route.seq.length>1){const badge=document.createElement('span');badge.className='route-sum';badge.textContent='Σ '+route.total;el.append(badge);el.title=route.seq.map(m=>m.d).join(' + ')+' = '+route.total}let n=s.p[i];for(let z=0;z<Math.min(5,Math.abs(n));z++){let p=document.createElement('div');p.className='piece '+(n>0?'white':'black');if(z===4&&Math.abs(n)>5)p.textContent=Math.abs(n)-4;el.append(p);}board.append(el);}$('status').textContent=s.win!==null?(s.win===0?'הלבן ניצח!':'השחור ניצח!'):'תור '+(s.t===0?'לבן':'שחור')+(s.rolled&&!a.length?' — אין מהלך חוקי':'');const done=s.win!==null||trainingDone();if(trainingDone())$('status').textContent='האימון הסתיים';
