@@ -54,7 +54,7 @@ with sync_playwright() as pw:
  p.wait_for_function("!Object.keys(localStorage).some(k=>k.startsWith('bg.report.'))")
  assert len(sent)==3
  p.click('#gameSettingsButton')
- assert p.locator('#gameSettings input[type=checkbox]').count()==4
+ assert p.locator('#gameSettings .game-toggles input[type=checkbox]').count()==4
  p.select_option('#clubLook','dark')
  p.uncheck('#help')
  p.click('#gameSettings .done')
@@ -65,3 +65,10 @@ with sync_playwright() as pw:
  p.select_option('#clubLook','regular')
  p.click('#gameSettings .done')
  assert p.evaluate("document.documentElement.dataset.look")== 'regular'
+ for game in ['chess','draughts']:
+  p.goto('https://local.test/index.html#'+game)
+  p.click('#gameSettingsButton')
+  assert p.locator('#gameSettings input[type=checkbox]').count()==5
+  p.select_option('#clubLook','dark')
+  p.click('#gameSettings .done')
+  assert p.locator('#board button').count()==64

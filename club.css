@@ -46,3 +46,10 @@ html[data-look=dark] #play #board button:not(.sel){background:#afbdc9}
 html[data-look=dark] #play #board button.dark:not(.sel){background:#526783}
 html[data-look=dark] #play #board span:not(.white){color:#0d1620}
 html[data-look=dark] #gameSettings .done,html[data-look=dark] #game #roll,html[data-look=dark] #game #next{background:#f5cb87;color:#17292e}
+#gameSettings #analyticsChoice{max-width:none;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;white-space:normal;gap:8px;font:14px Arial;padding:10px 4px 16px;cursor:pointer}
+#gameSettings #analyticsChoice input{flex:none;margin:0}
+@media(max-width:360px) and (max-height:720px){
+ #game,body>main:has(#game){gap:3px}
+ #game #board{min-height:210px}
+ #game #note:empty{display:none}
+}

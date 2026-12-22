@@ -19,6 +19,16 @@
    toggles.before(gear);
    panel.querySelector('.done').before(toggles);
    document.body.append(panel);
+   const privacy=document.querySelector('#analyticsChoice');
+   if(privacy){
+    const play=document.querySelector('#play'),game=document.querySelector('#game');
+    const positionPrivacy=()=>{
+     if(play?.hidden||game?.hidden)document.querySelector('#clubPrivacy').before(privacy);
+     else panel.querySelector('.done').before(privacy);
+    };
+    positionPrivacy();
+    new MutationObserver(positionPrivacy).observe(play||game,{attributeFilter:['hidden']});
+   }
    const look=panel.querySelector('select');
    try{if(playerData.getItem('club.look')==='dark')look.value='dark'}catch{}
    document.documentElement.dataset.look=look.value;

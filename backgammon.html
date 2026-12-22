@@ -272,7 +272,7 @@ let reportDraft, sendingReports=false;
 function openReport(){
  reportForm.reset();
  reportDraft={client_id:crypto.randomUUID(),play_mode:mode,difficulty:+$('level').value,
-  context:{board:BGJournal.snapshot(s),viewport:[innerWidth,innerHeight],version:'mobile-9'}};
+  context:{board:BGJournal.snapshot(s),viewport:[innerWidth,innerHeight],version:'mobile-10'}};
  const draft=reportDraft, game=journalId;
  draft.decision=BGJournal.lastDecision(game).catch(()=>null);
  draft.game=game;
