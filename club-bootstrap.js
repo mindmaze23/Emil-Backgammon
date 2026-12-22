@@ -18,6 +18,8 @@
    panel.innerHTML='<h2 id="gameSettingsTitle">הגדרות משחק</h2><label class="appearance">מראה<select id="clubLook"><option value="regular">רגיל</option><option value="dark">כהה</option></select></label><button class="done">סיום</button>';
    toggles.before(gear);
    panel.querySelector('.done').before(toggles);
+   const homeRow=document.getElementById('homeRow');
+   if(homeRow)toggles.before(homeRow);
    document.body.append(panel);
    const privacy=document.querySelector('#analyticsChoice');
    if(privacy){

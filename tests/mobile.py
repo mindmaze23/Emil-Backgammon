@@ -56,18 +56,25 @@ with sync_playwright() as pw:
  p.click('#gameSettingsButton')
  assert p.locator('#gameSettings .game-toggles input[type=checkbox]').count()==4
  p.select_option('#clubLook','dark')
+ assert p.input_value('#gameSettings #homeSide')=='left'
+ p.select_option('#homeSide','right')
+ assert p.locator('#board .bottom').first.get_attribute('data-index')=='11'
  p.uncheck('#help')
  p.click('#gameSettings .done')
  assert light('.piece.white')-light('.piece.black')>80
  p.reload()
  p.click('#gameSettingsButton')
  assert p.input_value('#clubLook')=='dark' and not p.is_checked('#help')
+ assert p.input_value('#homeSide')=='right'
+ p.select_option('#homeSide','left')
+ assert p.locator('#board .bottom').first.get_attribute('data-index')=='0'
  p.select_option('#clubLook','regular')
  p.click('#gameSettings .done')
  assert p.evaluate("document.documentElement.dataset.look")== 'regular'
  for game in ['chess','draughts']:
   p.goto('https://local.test/index.html#'+game)
   p.click('#gameSettingsButton')
+  assert p.locator('#homeSide').count()==0
   assert p.locator('#gameSettings input[type=checkbox]').count()==5
   p.select_option('#clubLook','dark')
   p.click('#gameSettings .done')
