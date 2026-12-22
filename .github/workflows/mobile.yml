@@ -1,7 +1,7 @@
 name: Mobile backgammon smoke test
 on:
   push:
-    paths: ['backgammon.html','club-bootstrap.js','club.css','bg-journal.js','.github/workflows/mobile.yml','tests/mobile.py']
+    paths: ['index.html','sw.js','tests/update.py','backgammon.html','club-bootstrap.js','club.css','bg-journal.js','.github/workflows/mobile.yml','tests/mobile.py']
 permissions:
   contents: read
 jobs:
@@ -14,3 +14,4 @@ jobs:
           persist-credentials: false
       - run: pip install playwright==1.52.0 pillow
       - run: python tests/mobile.py
+      - run: python tests/update.py
