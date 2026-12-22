@@ -1,7 +1,7 @@
 name: Mobile backgammon smoke test
 on:
   push:
-    paths: ['backgammon.html','bg-journal.js','.github/workflows/mobile.yml','tests/mobile.py']
+    paths: ['backgammon.html','club-bootstrap.js','club.css','bg-journal.js','.github/workflows/mobile.yml','tests/mobile.py']
 permissions:
   contents: read
 jobs:

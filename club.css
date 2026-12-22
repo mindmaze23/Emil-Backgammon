@@ -16,3 +16,33 @@
 /* Common navigation and settings for all three boards. */
 header h1,header h2,header h1 img,header h2 img,header h1 svg{cursor:default}.all-games-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#24474f;color:#fff6e0;border:1px solid #ffffff28;border-radius:10px;padding:9px 13px;text-decoration:none;cursor:pointer;font:700 15px Arial,sans-serif;min-height:34px}.all-games-link:hover{filter:brightness(1.14)}.all-games-link span{font-size:19px;line-height:1;color:#ffdb9e}.game-prefs{display:flex;flex-direction:column;align-items:flex-start;gap:3px;height:auto;flex:none}.game-toggles{display:flex;align-items:center;gap:5px 13px;flex-wrap:wrap;justify-content:flex-start;width:100%;text-align:right}.game-toggles label{display:inline-flex;align-items:center;white-space:nowrap;gap:3px;font:12px Arial,sans-serif;cursor:pointer}.game-toggles input{margin:0;accent-color:#f2c581}
 @media(max-width:650px){.all-games-link{font-size:13px;padding:7px 9px}.game-toggles{gap:5px 9px}}@media(max-height:500px){.all-games-link{font-size:12px;padding:5px 7px;min-height:27px}.game-toggles{gap:3px 9px}.game-toggles label{font-size:11px}}
+
+/* Shared settings for all three boards. */
+:root{color-scheme:only light}
+#gamePrefs.game-prefs,footer.game-prefs{display:flex;flex-direction:row;align-items:center;gap:8px}
+#gamePrefs #homeRow{width:auto}
+#gameSettingsButton{display:grid;place-items:center;width:42px;height:38px;padding:0;background:#22454e;color:#ffdfa4;border:1px solid #ffffff40;border-radius:11px}
+#gameSettingsButton svg{width:23px;height:23px}
+#gameSettings{width:min(92vw,370px);max-height:90dvh;overflow:auto;background:#15353e;color:#fff7e7;border:1px solid #68848b;border-radius:18px;padding:16px;text-align:right;box-shadow:0 14px 60px #0007}
+#gameSettings::backdrop{background:#031319bf}
+#gameSettings h2{font:bold 20px Arial;margin:0 0 14px}
+#gameSettings .game-toggles{display:grid;grid-template-columns:1fr;gap:0}
+#gameSettings .game-toggles label{display:flex;flex-direction:row-reverse;justify-content:space-between;padding:9px 4px;min-height:46px;font:16px Arial;border-bottom:1px solid #ffffff24}
+#gameSettings input{width:21px;height:21px;accent-color:#efc27b}
+#gameSettings .appearance{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;font-weight:bold}
+#gameSettings select{height:38px;font:16px Arial;padding:0 12px;background:#244751;color:white;border:1px solid #ffffff45;border-radius:9px}
+#gameSettings .done{background:#f5cb87;color:#17292e;width:100%;height:42px;font:bold 16px Arial;padding:0}
+html[data-look=dark] body{background:#0b101b;color:#f1f5ff}
+html[data-look=dark] :where(header button:not(.active):not(.on),.all-games-link,.maya-link,select,.controls button){background-color:#203450;color:#eff5ff}
+html[data-look=dark] :is(#gameSettings,#reportDialog,.race,.info,#trainPanel,#matchBar){background:#111e32;color:#eef4ff}
+html[data-look=dark] .runner{background:#1d2b41}
+html[data-look=dark] .runner.activeSide{background:#263c59}
+html[data-look=dark] #game #board{background:linear-gradient(#472730,#301820);border-color:#23141b}
+html[data-look=dark] #game .bar{background:#1b111b}
+html[data-look=dark] #game .pt:before{background:linear-gradient(#e2b884,#be9266)}
+html[data-look=dark] #game .pt.dark:before{background:linear-gradient(#a04442,#823035)}
+html[data-look=dark] #game .pt.dark .num{color:white}
+html[data-look=dark] #play #board button:not(.sel){background:#afbdc9}
+html[data-look=dark] #play #board button.dark:not(.sel){background:#526783}
+html[data-look=dark] #play #board span:not(.white){color:#0d1620}
+html[data-look=dark] #gameSettings .done,html[data-look=dark] #game #roll,html[data-look=dark] #game #next{background:#f5cb87;color:#17292e}

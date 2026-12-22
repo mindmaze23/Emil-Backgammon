@@ -53,3 +53,15 @@ with sync_playwright() as pw:
  p.context.set_offline(False)
  p.wait_for_function("!Object.keys(localStorage).some(k=>k.startsWith('bg.report.'))")
  assert len(sent)==3
+ p.click('#gameSettingsButton')
+ assert p.locator('#gameSettings input[type=checkbox]').count()==4
+ p.select_option('#clubLook','dark')
+ p.uncheck('#help')
+ p.click('#gameSettings .done')
+ assert light('.piece.white')-light('.piece.black')>80
+ p.reload()
+ p.click('#gameSettingsButton')
+ assert p.input_value('#clubLook')=='dark' and not p.is_checked('#help')
+ p.select_option('#clubLook','regular')
+ p.click('#gameSettings .done')
+ assert p.evaluate("document.documentElement.dataset.look")== 'regular'
