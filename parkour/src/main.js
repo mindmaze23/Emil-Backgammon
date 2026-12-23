@@ -6,6 +6,7 @@ const $=i=>document.getElementById(i),SP=22;
 /* ---------- saved state ---------- */
 const DEF={sens:100,fov:70,auto:true,bob:true,mute:false,sprintKey:'CapsLock',lane:0,res:{}};
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('emil-parkour-1')||'{}')}}catch{}
+if(S.ver!==2){for(const n of[7,8,14,16,18,19])delete S.res[n];S.ver=2} // these jumps changed after the first calibration
 const save=()=>{try{localStorage.setItem('emil-parkour-1',JSON.stringify(S))}catch{}};
 const R=n=>S.res[n]??={h:[],ok:0,n:0,v:0};
 const mastered=n=>R(n).h.length>=10&&R(n).h.reduce((a,b)=>a+b,0)>=8;
@@ -93,8 +94,8 @@ function pose(h,r,a,yaw,pitch){const q=r.at(a),p=r.p;h.g.position.set(q.x,q.y,q.
   const air=!p.ground&&p.vy!==0;h.rl.rotation.x=s;h.ll.rotation.x=-s;h.ra.rotation.x=-s*.9;h.la.rotation.x=s*.9;h.ra.rotation.z=air?-.35:-.05;h.la.rotation.z=air?.35:.05;
   h.body.rotation.x=p.sneak?.35:0;h.g.scale.y=p.sneak?.88:1}
 /* ---------- input ---------- */
-const down=new Set;let yaw=0,pitch=0,mode='menu',view=0,slow=false,drag=false,ctrlOk=false,rebinding=false;
-const me_=new Run,gh_=new Run;let demo=null,wait=0,acc=0,last=0,lane=lanes[Math.min(S.lane,19)],counted=false,clean=true;
+const down=new Set;let yaw=0,pitch=0,mode='menu',view=0,slow=false,free=false,starting=false,ctrlOk=false,rebinding=false;
+const me_=new Run,gh_=new Run;let demo=null,wait=0,acc=0,last=0,lane=lanes[S.lane]||lanes[0],counted=false,clean=true;
 const sprintKeys=()=>[S.sprintKey,...(ctrlOk?['ControlLeft']:[])];
 const input=()=>({f:(down.has('KeyW')?1:0)-(down.has('KeyS')?1:0),s:(down.has('KeyA')?1:0)-(down.has('KeyD')?1:0),jump:down.has('Space'),sneak:down.has('ShiftLeft'),sprint:sprintKeys().some(k=>down.has(k)),yaw});
 const KEYN={CapsLock:'Caps Lock',ControlLeft:'Ctrl',AltLeft:'Alt',Tab:'Tab'};const keyName=k=>KEYN[k]||k.replace(/^Key|^Digit/,'');
@@ -109,30 +110,38 @@ addEventListener('keydown',e=>{
     KeyV:()=>view=(view+1)%3,F5:()=>view=(view+1)%3,KeyM:()=>{S.mute=!S.mute;save();say(S.mute?'הצליל כבוי':'הצליל פועל')},Digit1:()=>verdict(1),Digit2:()=>verdict(2),Digit3:()=>verdict(3)})[e.code]?.()});
 addEventListener('keyup',e=>down.delete(e.code));addEventListener('blur',()=>down.clear());
 const turn=(dx,dy)=>{if(mode!=='play'||demo||Math.abs(dx)>500||Math.abs(dy)>500)return;const s=S.sens/200*.6+.2,d=s*s*s*8*.15;yaw+=dx*d;pitch=Math.max(-90,Math.min(90,pitch+dy*d))};
-let btn=false;addEventListener('mousedown',e=>{if(mode==='play'&&drag&&e.target.tagName==='CANVAS')btn=true});addEventListener('mouseup',()=>btn=false);
-addEventListener('mousemove',e=>{if(document.pointerLockElement||(drag&&btn))turn(e.movementX,e.movementY)});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!drag&&mode==='play')menu()});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){ctrlOk=false;if(mode==='play'&&drag)menu()}});
+// Pointer lock is the normal mode. If the browser refuses it, moving the mouse still turns the camera, and holding it at the window's edge keeps turning.
+let mx=0,my=0;const locked=()=>!!document.pointerLockElement;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(locked()||free)turn(e.movementX,e.movementY)});
+addEventListener('mousedown',e=>{if(mode==='play'&&!locked()&&e.target.closest('#view,#hud')){e.preventDefault();lock()}});
+addEventListener('contextmenu',e=>{if(mode==='play')e.preventDefault()});
+function edge(dt){if(!free||locked()||mode!=='play'||demo||!document.hasFocus())return;const k=dt*.9,W=innerWidth,H=innerHeight;turn(mx<=3?-k:mx>=W-4?k:0,my<=3?-k*.5:my>=H-4?k*.5:0)}
+async function lock(){const el=rend.domElement;
+  for(const o of[{unadjustedMovement:true},undefined]){try{await el.requestPointerLock(o)}catch{}
+    for(let i=0;i<10&&!locked();i++)await new Promise(r=>setTimeout(r,25));if(locked())break}
+  free=!locked();document.body.classList.toggle('free',free&&mode==='play');return!free}
+document.addEventListener('pointerlockchange',()=>{if(locked()){free=false;document.body.classList.remove('free')}else if(!starting&&!free&&mode==='play')menu()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){ctrlOk=false;if(mode==='play'&&!starting&&!locked())menu()}});
 addEventListener('beforeunload',e=>{if(mode==='play')e.preventDefault()});
-async function play(){audio();
+async function play(){if(starting)return;starting=true;audio();
+  // lock the mouse first: asking for full screen uses up the click that the browser requires for it
+  let ok=await lock();
   try{await document.documentElement.requestFullscreen();try{await navigator.keyboard.lock(['KeyW','KeyA','KeyS','KeyD','KeyR','KeyE','KeyQ','KeyT','KeyG','KeyV','Space','ControlLeft','ShiftLeft','Tab']);ctrlOk=true}catch{}}catch{}
-  drag=false;const el=rend.domElement;
-  try{await el.requestPointerLock({unadjustedMovement:true})}catch{try{await el.requestPointerLock()}catch{}}
-  await new Promise(r=>setTimeout(r,120));
-  if(!document.pointerLockElement){drag=true;say('העכבר לא ננעל בחלון הזה. גוררים עם הכפתור השמאלי כדי להסתכל.','warn')}
-  $('menu').hidden=true;mode='play';down.clear();last=performance.now();acc=0;respawn();ui()}
-function menu(){mode='menu';down.clear();demo=null;$('menu').hidden=false;grid();ui();if(document.pointerLockElement)document.exitPointerLock()}
+  if(!locked())ok=await lock();
+  $('menu').hidden=true;mode='play';document.body.classList.toggle('free',!ok);down.clear();last=performance.now();acc=0;respawn();ui();starting=false;
+  if(!ok)say('לחיצה אחת על המסך נועלת את העכבר.','warn')}
+function menu(){mode='menu';free=false;document.body.classList.remove('free');down.clear();demo=null;$('menu').hidden=false;grid();ui();if(document.pointerLockElement)document.exitPointerLock()}
 /* ---------- rounds ---------- */
 function respawn(){me_.put(lane);yaw=0;pitch=12;wait=0;counted=false;clean=!slow;ui()}
-function go(n){demo=null;lane=lanes[(n+20)%20];S.lane=lane.n;save();$('strip').hidden=true;respawn();hint(lane.tip);ui();grid()}
+function go(n){demo=null;lane=lanes[(n+lanes.length)%lanes.length];S.lane=lane.n;save();$('strip').hidden=true;respawn();hint(lane.tip);ui();grid()}
 function record(ok){if(counted)return;counted=true;if(!clean)return;const r=R(lane.n);r.n++;if(ok)r.ok++;r.h.push(ok?1:0);if(r.h.length>10)r.h.shift();save()}
 function win(){record(1);beep([660,880,1180],.09);const r=R(lane.n);say(mastered(lane.n)?'שלטת בקפיצה הזאת! לחץ E לבאה.':['יש!','נחיתה טובה!','בדיוק!'][r.ok%3],'good');strip(me_.log,me_.jumpInfo);wait=S.auto?24:-1;ui()}
-function fail(){const tried=me_.jumpInfo||me_.log.some(k=>k.w);if(tried)record(0);beep([240,150],.08);say(why(),'bad');const lg=me_.log,ji=me_.jumpInfo;respawn();strip(lg,ji)}
+function fail(){const tried=me_.jumpInfo||me_.log.some(k=>k.w);if(tried)record(0);beep([240,150],.08);say(why(),'bad');const lg=me_.log,ji=me_.jumpInfo;respawn();strip(lg,ji);const h=R(lane.n).h;if(tried&&h.length>=5&&h.slice(-5).every(x=>!x)&&R(lane.n).n%5===0)say('קשה? לחץ G לראות הדגמה, או T להילוך איטי.','warn')}
 function why(){const j=me_.jumpInfo,p=me_.p,d=DEMOS[lane.n];
   if(!j)return'נפלת בלי לקפוץ. לחץ רווח ממש לפני הקצה.';
   if(lane.needSprint&&!j.sprint)return'קפצת בלי ספרינט. לחץ פעמיים על W או החזק '+keyName(S.sprintKey)+'.';
   const g=lane.blocks.filter(b=>b[6]==='goal')[0];if(p.z>g[5]+1.3)return'עפת רחוק מדי. שחרר W קצת קודם.';
-  if(lane.n<9&&j.rem>.5)return`קפצת מוקדם: נשארו לך ${j.rem.toFixed(1)} בלוקים עד הקצה.`;
+  if((lane.n<9||lane.straight)&&j.rem>.5)return`קפצת מוקדם: נשארו לך ${j.rem.toFixed(1)} בלוקים עד הקצה.`;
   if(lane.n<9)return'התזמון היה טוב. בדוק שרצת ישר ובמהירות מלאה.';
   return lane.tip}
 function verdict(v){R(lane.n).v=v;save();say(['','סימנת: כמו במיינקראפט','סימנת: כאן קל יותר','סימנת: כאן קשה יותר'][v],'good');ui()}
@@ -181,7 +190,7 @@ function draw(t){
   const W=innerWidth,H=innerHeight;if(rend.domElement.width!==Math.round(W*rend.getPixelRatio())||rend._h!==H){rend._h=H;rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.setSize(W,H);cam.aspect=W/H}
   let a=1;
   if(mode==='play'){const step=slow||demo?100:50;acc+=Math.min(250,t-last);while(acc>=step){tick();acc-=step}a=acc/step}
-  last=t;
+  edge(Math.min(50,t-last));last=t;
   const r=demo?gh_:me_,q=r.at(a),y=demo?demo.yaw??0:yaw;
   me.g.visible=mode==='menu'||(view>0&&!demo);gh.g.visible=!!demo;
   const sprint=mode==='play'&&!demo&&me_.p.sprint;fovK+=((sprint?1.15:1)-fovK)*.18;cam.fov=demo?60:mode==='menu'?50:Math.min(120,S.fov*fovK);
@@ -196,6 +205,6 @@ function draw(t){
       for(let d=.4;d<4;d+=.1){if(lane.w.get(Math.floor(ex+lane.n*SP-cx*d),Math.floor(ey-cy*d),Math.floor(ez-cz*d))){D=d-.3;break}}
       cam.position.set(ex-cx*D,ey-cy*D,ez-cz*D);cam.lookAt(ex,ey,ez)}}
   cam.updateProjectionMatrix();scene.getObjectByName('sky').position.copy(cam.position);rend.render(scene,cam)}
-lanes.forEach(l=>l.needSprint=l.n>=3&&l.n<=8);
+lanes.forEach(l=>{l.needSprint=l.n>=3&&l.n<=8||l.n===18||l.n>=20&&l.n<=22;l.straight=l.n===18||l.n===21});
 respawn();grid();ui();requestAnimationFrame(frame);
-window.__g={lanes,me_,gh_,tick,draw,go,down,startDemo,respawn,DEMOS,get S(){return S},set mode(m){mode=m;$('menu').hidden=m!=='menu';ui()},get mode(){return mode},set yaw(v){yaw=v},set view(v){view=v;ui()},get lane(){return lane},get demo(){return demo}};
+window.__g={lanes,me_,gh_,tick,draw,go,down,startDemo,respawn,DEMOS,get S(){return S},set mode(m){mode=m;$('menu').hidden=m!=='menu';ui()},get mode(){return mode},set yaw(v){yaw=v},set view(v){view=v;ui()},get yaw(){return yaw},get lane(){return lane},get demo(){return demo}};

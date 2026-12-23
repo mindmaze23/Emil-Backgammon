@@ -5,7 +5,7 @@ await p.addInitScript(()=>{window.__raf=requestAnimationFrame;let n=0;window.req
 await p.goto(new URL('../dist/index.html',import.meta.url).href,{waitUntil:'domcontentloaded'});await p.waitForTimeout(800);
 const shot=n=>p.screenshot({path:'test/'+n+'.jpg',type:'jpeg',quality:80});
 await p.evaluate(()=>{window.c=1e6;__g.draw(c)});await shot('s_menu');
-console.log(await p.evaluate(()=>{const r=[];for(let n=0;n<20;n++){__g.go(n);__g.mode='play';__g.startDemo();const L=__g.DEMOS[n].seq.length;for(let i=0;i<L;i++)__g.tick();r.push((n+1)+':'+__g.lane.done(__g.gh_.p))}return r.join(' ')}));
+console.log(await p.evaluate(()=>{const r=[];for(let n=0;n<__g.lanes.length;n++){__g.go(n);__g.mode='play';__g.startDemo();const L=__g.DEMOS[n].seq.length;for(let i=0;i<L;i++)__g.tick();r.push((n+1)+':'+__g.lane.done(__g.gh_.p))}return r.join(' ')}));
 // real key input through tick(): lane 4 success & fail
 console.log(await p.evaluate(()=>{const o=[];__g.go(0);__g.go(3);const d=__g.down;for(const f of[28,18]){__g.respawn();document.getElementById('msg').className='';const c=__g.S.res[3]?.ok||0;for(let t=0;t<60;t++){d.add('KeyW');d.add('CapsLock');t===f?d.add('Space'):d.delete('Space');__g.tick();if(document.getElementById('msg').className.match(/good|bad/)&&t>f+5)break}o.push(f,__g.S.res[3].ok-c,document.getElementById('msg').textContent,document.getElementById('stripN').textContent);d.clear()}return o}));
 await p.evaluate(()=>{__g.draw(c+=16)});await shot('s_play');

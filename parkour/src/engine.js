@@ -36,10 +36,16 @@ function collide(a,bs,v){
   for(const ax of Math.abs(v[0])<Math.abs(v[2])?[1,2,0]:[1,0,2]){const d=clip(c,bs,ax,v[ax]);o[ax]=d;c=mv(c,ax==0?d:0,ax==1?d:0,ax==2?d:0)}
   return o}
 export class Player{
-  constructor(x,y,z,yaw=0){Object.assign(this,{x,y,z,yaw,vx:0,vy:0,vz:0,ground:true,sprint:false,sneak:false,h:1.8,jd:0,hc:false,minor:false,tap:0,pf:false,jumped:false,bounced:false,sliding:false})}
+  constructor(x,y,z,yaw=0){Object.assign(this,{x,y,z,yaw,vx:0,vy:0,vz:0,ground:true,sprint:false,sneak:false,h:1.8,jd:0,hc:false,minor:false,tap:0,pf:false,jumped:false,ix:0,iz:0,bounced:false,sliding:false})}
   clone(){return Object.assign(Object.create(Player.prototype),this)}
   bb(h=this.h){return[this.x-W,this.y,this.z-W,this.x+W,this.y+h,this.z+W]}
   free(w,a){return!w.boxes(a).some(b=>hit(a,b))}
+  // block that carries the player (1.20+): when hanging over an edge it is the nearest block that still supports him
+  below(w,d){const y=Math.floor(this.y-d);let b=null,m=1e9;
+    if(this.ground){const a=this.bb();for(let x=Math.floor(a[0]);x<=Math.floor(a[3]);x++)for(let z=Math.floor(a[2]);z<=Math.floor(a[5]);z++)for(const yy of[Math.floor(this.y-1e-6),Math.floor(this.y-1e-6)-1]){
+      const t=w.get(x,yy,z);if(!t||!shapeOf(t).some(s=>Math.abs(yy+s[4]-this.y)<1e-4&&a[0]<x+s[3]-E&&a[3]>x+s[0]+E&&a[2]<z+s[5]-E&&a[5]>z+s[2]+E))continue;
+      const q=(x+.5-this.x)**2+(yy+.5-this.y)**2+(z+.5-this.z)**2;if(q<m){m=q;b=[x,z]}}}
+    return b?w.get(b[0],y,b[1]):w.get(Math.floor(this.x),y,Math.floor(this.z))}
   climb(w){const t=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z));return t==='ladderZ'}
   // i: {f,s,jump,sprint,sneak,yaw}  f: +1 forward, s: +1 left
   tick(w,i){
@@ -61,14 +67,16 @@ export class Player{
     const r=this.yaw*Math.PI/180,sn=Math.sin(r),cs=Math.cos(r);
     if(i.jump){
       if(this.ground&&this.jd===0){
-        const on=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z));
-        this.vy=.42*(on==='honey'?.5:1);this.jumped=true;
+        const on=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||this.below(w,.500001);
+        this.vy=Math.max(this.vy,.42*(on==='honey'?.5:1)); // since 1.21.2 a jump no longer cancels a slime bounce
+        this.jumped=true;
         if(this.sprint){this.vx-=sn*.2;this.vz+=cs*.2}
         this.jd=10}
     }else this.jd=0;
     // input acceleration
     let st=i.s*.98,f=i.f*.98;if(sneak){st*=.3;f*=.3}
-    const under=w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z));
+    this.ix=st*cs-f*sn;this.iz=f*cs+st*sn;
+    const under=this.below(w,.500001);
     const slip=SLIP[under]||.6,fr=this.ground?slip*.91:.91;
     const sp=this.ground?(this.sprint?.13:.1)*(.21600002/(slip*slip*slip)):(this.sprint?.026:.02);
     const L=st*st+f*f;if(L>1e-7){const k=sp/(L>1?Math.sqrt(L):1);st*=k;f*=k;this.vx+=st*cs-f*sn;this.vz+=f*cs+st*sn}
@@ -95,10 +103,10 @@ export class Player{
     this.x+=o[0];this.y+=o[1];this.z+=o[2];
     const cx=Math.abs(o[0]-dx)>1e-5,cz=Math.abs(o[2]-dz)>1e-5;
     this.hc=cx||cz;this.minor=false;
-    if(this.hc){const l1=Math.hypot(dx,dz),l2=Math.hypot(o[0],o[2]);if(l1>1e-5&&l2>1e-5)this.minor=Math.acos(Math.min(1,(dx*o[0]+dz*o[2])/l1/l2))<.13962634}
+    if(this.hc){const l1=Math.hypot(this.ix,this.iz),l2=Math.hypot(o[0],o[2]);if(l1>1e-3&&l2>1e-3)this.minor=Math.acos(Math.max(-1,Math.min(1,(this.ix*o[0]+this.iz*o[2])/l1/l2)))<.13962634}
     this.ground=dy<0&&Math.abs(o[1]-dy)>1e-9;const cy=Math.abs(o[1]-dy)>1e-9;
     if(cx)this.vx=0;if(cz)this.vz=0;
-    const on=this.ground&&w.get(Math.floor(this.x),Math.floor(this.y-.2),Math.floor(this.z));
+    const on=this.ground&&this.below(w,.2);
     if(cy){if(on==='slime'&&!sneak){this.vy=-this.vy;this.bounced=this.vy>.1}else this.vy=0}
     if(on==='slime'&&!sneak&&Math.abs(this.vy)<.1){const k=.4+Math.abs(this.vy)*.2;this.vx*=k;this.vz*=k}
     // honey: slide on its sides, slow on top
@@ -107,6 +115,6 @@ export class Player{
       if(w.get(x,y,z)!=='honey'||this.sliding||this.y>y+.9375-E)continue;
       const m=.4375+W;if(Math.abs(x+.5-this.x)+E>m||Math.abs(z+.5-this.z)+E>m){
         if(this.vy<-.13){const k=-.05/this.vy;this.vx*=k;this.vz*=k}this.vy=-.05;this.sliding=true}}
-    if((w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||w.get(Math.floor(this.x),Math.floor(this.y-.500001),Math.floor(this.z)))==='honey'){this.vx*=.4;this.vz*=.4}
+    if((w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z))||this.below(w,.500001))==='honey'){this.vx*=.4;this.vz*=.4}
   }
 }

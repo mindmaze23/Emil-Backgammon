@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>אקדמיית הפארקור של אמיל</title>
-<meta name="claude:search" content="A 3D block-style parkour training game in Hebrew for keyboard and mouse. The player practises 20 calibration jumps on floating platforms with Java-style movement, sees key timing, watches demos and rates how each jump compares with Minecraft. Bright sky, orange and yellow blocks. Parkour trainer, jump practice, voxel platformer.">
+<meta name="claude:search" content="A 3D block-style parkour training game in Hebrew for keyboard and mouse. The player practises 24 jumps on floating platforms with Java-style movement, sees key timing, watches demos and rates how each jump compares with Minecraft. Bright sky, orange and yellow blocks. Parkour trainer, jump practice, voxel platformer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
@@ -21,7 +21,7 @@ kbd{font:700 14px/1 Rubik,Arial;background:var(--ink);color:#fff;border-radius:4
 .k{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:0}.k dt{display:flex;gap:4px}.k dd{margin:0}
 .set{display:grid;gap:12px}.set label{display:grid;grid-template-columns:1fr 130px 48px;gap:10px;align-items:center}.set .c{grid-template-columns:1fr 24px}.set input[type=range]{width:100%;accent-color:var(--go);direction:ltr}.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
 .set button,#rep{background:var(--ink);color:#fff;padding:0 16px}#rep{width:100%;margin-top:22px}
-#hud{position:fixed;inset:0;pointer-events:none}
+#hud{position:fixed;inset:0;pointer-events:none}.free canvas{cursor:none}
 #top{position:absolute;top:14px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px 11px;text-align:center}
 #top strong{font-size:20px;font-weight:700}#top strong span{color:var(--sun)}#tip{font-size:15px;font-weight:400}
 #dots{display:flex;gap:5px;justify-content:center;margin-top:7px;direction:ltr}#dots i{width:15px;height:9px;border-radius:2px;background:#3b5075}#dots .ok{background:var(--sun)}#dots .no{background:#e2544e}
@@ -51,10 +51,10 @@ dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);widt
  <div id="foot"><div><span><kbd>R</kbd> שוב</span><span><kbd>G</kbd> הדגמה</span><span><kbd>E</kbd> הבאה</span><span><kbd>Q</kbd> הקודמת</span><span><kbd>T</kbd> איטי</span><span><kbd>V</kbd> מצלמה</span></div>
  <div>לעומת מיינקראפט: <span id="v1"><kbd>1</kbd> אותו דבר</span><span id="v2"><kbd>2</kbd> קל יותר</span><span id="v3"><kbd>3</kbd> קשה יותר</span></div></div>
 </div><div id="cross" hidden></div>
-<main id="menu"><h1>אקדמיית הפארקור של אמיל</h1><p>20 קפיצות כדי לבדוק אם הריצה והקפיצה מרגישות כמו במיינקראפט. צריך מקלדת ועכבר.</p>
+<main id="menu"><h1>אקדמיית הפארקור של אמיל</h1><p>24 קפיצות עם תנועה כמו במיינקראפט. צריך מקלדת ועכבר.</p>
 <button id="play">יאללה, קופצים</button>
-<h2><span>בחירת קפיצה</span><span><bdi id="done">0</bdi> מתוך 20 הצליחו</span></h2><div id="grid"></div>
-<h2>מקשים</h2><dl class="k"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>הליכה, והעכבר מסובב</dd><dt><kbd>W W</kbd></dt><dd>ספרינט, או להחזיק <kbd class="skn"></kbd>. במסך מלא בכרום גם <kbd>Ctrl</kbd></dd><dt><kbd>Space</kbd><kbd>Shift</kbd></dt><dd>קפיצה, כריעה</dd><dt><kbd>G</kbd><kbd>T</kbd></dt><dd>הדגמה, הילוך איטי</dd><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>לסמן אם זה כמו במיינקראפט, קל יותר או קשה יותר</dd></dl>
+<h2><span>בחירת קפיצה</span><span><bdi id="done">0</bdi> מתוך 24 הצליחו</span></h2><div id="grid"></div>
+<h2>מקשים</h2><dl class="k"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>הליכה. מזיזים את העכבר כדי להסתכל, בלי ללחוץ</dd><dt><kbd>W W</kbd></dt><dd>ספרינט, או להחזיק <kbd class="skn"></kbd>. במסך מלא בכרום גם <kbd>Ctrl</kbd></dd><dt><kbd>Space</kbd><kbd>Shift</kbd></dt><dd>קפיצה, כריעה</dd><dt><kbd>G</kbd><kbd>T</kbd></dt><dd>הדגמה, הילוך איטי</dd><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>לסמן אם זה כמו במיינקראפט, קל יותר או קשה יותר</dd></dl>
 <h2>הגדרות</h2><div class="set"><label for="sens">רגישות עכבר, אותו מספר כמו במיינקראפט<input id="sens" type="range" min="1" max="200"><bdi id="sensV"></bdi></label><label for="fov">שדה ראייה (FOV)<input id="fov" type="range" min="50" max="110"><bdi id="fovV"></bdi></label>
 <label class="c" for="auto">חזרה אוטומטית להתחלה אחרי הצלחה<input id="auto" type="checkbox"></label><label class="c" for="bob">תנודת מצלמה בהליכה<input id="bob" type="checkbox"></label>
 <label class="c" style="grid-template-columns:1fr auto">מקש ספרינט<button id="sk"></button></label></div>
