@@ -38,9 +38,14 @@ summary::-webkit-details-marker{display:none}#profiles details div{display:grid;
 #updateClub span{font:24px/1 Arial}
 #updateStatus{font-size:13px;color:#ffdda7}
 #updateStatus:empty{display:none}
+/* Parkour is shown only for Emil's profile (see profiles.js). */
+#games .pk{display:block;overflow:hidden;background:linear-gradient(#3ea2e4,#cfeaf5)}
+.pk b{position:absolute;width:27%;aspect-ratio:1;background:#ffd02e;box-shadow:inset 0 -.32em 0 #d9a400,inset 0 .1em 0 #ffe88a}
+.pk b:nth-child(1){left:6%;bottom:9%}.pk b:nth-child(2){left:37%;bottom:30%}.pk b:nth-child(3){left:67%;bottom:52%;background:#ff7a2b;box-shadow:inset 0 -.32em 0 #c9500f,inset 0 .1em 0 #ffb27f}
+@media(min-width:651px){#games:has(#parkourLink:not([hidden])) a{width:min(21vw,220px)}}
 </style>
 <main id="lobby"><img src="avatar.svg" alt="אמיל מחייך"><h1>המשחקייה של אמיל</h1><p>בוחרים משחק ומתחילים לשחק</p><div id="profiles" role="group" aria-label="בחירת שחקן"></div>
-<div id="games"><a href="#chess"><div class="art"><span>♞</span></div>שחמט</a><a href="#draughts"><div class="art"><i></i></div>דמקה</a><a href="./backgammon.html"><div class="art bg"><span>⚄⚂</span></div>שש־בש</a></div><section id="clockSector" aria-label="שעונים וכלי משחק"><h2>שעונים וכלי משחק</h2><div id="clockLinks"><a href="clocks.html#chess"><span aria-hidden="true">♞</span>שעון שחמט</a><a href="clocks.html#draughts"><span aria-hidden="true">◷</span>שעון דמקה</a><a href="clocks.html#backgammon"><span aria-hidden="true">⚄</span>ניקוד שש־בש</a></div></section><div id="refreshClub">
+<div id="games"><a href="#chess"><div class="art"><span>♞</span></div>שחמט</a><a href="#draughts"><div class="art"><i></i></div>דמקה</a><a href="./backgammon.html"><div class="art bg"><span>⚄⚂</span></div>שש־בש</a><a id="parkourLink" href="./parkour/dist/" hidden><div class="art pk"><b></b><b></b><b></b></div>פארקור</a></div><section id="clockSector" aria-label="שעונים וכלי משחק"><h2>שעונים וכלי משחק</h2><div id="clockLinks"><a href="clocks.html#chess"><span aria-hidden="true">♞</span>שעון שחמט</a><a href="clocks.html#draughts"><span aria-hidden="true">◷</span>שעון דמקה</a><a href="clocks.html#backgammon"><span aria-hidden="true">⚄</span>ניקוד שש־בש</a></div></section><div id="refreshClub">
  <button type="button" id="updateClub"><span aria-hidden="true">↻</span> עדכון</button>
  <p role="status" id="updateStatus"></p>
 </div>

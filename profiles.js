@@ -34,4 +34,7 @@ function showProfiles(){
 }
 window.addEventListener('pageshow',()=>{if(currentPlayer().id!==player.id)location.reload()});
 window.addEventListener('storage',e=>{if(e.key===profileKey&&currentPlayer().id!==player.id)location.reload()});
+// Parkour is Emil's own game: the launcher shows it only while his family profile is active.
+const parkourLink=document.getElementById('parkourLink');
+if(parkourLink)parkourLink.hidden=!(window.FamilyAccess?.isFamily&&player.id==='emil');
 showProfiles();
