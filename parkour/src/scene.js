@@ -67,7 +67,7 @@ export function scenery(m,gates,side){const put=(n,x,y,z,s=1,ry=0)=>{const o=m[n
     put(K[Math.floor(rnd()*3)],x,near?-20-rnd()*16:-24+rnd()*34,z,.8+rnd()*.8,Math.floor(rnd()*4)*Math.PI/2);n++}
   const B=[];for(const[x,y,z,s]of[[36,16,30,1.1],[-40,24,-34,1.3],[120,30,-60,1.6],[-34,20,44,.9],[70,34,120,1.8]])B.push(Object.assign(put('balloon',x,y,z,s),{y0:y}));
   const cg=new T.BoxGeometry(1,1,1),cm=new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.86}),im=new T.InstancedMesh(cg,cm,120),M=new T.Matrix4;
-  for(let i=0;i<60;i++){const x=-330+rnd()*660,z=-330+rnd()*660,y=66+rnd()*50,w=16+rnd()*26,d=10+rnd()*16;im.setMatrixAt(i*2,M.compose(new T.Vector3(x,y,z),new T.Quaternion,new T.Vector3(w,2.6,d)));im.setMatrixAt(i*2+1,M.compose(new T.Vector3(x+3,y+2.4,z),new T.Quaternion,new T.Vector3(w*.6,2.4,d*.6)))}scene.add(im);
+  for(let i=0;i<60;i++){const x=-330+rnd()*660,z=-330+rnd()*660,y=66+rnd()*50,w=16+rnd()*26,d=10+rnd()*16;im.setMatrixAt(i*2,M.compose(new T.Vector3(x,y,z),new T.Quaternion,new T.Vector3(w,2.6,d)));im.renderOrder=-.5;im.setMatrixAt(i*2+1,M.compose(new T.Vector3(x+3,y+2.4,z),new T.Quaternion,new T.Vector3(w*.6,2.4,d*.6)))}scene.add(im);
   return t=>{B.forEach((b,i)=>{b.position.y=b.y0+Math.sin(t/2600+i*2)*1.4});im.position.x=(t/900)%60}}
 export const blob=new T.Mesh(new T.CircleGeometry(.36,20),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.28,depthWrite:false}));blob.rotation.x=-Math.PI/2;scene.add(blob);
 export const beacon=(()=>{const m=new T.Mesh(new T.CylinderGeometry(.55,.55,40,16,1,true),new T.MeshBasicMaterial({color:'#ffd02e',transparent:true,opacity:.32,side:T.DoubleSide,depthWrite:false,fog:false}));m.visible=false;scene.add(m);return m})();
