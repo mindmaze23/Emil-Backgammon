@@ -2,16 +2,22 @@
 const S3=3/16;
 export const SHAPE={
   fence:[[.375,0,.375,.625,1.5,.625]], honey:[[1/16,0,1/16,15/16,15/16,15/16]],
-  ladderZ:[[0,0,1-S3,1,1,1]], // hangs on the block at +z
+  // ladderN hangs on the block in direction N: 0 +z, 1 -x, 2 -z, 3 +x
+  ladder0:[[0,0,1-S3,1,1,1]],ladder1:[[0,0,0,S3,1,1]],ladder2:[[0,0,0,1,1,S3]],ladder3:[[1-S3,0,0,1,1,1]],
+  slab:[[0,0,0,1,.5,1]], trap:[[0,0,0,1,S3,1]], bar:[[7/16,0,7/16,9/16,1,9/16]],
 };
 const FULL=[[0,0,0,1,1,1]];
 export const shapeOf=t=>SHAPE[t]||FULL;
+export const isFull=t=>!!t&&!SHAPE[t]&&t!=='solid';
 export const DRAW={...SHAPE,fence:[[.375,0,.375,.625,1,.625]]};
 const SLIP={ice:.98,slime:.8};
-export const key=(x,y,z)=>x+','+y+','+z;
+export const key=(x,y,z)=>((x+2048)*4096+(z+2048))*512+y+128;
+const unkey=k=>{const y=k%512-128,q=Math.floor(k/512);return[Math.floor(q/4096)-2048,y,q%4096-2048]};
 export class World{
   constructor(){this.m=new Map()}
   set(x,y,z,t){this.m.set(key(x,y,z),t)}
+  del(x,y,z){this.m.delete(key(x,y,z))}
+  each(f){for(const[k,t]of this.m)f(...unkey(k),t)}
   get(x,y,z){return this.m.get(key(x,y,z))}
   fill([x0,y0,z0,x1,y1,z1,t]){for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)this.set(x,y,z,t)}
   boxes(a){const r=[];
@@ -46,7 +52,7 @@ export class Player{
       const t=w.get(x,yy,z);if(!t||!shapeOf(t).some(s=>Math.abs(yy+s[4]-this.y)<1e-4&&a[0]<x+s[3]-E&&a[3]>x+s[0]+E&&a[2]<z+s[5]-E&&a[5]>z+s[2]+E))continue;
       const q=(x+.5-this.x)**2+(yy+.5-this.y)**2+(z+.5-this.z)**2;if(q<m){m=q;b=[x,z]}}}
     return b?w.get(b[0],y,b[1]):w.get(Math.floor(this.x),y,Math.floor(this.z))}
-  climb(w){const t=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z));return t==='ladderZ'}
+  climb(w){const t=w.get(Math.floor(this.x),Math.floor(this.y),Math.floor(this.z));return!!t&&t.startsWith('ladder')}
   // i: {f,s,jump,sprint,sneak,yaw}  f: +1 forward, s: +1 left
   tick(w,i){
     this.yaw=i.yaw;this.jumped=this.bounced=this.sliding=false;

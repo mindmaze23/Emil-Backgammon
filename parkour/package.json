@@ -1,13 +1,13 @@
 {
   "name": "emil-parkour",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "solve": "node tools/solve.mjs && node tools/clean.mjs",
-    "datapack": "node tools/datapack.mjs",
-    "test": "node test/browser.mjs",
+    "solve": "node tools/solve.mjs",
+    "models": "python3 assets/build_assets.py",
+    "test": "node test/replay.mjs && node test/browser.mjs && node test/walk.mjs && node test/mouse.mjs",
     "compare": "node test/compare-prismarine.cjs"
   },
   "devDependencies": {

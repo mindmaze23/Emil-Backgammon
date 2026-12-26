@@ -1,7 +1,7 @@
 # אקדמיית הפארקור של אמיל
 
 משחק דפדפן תלת-ממדי לאימון פארקור, עם תנועה שמכוונת להרגיש כמו Minecraft Java.
-אב-טיפוס 1: 24 קפיצות, הדגמות, הילוך איטי, תצוגת מקשים ודוח השוואה.
+עולם אחד עם 8 מתחמים, 50 תרגילים, 4 מסלולי קומבו, מצב אינסופי, הדגמות, מאמן ואימון יומי.
 
 ## לשחק
 פותחים את `dist/index.html` בכרום. צריך מקלדת ועכבר.
@@ -10,16 +10,19 @@
 ```
 npm install
 npm run build      # בונה את dist/index.html
-npm test           # מריץ את כל ההדגמות בדפדפן
+npm test           # מריץ את כל ההדגמות, המסלולים, ההליכה והעכבר
+npm run solve      # מחפש פתרון לכל תרגיל. אפשר גם: npm run solve -- b1,n6
+npm run models     # בונה מחדש את המודלים ב-Blender (pip install bpy)
 npm run compare    # משווה את המנוע ל-prismarine-physics
-npm run solve      # מחפש מחדש פתרון לכל קפיצה, לוקח כמה דקות
-npm run datapack   # יוצר את תיקיית ה-datapack ב-dist
 ```
 
 - `src/engine.js`: מנוע התנועה, 20 טיקים בשנייה
-- `src/lanes.js`: הגדרת הקפיצות
-- `src/main.js`: תצוגה, שליטה ומשוב
-- `dist/emil_parkour_datapack.zip`: אותן קפיצות ל-Minecraft Java. עדיין לא נבדק במשחק עצמו.
+- `src/academy.js`: מתחמים, תרגילים, מסלולים ומחולל
+- `src/demos.json`: פתרון מוקלט לכל תרגיל וקטע
+- `src/scene.js`: ציור העולם. `src/main.js`: שליטה, מאמן ותפריט
+- `assets/build_assets.py`: הדמות והנוף
+
+להוסיף תרגיל: שורה אחת ב-`src/academy.js`, ואז `npm run solve -- <id>` ו-`npm test`.
 
 `npm run compare` מדווח על הבדלים צפויים: הספרייה מפשטת את סדר ההתנגשות ואת בדיקת הבלוק שמתחת לשחקן.
 

@@ -1,63 +1,68 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>אקדמיית הפארקור של אמיל</title>
-<meta name="claude:search" content="A 3D block-style parkour training game in Hebrew for keyboard and mouse. The player practises 24 jumps on floating platforms with Java-style movement, sees key timing, watches demos and rates how each jump compares with Minecraft. Bright sky, orange and yellow blocks. Parkour trainer, jump practice, voxel platformer.">
+<meta name="claude:search" content="A 3D block-style parkour academy in Hebrew for keyboard and mouse, with Java-style movement. The player walks a floating world of eight training zones, practises 50 exercises, runs timed courses and an endless mode, watches demos and follows a daily plan from a coach. Bright sky, orange, yellow and turquoise blocks. Parkour trainer, jump practice, voxel platformer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#10233f;--sun:#ffd02e;--go:#ff7a2b;--paper:#fff8e8}
+:root{color-scheme:light;--ink:#10233f;--sun:#ffd02e;--go:#ff7a2b;--paper:#fff8e8;--sand:#eadfc4}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:#5bb8ee;color:var(--ink);font:500 16px/1.45 Rubik,"Segoe UI",Arial,sans-serif}
-#view,#view canvas{position:fixed;inset:0;display:block}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px}
+#view,#view canvas{position:fixed;inset:0;display:block}.free canvas{cursor:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px;text-align:start}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1573c9;outline-offset:2px}
 kbd{font:700 14px/1 Rubik,Arial;background:var(--ink);color:#fff;border-radius:4px;padding:5px 8px;display:inline-block;direction:ltr}
-#menu{position:fixed;inset-block:0;inset-inline-start:0;width:min(470px,100%);background:#fff8e8fc;overflow-y:auto;padding:26px 28px 32px}
-#menu h1{font-weight:900;font-size:40px;line-height:1.05;margin:0 0 8px}#menu p{margin:0 0 16px}
-#play{width:100%;background:var(--go);font-weight:900;font-size:23px;min-height:62px;box-shadow:inset 0 -5px 0 #c9500f}#play:hover{background:#ff8d47}
-#menu h2{font-size:18px;font-weight:700;margin:24px 0 10px;display:flex;justify-content:space-between}
-#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#grid button{background:#eadfc4;padding:7px 4px;font-size:13px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:66px}
-#grid b{font-size:18px;font-weight:900}#grid .s{background:var(--sun)}#grid .m{background:var(--go)}#grid .cur{outline:3px solid var(--ink);outline-offset:-3px}
-.k{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:0}.k dt{display:flex;gap:4px}.k dd{margin:0}
-.set{display:grid;gap:12px}.set label{display:grid;grid-template-columns:1fr 130px 48px;gap:10px;align-items:center}.set .c{grid-template-columns:1fr 24px}.set input[type=range]{width:100%;accent-color:var(--go);direction:ltr}.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
-.set button,#rep{background:var(--ink);color:#fff;padding:0 16px}#rep{width:100%;margin-top:22px}
-#hud{position:fixed;inset:0;pointer-events:none}.free canvas{cursor:none}
-#top{position:absolute;top:14px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px 11px;text-align:center}
-#top strong{font-size:20px;font-weight:700}#top strong span{color:var(--sun)}#tip{font-size:15px;font-weight:400}
+.st{display:inline-flex;gap:2px;direction:ltr}.st svg{width:15px;fill:#c9b98f}.st .on{fill:#f39a00}
+#menu{position:fixed;inset-block:0;inset-inline-start:0;width:min(520px,100%);background:#fff8e8fc;overflow-y:auto;padding:24px 28px 32px}
+#menu h1{font-weight:900;font-size:38px;line-height:1.05;margin:0 0 6px}#menu>p{margin:0 0 14px}
+#play{width:100%;background:var(--go);font-weight:900;font-size:22px;min-height:60px;text-align:center;box-shadow:inset 0 -5px 0 #c9500f}#play:hover{background:#ff8d47}#play:disabled{background:var(--sand);box-shadow:none;cursor:wait}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px 0 18px;border-bottom:3px solid var(--ink)}#tabs button{background:none;text-align:center;border-radius:6px 6px 0 0;font-weight:700}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
+#menu h2{font-size:19px;font-weight:700;margin:22px 0 10px}#menu h2:first-child{margin-top:0}
+#coach{background:var(--sun);border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}#adv b{display:block;font-size:22px;font-weight:900;line-height:1.15}#advB{background:var(--ink);color:#fff;padding:0 20px;font-weight:700}
+#plan{display:grid;gap:6px}#plan button{background:var(--sand);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}#plan button:hover,.g button:hover{background:#e0d1ab}#plan span{font-size:15px;flex:none}#plan .ok{background:#12a5a0;color:#fff}
+#zl section{margin-bottom:20px}#zl h3{margin:0 0 8px;font-size:19px;border-bottom:4px solid var(--c);padding-bottom:5px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}#zl small{font-weight:400;font-size:14px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.g button{background:var(--sand);padding:8px 10px;font-size:15px;line-height:1.2;min-height:62px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.g em{font-style:normal;font-size:13px}
+.bar{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;margin:9px 0}.bar i{height:16px;border-radius:3px;background:linear-gradient(var(--c),var(--c)) right/var(--w) 100% no-repeat var(--sand)}.bar b{direction:ltr;text-align:left}
+#rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}#rc div{background:var(--sand);border-radius:6px;padding:10px 12px;display:grid}#rc b{font-size:23px;font-weight:900}#rc small{font-size:14px}
+.k{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;margin:0}.k dt{display:flex;gap:4px}.k dd{margin:0}
+.set{display:grid;gap:12px}.set label{display:grid;grid-template-columns:1fr 130px 48px;gap:10px;align-items:center}.set .c{grid-template-columns:1fr auto}.set input[type=range]{width:100%;accent-color:var(--go);direction:ltr}.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
+.set button,#rep{background:var(--ink);color:#fff;padding:0 16px}#rep{width:100%;margin-top:22px;text-align:center}
+#hud{position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;top:14px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:8px;padding:10px 18px 12px;text-align:center}
+#head{display:flex;gap:10px;align-items:center;justify-content:center}#head strong{font-size:20px}#zone{color:var(--ink);font-size:14px;font-weight:700;border-radius:4px;padding:2px 8px}#head .st svg{fill:#3b5075}#head .st .on{fill:var(--sun)}#tip{font-size:15px;font-weight:400;margin-top:2px}
 #dots{display:flex;gap:5px;justify-content:center;margin-top:7px;direction:ltr}#dots i{width:15px;height:9px;border-radius:2px;background:#3b5075}#dots .ok{background:var(--sun)}#dots .no{background:#e2544e}
-#msg{position:absolute;top:27%;inset-inline:0;margin:auto;width:fit-content;max-width:min(560px,90%);background:#fff;border-radius:8px;padding:10px 18px;font-size:19px;font-weight:700;text-align:center}#msg.good{background:var(--sun)}#msg.bad{background:#ffe1dc}#msg.warn{background:#ffe9b8}
+#race{display:flex;gap:16px;justify-content:center;align-items:baseline;margin-top:4px}#clock{font-size:26px;font-weight:900;color:var(--sun);font-variant-numeric:tabular-nums;min-width:76px}
+#msg{position:absolute;top:27%;inset-inline:0;margin:auto;width:fit-content;max-width:min(600px,90%);background:#fff;border-radius:8px;padding:10px 18px;font-size:19px;font-weight:700;text-align:center}#msg.good{background:var(--sun)}#msg.bad{background:#ffe1dc}#msg.warn{background:#ffe9b8}
 #cross{position:fixed;left:50%;top:50%;width:18px;height:18px;margin:-9px;background:linear-gradient(#fff,#fff) center/18px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 18px no-repeat;mix-blend-mode:difference;pointer-events:none}
 #keys{position:absolute;left:16px;bottom:16px;direction:ltr;display:grid;grid-template-columns:repeat(3,44px);gap:4px}
 #keys span{height:40px;border-radius:5px;background:#10233fb8;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}#keys .on{background:var(--sun);color:var(--ink)}#kJ{grid-column:span 3;height:28px!important}
-#kP,#kN,#sp{font-size:13px!important}#sp{grid-column:span 3;height:26px!important;direction:rtl;background:none!important;color:var(--ink)!important}
+#kP,#kN,#sp{font-size:13px!important}#sp{grid-column:span 3;height:26px!important;direction:rtl;background:#fff8e8e0!important;color:var(--ink)!important}
 #strip{position:absolute;right:16px;bottom:16px;background:var(--paper);border-radius:8px;padding:10px 14px;font-size:14px}
 #stripR{direction:ltr;margin:6px 0}#strip .r{display:flex;gap:2px;align-items:center;margin:3px 0}#strip b{width:50px;font-size:13px;text-align:right;padding-right:6px}#strip i{width:9px;height:14px;background:#e3d7b9;border-radius:1px}#strip i.on{background:var(--ink)}#strip i.j{box-shadow:0 0 0 2px var(--go)}
-#foot{position:absolute;bottom:14px;inset-inline:0;margin:auto;width:fit-content;display:flex;flex-direction:column;gap:7px;align-items:center;font-size:14px}
-#foot div{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;background:#fff8e8e8;border-radius:7px;padding:6px 10px}#foot .on{color:#b8430a;font-weight:700;text-decoration:underline}
-#foot kbd{font-size:13px;padding:3px 6px}
+#foot{position:absolute;bottom:14px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 640px);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font-size:14px;background:#fff8e8e8;border-radius:7px;padding:7px 11px}#foot kbd{font-size:13px;padding:3px 6px}
 .tag{position:absolute;top:16px;left:16px;background:var(--go);border-radius:6px;padding:6px 12px;font-weight:700}
-dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);width:min(560px,92vw);padding:22px}dialog textarea{width:100%;height:46vh;font:400 16px/1.5 Rubik,Arial;border:2px solid var(--ink);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}dialog div{display:flex;gap:8px;margin-top:10px}dialog button{flex:1;background:var(--go);font-weight:700}#repX{background:#eadfc4}
-@media(max-width:1180px){#foot{bottom:150px}#foot div:first-child{display:none}}
-@media(max-width:860px){#menu{top:34%;width:100%;padding:20px 16px}#menu h1{font-size:32px}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#strip{transform:scale(.85);transform-origin:bottom right}}
-@media(max-width:600px){#foot{display:none}}
+dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);width:min(560px,92vw);padding:22px}dialog textarea{width:100%;height:46vh;font:400 16px/1.5 Rubik,Arial;border:2px solid var(--ink);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}dialog div{display:flex;gap:8px;margin-top:10px}dialog button{flex:1;background:var(--go);font-weight:700;text-align:center}#repX{background:var(--sand)}
+@media(max-width:1180px){#foot{bottom:auto;top:128px;max-width:calc(100% - 32px)}#msg{top:36%}}
+@media(max-width:900px){#menu{top:36%;width:100%;padding:18px 16px 28px}#menu h1{font-size:31px}}
+@media(max-width:520px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}#foot,#strip{display:none}.bar{grid-template-columns:96px 1fr 44px}#tabs button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="view"></div>
 <div id="hud" hidden>
- <div id="top"><strong><span id="num"></span> · <bdi id="name"></bdi></strong><div id="tip"></div><div id="dots" role="img"></div></div>
+ <div id="top"><div id="head"><span id="zone"></span><strong id="name"></strong><span id="stars"></span></div><div id="tip"></div><div id="dots" role="img"></div><div id="race"><span id="part"></span><span id="clock"></span><span id="best"></span></div></div>
  <div id="slow" class="tag" hidden>הילוך איטי</div><div id="demoTag" class="tag" hidden>הדגמה</div>
  <div id="msg" role="status" hidden></div>
  <div id="keys"><span id="kP">ריצה</span><span id="kW">W</span><span id="kN">Shift</span><span id="kA">A</span><span id="kS">S</span><span id="kD">D</span><span id="kJ">רווח</span><span id="sp"><bdi><bdi id="spd">0.0</bdi> בלוקים בשנייה</bdi></span></div>
  <div id="strip" hidden><strong id="stripT"></strong><div id="stripR"></div><div id="stripN"></div></div>
- <div id="foot"><div><span><kbd>R</kbd> שוב</span><span><kbd>G</kbd> הדגמה</span><span><kbd>E</kbd> הבאה</span><span><kbd>Q</kbd> הקודמת</span><span><kbd>T</kbd> איטי</span><span><kbd>V</kbd> מצלמה</span></div>
- <div>לעומת מיינקראפט: <span id="v1"><kbd>1</kbd> אותו דבר</span><span id="v2"><kbd>2</kbd> קל יותר</span><span id="v3"><kbd>3</kbd> קשה יותר</span></div></div>
+ <div id="foot"></div>
 </div><div id="cross" hidden></div>
-<main id="menu"><h1>אקדמיית הפארקור של אמיל</h1><p>24 קפיצות עם תנועה כמו במיינקראפט. צריך מקלדת ועכבר.</p>
-<button id="play">יאללה, קופצים</button>
-<h2><span>בחירת קפיצה</span><span><bdi id="done">0</bdi> מתוך 24 הצליחו</span></h2><div id="grid"></div>
-<h2>מקשים</h2><dl class="k"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>הליכה. מזיזים את העכבר כדי להסתכל, בלי ללחוץ</dd><dt><kbd>W W</kbd></dt><dd>ספרינט, או להחזיק <kbd class="skn"></kbd>. במסך מלא בכרום גם <kbd>Ctrl</kbd></dd><dt><kbd>Space</kbd><kbd>Shift</kbd></dt><dd>קפיצה, כריעה</dd><dt><kbd>G</kbd><kbd>T</kbd></dt><dd>הדגמה, הילוך איטי</dd><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>לסמן אם זה כמו במיינקראפט, קל יותר או קשה יותר</dd></dl>
-<h2>הגדרות</h2><div class="set"><label for="sens">רגישות עכבר, אותו מספר כמו במיינקראפט<input id="sens" type="range" min="1" max="200"><bdi id="sensV"></bdi></label><label for="fov">שדה ראייה (FOV)<input id="fov" type="range" min="50" max="110"><bdi id="fovV"></bdi></label>
-<label class="c" for="auto">חזרה אוטומטית להתחלה אחרי הצלחה<input id="auto" type="checkbox"></label><label class="c" for="bob">תנודת מצלמה בהליכה<input id="bob" type="checkbox"></label>
-<label class="c" style="grid-template-columns:1fr auto">מקש ספרינט<button id="sk"></button></label></div>
-<button id="rep">דוח הכיול</button></main>
-<dialog id="dlg" aria-label="דוח הכיול"><textarea id="repT" readonly></textarea><div><button id="repC">העתקה</button><button id="repX">סגירה</button></div></dialog>
+<main id="menu"><h1>אקדמיית הפארקור של אמיל</h1><p>אספת <b id="total">0</b> מתוך <span id="totalM">150</span> כוכבים. צריך מקלדת ועכבר.</p>
+<button id="play" disabled>טוען את העולם…</button>
+<div id="tabs" role="tablist"><button role="tab" data-t="day">היום</button><button role="tab" data-t="zones">מתחמים</button><button role="tab" data-t="records">שיאים</button><button role="tab" data-t="set">הגדרות</button></div>
+<section id="p-day"><h2>המאמן ממליץ</h2><div id="coach"><div id="adv"></div><button id="advB">קופצים</button></div><h2>האימון של היום</h2><div id="plan"></div>
+<h2>מקשים</h2><dl class="k"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>הליכה. מזיזים את העכבר כדי להסתכל, בלי ללחוץ</dd><dt><kbd>W W</kbd></dt><dd>ספרינט, או להחזיק <kbd class="skn"></kbd>. במסך מלא בכרום גם <kbd>Ctrl</kbd></dd><dt><kbd>Space</kbd><kbd>Shift</kbd></dt><dd>קפיצה, כריעה</dd><dt><kbd>G</kbd><kbd>T</kbd></dt><dd>הדגמה, הילוך איטי</dd><dt><kbd>H</kbd></dt><dd>יציאה מהתרגיל אל העולם</dd></dl></section>
+<section id="p-zones" hidden><div id="zl"></div></section>
+<section id="p-records" hidden><h2>כוכבים לפי מתחם</h2><div id="rz"></div><h2>שיאי קומבו</h2><div id="rc"></div><p>כוכב אחד על הצלחה ראשונה, שניים על חמש הצלחות, שלושה על 8 מתוך 10 ברצף הניסיונות האחרון.</p><button id="rep">דוח התקדמות</button></section>
+<section id="p-set" hidden><div class="set"><label for="sens">רגישות עכבר, אותו מספר כמו במיינקראפט<input id="sens" type="range" min="1" max="200"><bdi id="sensV"></bdi></label><label for="fov">שדה ראייה (FOV)<input id="fov" type="range" min="50" max="110"><bdi id="fovV"></bdi></label>
+<label class="c" for="auto">חזרה אוטומטית להתחלה אחרי הצלחה<input id="auto" type="checkbox"></label><label class="c" for="bob">תנודת מצלמה בהליכה<input id="bob" type="checkbox"></label><label class="c">מקש ספרינט<button id="sk"></button></label></div></section></main>
+<dialog id="dlg" aria-label="דוח התקדמות"><textarea id="repT" readonly></textarea><div><button id="repC">העתקה</button><button id="repX">סגירה</button></div></dialog>
 <script>/*GAME*/</script></body></html>
