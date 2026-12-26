@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>אקדמיית הפארקור של אמיל</title>
-<meta name="claude:search" content="A 3D block-style parkour academy in Hebrew for keyboard and mouse, with Java-style movement. The player walks a floating world of eight training zones, practises 50 exercises, runs timed courses and an endless mode, watches demos and follows a daily plan from a coach. Bright sky, orange, yellow and turquoise blocks. Parkour trainer, jump practice, voxel platformer.">
+<meta name="claude:search" content="A 3D block-style parkour academy in Hebrew for keyboard and mouse, with Java-style movement. The player walks a floating world of eight training zones, practises 50 exercises, runs timed courses and an endless mode, watches demos, follows a daily plan from a coach, and can open a private room to play and race with friends. Bright sky, orange, yellow and turquoise blocks. Parkour trainer, jump practice, voxel platformer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
@@ -15,7 +15,7 @@ kbd{font:700 14px/1 Rubik,Arial;background:var(--ink);color:#fff;border-radius:4
 #menu{position:fixed;inset-block:0;inset-inline-start:0;width:min(520px,100%);background:#fff8e8fc;overflow-y:auto;padding:24px 28px 32px}
 #menu h1{font-weight:900;font-size:38px;line-height:1.05;margin:0 0 6px}#menu>p{margin:0 0 14px}
 #play{width:100%;background:var(--go);font-weight:900;font-size:22px;min-height:60px;text-align:center;box-shadow:inset 0 -5px 0 #c9500f}#play:hover{background:#ff8d47}#play:disabled{background:var(--sand);box-shadow:none;cursor:wait}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px 0 18px;border-bottom:3px solid var(--ink)}#tabs button{background:none;text-align:center;border-radius:6px 6px 0 0;font-weight:700}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:16px 0 18px;border-bottom:3px solid var(--ink)}#tabs button{background:none;text-align:center;border-radius:6px 6px 0 0;font-weight:700;padding:0 4px}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
 #menu h2{font-size:19px;font-weight:700;margin:22px 0 10px}#menu h2:first-child{margin-top:0}
 #coach{background:var(--sun);border-radius:8px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}#adv b{display:block;font-size:22px;font-weight:900;line-height:1.15}#advB{background:var(--ink);color:#fff;padding:0 20px;font-weight:700}
 #plan{display:grid;gap:6px}#plan button{background:var(--sand);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}#plan button:hover,.g button:hover{background:#e0d1ab}#plan span{font-size:15px;flex:none}#plan .ok{background:#12a5a0;color:#fff}
@@ -39,28 +39,38 @@ kbd{font:700 14px/1 Rubik,Arial;background:var(--ink);color:#fff;border-radius:4
 #strip{position:absolute;right:16px;bottom:16px;background:var(--paper);border-radius:8px;padding:10px 14px;font-size:14px}
 #stripR{direction:ltr;margin:6px 0}#strip .r{display:flex;gap:2px;align-items:center;margin:3px 0}#strip b{width:50px;font-size:13px;text-align:right;padding-right:6px}#strip i{width:9px;height:14px;background:#e3d7b9;border-radius:1px}#strip i.on{background:var(--ink)}#strip i.j{box-shadow:0 0 0 2px var(--go)}
 #foot{position:absolute;bottom:14px;inset-inline:0;margin:auto;width:fit-content;max-width:calc(100% - 640px);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font-size:14px;background:#fff8e8e8;border-radius:7px;padding:7px 11px}#foot kbd{font-size:13px;padding:3px 6px}
+#p-pals p{margin:0 0 12px}.big{width:100%;background:#12a5a0;color:#fff;font-weight:900;font-size:20px;min-height:56px;text-align:center}.err{background:#ffe1dc;border-radius:6px;padding:10px 12px}.note{font-size:14px;font-weight:400;margin-top:18px!important}#inv{background:var(--sun);border-radius:8px;padding:16px}
+.who{display:grid;gap:12px}.who label{display:flex;gap:12px;align-items:center}select{font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:6px;min-height:44px;padding:0 10px;flex:1}
+.looks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.looks button{min-height:48px;background:linear-gradient(var(--r) 38%,var(--h) 38%)}.looks [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.lnk{display:grid;grid-template-columns:1fr auto;gap:6px}.lnk input{font:400 16px Rubik,Arial;border:2px solid var(--ink);border-radius:6px;padding:0 10px;background:#fff;color:var(--ink)}.lnk button,.out{background:var(--ink);color:#fff;padding:0 18px;text-align:center}.out{width:100%;margin-top:18px}
+.pl div{display:flex;gap:10px;align-items:center;min-height:48px;border-bottom:1px solid #d8caa3}.pl i,#crew i{width:16px;height:16px;border-radius:4px;flex:none}.pl span{flex:1;font-size:15px}.pl button{background:var(--sand);padding:0 16px}
+#crew{position:absolute;top:16px;right:16px;background:#10233fe0;color:#fff;border-radius:8px;padding:9px 13px;font-size:15px;min-width:180px;max-width:260px}#crew div{display:flex;gap:8px;align-items:center;margin-top:4px}#crew span{flex:1}#crew small{font-size:13px;color:#ffe9b8}
+#emo{position:absolute;bottom:62px;inset-inline:0;margin:auto;width:fit-content;display:flex;gap:12px;font-size:14px;background:#fff8e8e8;border-radius:7px;padding:6px 11px}#emo kbd{font-size:13px;padding:3px 6px}
+#count{position:absolute;top:40%;inset-inline:0;text-align:center;font-size:110px;line-height:1;font-weight:900;color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke}
 .tag{position:absolute;top:16px;left:16px;background:var(--go);border-radius:6px;padding:6px 12px;font-weight:700}
 dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);width:min(560px,92vw);padding:22px}dialog textarea{width:100%;height:46vh;font:400 16px/1.5 Rubik,Arial;border:2px solid var(--ink);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}dialog div{display:flex;gap:8px;margin-top:10px}dialog button{flex:1;background:var(--go);font-weight:700;text-align:center}#repX{background:var(--sand)}
-@media(max-width:1180px){#foot{bottom:auto;top:128px;max-width:calc(100% - 32px)}#msg{top:36%}}
+@media(max-width:1180px){#foot{bottom:auto;top:128px;max-width:calc(100% - 32px)}#msg{top:36%}#emo{bottom:16px}#crew{top:180px}}
 @media(max-width:900px){#menu{top:36%;width:100%;padding:18px 16px 28px}#menu h1{font-size:31px}}
-@media(max-width:520px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}#foot,#strip{display:none}.bar{grid-template-columns:96px 1fr 44px}#tabs button{font-size:15px}}
+@media(max-width:520px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}#foot,#strip,#emo{display:none}.bar{grid-template-columns:96px 1fr 44px}#tabs button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="view"></div>
 <div id="hud" hidden>
  <div id="top"><div id="head"><span id="zone"></span><strong id="name"></strong><span id="stars"></span></div><div id="tip"></div><div id="dots" role="img"></div><div id="race"><span id="part"></span><span id="clock"></span><span id="best"></span></div></div>
  <div id="slow" class="tag" hidden>הילוך איטי</div><div id="demoTag" class="tag" hidden>הדגמה</div>
- <div id="msg" role="status" hidden></div>
+ <div id="msg" role="status" hidden></div><div id="count" hidden></div>
+ <div id="crew" hidden></div><div id="emo" hidden><span><kbd>1</kbd> כל הכבוד!</span><span><kbd>2</kbd> בוא אחריי</span><span><kbd>3</kbd> עוד פעם!</span><span><kbd>4</kbd> כמעט!</span></div>
  <div id="keys"><span id="kP">ריצה</span><span id="kW">W</span><span id="kN">Shift</span><span id="kA">A</span><span id="kS">S</span><span id="kD">D</span><span id="kJ">רווח</span><span id="sp"><bdi><bdi id="spd">0.0</bdi> בלוקים בשנייה</bdi></span></div>
  <div id="strip" hidden><strong id="stripT"></strong><div id="stripR"></div><div id="stripN"></div></div>
  <div id="foot"></div>
 </div><div id="cross" hidden></div>
 <main id="menu"><h1>אקדמיית הפארקור של אמיל</h1><p>אספת <b id="total">0</b> מתוך <span id="totalM">150</span> כוכבים. צריך מקלדת ועכבר.</p>
 <button id="play" disabled>טוען את העולם…</button>
-<div id="tabs" role="tablist"><button role="tab" data-t="day">היום</button><button role="tab" data-t="zones">מתחמים</button><button role="tab" data-t="records">שיאים</button><button role="tab" data-t="set">הגדרות</button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="day">היום</button><button role="tab" data-t="zones">מתחמים</button><button role="tab" data-t="pals">חברים</button><button role="tab" data-t="records">שיאים</button><button role="tab" data-t="set">הגדרות</button></div>
 <section id="p-day"><h2>המאמן ממליץ</h2><div id="coach"><div id="adv"></div><button id="advB">קופצים</button></div><h2>האימון של היום</h2><div id="plan"></div>
 <h2>מקשים</h2><dl class="k"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>הליכה. מזיזים את העכבר כדי להסתכל, בלי ללחוץ</dd><dt><kbd>W W</kbd></dt><dd>ספרינט, או להחזיק <kbd class="skn"></kbd>. במסך מלא בכרום גם <kbd>Ctrl</kbd></dd><dt><kbd>Space</kbd><kbd>Shift</kbd></dt><dd>קפיצה, כריעה</dd><dt><kbd>G</kbd><kbd>T</kbd></dt><dd>הדגמה, הילוך איטי</dd><dt><kbd>H</kbd></dt><dd>יציאה מהתרגיל אל העולם</dd></dl></section>
 <section id="p-zones" hidden><div id="zl"></div></section>
+<section id="p-pals" hidden></section>
 <section id="p-records" hidden><h2>כוכבים לפי מתחם</h2><div id="rz"></div><h2>שיאי קומבו</h2><div id="rc"></div><p>כוכב אחד על הצלחה ראשונה, שניים על חמש הצלחות, שלושה על 8 מתוך 10 ברצף הניסיונות האחרון.</p><button id="rep">דוח התקדמות</button></section>
 <section id="p-set" hidden><div class="set"><label for="sens">רגישות עכבר, אותו מספר כמו במיינקראפט<input id="sens" type="range" min="1" max="200"><bdi id="sensV"></bdi></label><label for="fov">שדה ראייה (FOV)<input id="fov" type="range" min="50" max="110"><bdi id="fovV"></bdi></label>
 <label class="c" for="auto">חזרה אוטומטית להתחלה אחרי הצלחה<input id="auto" type="checkbox"></label><label class="c" for="bob">תנודת מצלמה בהליכה<input id="bob" type="checkbox"></label><label class="c">מקש ספרינט<button id="sk"></button></label></div></section></main>

@@ -20,6 +20,7 @@ npm run compare    # משווה את המנוע ל-prismarine-physics
 - `src/academy.js`: מתחמים, תרגילים, מסלולים ומחולל
 - `src/demos.json`: פתרון מוקלט לכל תרגיל וקטע
 - `src/scene.js`: ציור העולם. `src/main.js`: שליטה, מאמן ותפריט
+- `src/net.js`: משחק עם חברים. חדר פרטי לפי קוד בלינק, ממסר Supabase להודעות וחיבור ישיר בין הדפדפנים לתנועה
 - `assets/build_assets.py`: הדמות והנוף
 
 להוסיף תרגיל: שורה אחת ב-`src/academy.js`, ואז `npm run solve -- <id>` ו-`npm test`.

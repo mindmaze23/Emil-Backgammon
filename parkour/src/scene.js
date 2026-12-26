@@ -49,7 +49,16 @@ const vm=new T.MeshBasicMaterial({vertexColors:true}),gm=new T.MeshBasicMaterial
 export const models=await_();
 function await_(){const b=atob(GLB),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
   return new Promise((ok,no)=>new GLTFLoader().parse(u.buffer,'',g=>{const m={};for(const c of g.scene.children)m[c.name]=c;g.scene.traverse(o=>{if(o.isMesh)o.material=vm});ok(m)},no))}
-export function hero(m,ghost){const g=m.hero.clone(true);if(ghost)g.traverse(o=>{if(o.isMesh)o.material=gm});const f=n=>g.getObjectByName(n);scene.add(g);g.rotation.order='YXZ';return{g,head:f('head'),body:f('body'),la:f('armL'),ra:f('armR'),ll:f('legL'),rl:f('legR')}}
+export const LOOKS=[['#ff7a2b','#f6cf52'],['#2f7fe0','#6b4128'],['#3fae49','#2a2320'],['#d93a4a','#b5562a'],['#12a5a0','#8a5a35'],['#e667a8','#3a2a22'],['#8a5bd6','#d9b26a'],['#ffd02e','#4a3022']]; // hoodie, hair
+// other looks: repaint the orange and blond corners of the model and keep their baked shading
+function repaint(g,i){const[h,r]=LOOKS[i].map(c=>new T.Color(c)),O=new T.Color(LOOKS[0][0]),B=new T.Color(LOOKS[0][1]);
+  g.traverse(o=>{if(!o.isMesh)return;o.geometry=o.geometry.clone();const src=o.geometry.attributes.color,c=new Float32Array(src.count*3);
+    for(let k=0;k<src.count;k++){let x=src.getX(k),y=src.getY(k),z=src.getZ(k);const gr=y/(x+1e-6),br=z/(x+1e-6);
+      if(gr<.33&&br<.1){const l=x/O.r;x=h.r*l;y=h.g*l;z=h.b*l}else if(gr>.44&&gr<.8&&br<.24){const l=x/B.r;x=r.r*l;y=r.g*l;z=r.b*l}c.set([x,y,z],k*3)}
+    o.geometry.setAttribute('color',new T.BufferAttribute(c,3))})}
+export function dropHero(h){scene.remove(h.g);h.g.traverse(o=>{if(o.isMesh&&h.own)o.geometry.dispose()})}
+export function dropSign(s){scene.remove(s);s.material.map.dispose();s.material.dispose()}
+export function hero(m,ghost,look=0){const g=m.hero.clone(true);if(look)repaint(g,look);if(ghost)g.traverse(o=>{if(o.isMesh)o.material=gm});const f=n=>g.getObjectByName(n);scene.add(g);g.rotation.order='YXZ';return{g,own:!!look,head:f('head'),body:f('body'),la:f('armL'),ra:f('armR'),ll:f('legL'),rl:f('legR')}}
 export function scenery(m,gates,side){const put=(n,x,y,z,s=1,ry=0)=>{const o=m[n].clone(true);o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.y=ry;scene.add(o);return o};
   put('monument',.5,1,.5);
   for(const g of gates)put('gate'+g.zi,g.x+.5,1,g.z+.5,.72,g.rot*-Math.PI/2+Math.PI);

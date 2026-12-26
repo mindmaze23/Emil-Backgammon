@@ -1,10 +1,11 @@
-import{T,rend,scene,cam,sky,meshCells,freeMesh,worldMesh,sign,models,hero,scenery,blob,beacon}from'./scene.js';
+import{Room,NICKS,EMOTES,newCode,validCode}from'./net.js';
+import{T,rend,scene,cam,sky,meshCells,freeMesh,worldMesh,sign,models,LOOKS,dropHero,dropSign,hero,scenery,blob,beacon}from'./scene.js';
 import{Player,shapeOf}from'./engine.js';
 import{ZONES,EX,SIDE,buildWorld,Chain,technique,needText}from'./academy.js';
 import DEMOS from'./demos.json';
 const $=i=>document.getElementById(i);$('view').appendChild(rend.domElement);
 /* ---------- saved progress ---------- */
-const DEF={sens:100,fov:70,auto:true,bob:true,mute:false,sprintKey:'CapsLock',res:{},course:{},endless:0,day:null,last:null};
+const DEF={sens:100,fov:70,auto:true,bob:true,mute:false,sprintKey:'CapsLock',res:{},course:{},endless:0,day:null,last:null,nick:null,look:null};
 let S={...DEF};const today=()=>{const d=new Date;return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 try{const now=localStorage.getItem('emil-parkour-2');if(now)S={...DEF,...JSON.parse(now)};
   else{const o=JSON.parse(localStorage.getItem('emil-parkour-1')||'null'); // carry over the trial version's results
@@ -40,9 +41,9 @@ const A=new Run,B=new Run;let demo=null,wait=0,acc=0,last=0,counted=false,clean=
 const sprintKeys=()=>[S.sprintKey,...(ctrlOk?['ControlLeft']:[])];
 const input=()=>({f:(down.has('KeyW')?1:0)-(down.has('KeyS')?1:0),s:(down.has('KeyA')?1:0)-(down.has('KeyD')?1:0),jump:down.has('Space'),sneak:down.has('ShiftLeft'),sprint:sprintKeys().some(k=>down.has(k)),yaw});
 const KEYN={CapsLock:'Caps Lock',ControlLeft:'Ctrl',AltLeft:'Alt',Tab:'Tab'},keyName=k=>KEYN[k]||k.replace(/^Key|^Digit/,'');
-const CMD={KeyR:()=>respawn(),KeyE:()=>step(1),KeyQ:()=>step(-1),KeyG:()=>startDemo(),KeyH:()=>leave(),KeyF:()=>ctx.k==='course'||ctx.k==='endless'?enter(ctx.id):0,KeyY:()=>{const e=byId[ctx.id]?.easier;if(e)enter(e);else if(ctx.k==='ex')say('זו כבר הקפיצה הכי קלה כאן.')},
+const CMD={KeyR:()=>respawn(),KeyE:()=>step(1),KeyQ:()=>step(-1),KeyG:()=>startDemo(),KeyH:()=>leave(),KeyF:()=>ctx.race?say('באמצע מרוץ אי אפשר להתחיל מחדש.'):ctx.k==='course'||ctx.k==='endless'?enter(ctx.id):0,KeyY:()=>{const e=byId[ctx.id]?.easier;if(e)enter(e);else if(ctx.k==='ex')say('זו כבר הקפיצה הכי קלה כאן.')},
   KeyT:()=>{if(ctx.k!=='ex')return say('הילוך איטי עובד בתרגילים.');slow=!slow;clean=false;say(slow?'הילוך איטי. ניסיונות לא נספרים.':'מהירות רגילה.');ui()},
-  KeyV:()=>{view=(view+1)%3;ui()},F5:()=>{view=(view+1)%3;ui()},KeyM:()=>{S.mute=!S.mute;save();say(S.mute?'הצליל כבוי':'הצליל פועל')}};
+  KeyV:()=>{view=(view+1)%3;ui()},F5:()=>{view=(view+1)%3;ui()},KeyJ:()=>joinRace(),Digit1:()=>emote(0),Digit2:()=>emote(1),Digit3:()=>emote(2),Digit4:()=>emote(3),KeyM:()=>{S.mute=!S.mute;save();say(S.mute?'הצליל כבוי':'הצליל פועל')}};
 addEventListener('keydown',e=>{
   if(rebinding){e.preventDefault();rebinding=false;if(!['Escape','KeyW','KeyA','KeyS','KeyD','Space','ControlLeft','ShiftLeft',...Object.keys(CMD)].includes(e.code))S.sprintKey=e.code;save();ui();return}
   if(mode!=='play')return;
@@ -64,7 +65,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 addEventListener('beforeunload',e=>{if(mode==='play')e.preventDefault()});
 async function play(id){if(starting||mode==='load')return;starting=true;audio();
   let ok=await lock(); // before full screen, which uses up the click that the browser requires for the lock
-  try{await document.documentElement.requestFullscreen();try{await navigator.keyboard.lock([...'WASDREQGHFYTVM'].map(k=>'Key'+k).concat('Space','ControlLeft','ShiftLeft','Tab'));ctrlOk=true}catch{}}catch{}
+  try{await document.documentElement.requestFullscreen();try{await navigator.keyboard.lock([...'WASDREQGHFYTVMJ'].map(k=>'Key'+k).concat('Space','ControlLeft','ShiftLeft','Tab'));ctrlOk=true}catch{}}catch{}
   if(!locked())ok=await lock();
   mode='play';$('menu').hidden=true;document.body.classList.toggle('free',!ok);down.clear();last=performance.now();acc=0;if(id)enter(id);else if(ctx.k==='free'&&!A.p)leave();ui();starting=false;
   if(!ok)say('לחיצה אחת על המסך נועלת את העכבר.','warn')}
@@ -109,23 +110,24 @@ function why(){const j=A.j,p=A.p,q=ctx.q;if(!j)return'נפלת בלי לקפוץ
   const g=q.l.blocks.filter(b=>b[6]==='goal')[0],[,z]=q.local(p.x,p.z);if(z>g[5]+1.3)return'עפת רחוק מדי. שחרר W קצת קודם.';
   if(q.straight&&j.rem>.5)return`קפצת מוקדם: נשארו לך ${j.rem.toFixed(1)} בלוקים עד הקצה.`;
   if(q.straight)return'התזמון היה טוב. בדוק שרצת ישר ובמהירות מלאה.';return q.tip}
-function startDemo(){if(ctx.k==='free')return say('נכנסים לתרגיל כדי לראות הדגמה.');const q=seg();if(!q)return;const d=DEMOS[q.l.id];B.put(q.start,q.yaw);A.put(q.start,q.yaw);yaw=q.yaw;demo={i:0,seq:d.seq,end:0,yaw:q.yaw,q};if(ctx.k==='course')ctx.used=1;say('הדגמה בחצי מהירות. G מחזיר אליך.');ui()}
+function startDemo(){if(ctx.race)return say('אין הדגמות באמצע מרוץ.');if(ctx.k==='free')return say('נכנסים לתרגיל כדי לראות הדגמה.');const q=seg();if(!q)return;const d=DEMOS[q.l.id];B.put(q.start,q.yaw);A.put(q.start,q.yaw);yaw=q.yaw;demo={i:0,seq:d.seq,end:0,yaw:q.yaw,q};if(ctx.k==='course')ctx.used=1;say('הדגמה בחצי מהירות. G מחזיר אליך.');ui()}
 function endDemo(){const l=B.log,j=B.j;demo=null;respawn();strip(l,j,1);say('עכשיו אתה.')}
 const fmt=t=>{const s=t/20;return(s>=60?Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0'):s.toFixed(1))};
-function courseTick(p){const c=ctx,q=seg();if(!c.on&&(down.has('KeyW')||down.has('Space')||down.has('KeyA')||down.has('KeyD')||down.has('KeyS')))c.on=true;
+function courseTick(p){const c=ctx,q=seg();if(c.race&&!c.on)c.on=performance.now()>=c.race.at;else if(!c.on&&(down.has('KeyW')||down.has('Space')||down.has('KeyA')||down.has('KeyD')||down.has('KeyS')))c.on=true;
   if(c.on){c.t++;c.path.push(Math.round(p.x*50),Math.round(p.y*50),Math.round(p.z*50),Math.round(yaw)%360);if(c.t>20*600)c.path=[]}
   const[x,z]=q.local(p.x,p.z);
   if(q.done(p,x,z,q.oy)){c.i++;beep([740,980],.07);if(c.i>=c.c.segs.length)return finish();ui()}
   else if(p.y<q.kill){c.falls++;beep([240,150],.08);respawn();say('חזרה לנקודת השמירה. השעון ממשיך.','bad')}}
 function finish(){const c=ctx,b=S.course[c.id],best=!b||c.t<b.t;c.i=c.c.segs.length-1;wait=-1;beep([660,880,1100,1320],.12);
   if(best){S.course[c.id]={t:c.t,falls:c.falls,n:(b?.n||0)+1,path:c.path.length?c.path:undefined};save()}else{b.n=(b.n||0)+1;save()}
-  c.best=S.course[c.id];progressDay(c.id);say((best?b?'שיא חדש! ':'סיימת! ':'סיימת! ')+fmt(c.t)+' שניות, '+c.falls+' נפילות. F לסיבוב נוסף.','good');ui()}
+  c.best=S.course[c.id];progressDay(c.id);if(c.race&&room){c.race.t=c.t;room.ev({k:'fin',r:c.race.r,t:c.t})}say((best?b?'שיא חדש! ':'סיימת! ':'סיימת! ')+fmt(c.t)+' שניות, '+c.falls+' נפילות. F לסיבוב נוסף.','good');ui()}
 function endlessTick(p){const c=ctx,q=seg();if(!q)return;c.t++;const[x,z]=q.local(p.x,p.z);
   if(q.done(p,x,z,q.oy)){c.i++;beep([740,980],.07);grow();const g=c.i>S.endless;if(g){S.endless=c.i;save()}if(c.i%5===0)say(c.i+' ברצף!'+(g?' שיא חדש.':''),'good');if(c.i===5)progressDay('endless');ui()}
   else if(p.y<q.kill){const n=c.i;beep([240,150],.08);enter('endless');say(`הגעת ל-${n}. השיא שלך: ${S.endless}.`,n&&n===S.endless?'good':'bad')}}
 function tick(){
   if(demo){const k=demo.seq[demo.i++],y=demo.q.yaw;if(k){B.step({f:k[0],s:k[1],jump:!!k[2],sprint:!!k[4],sneak:false,yaw:k[3]+y});demo.k=k;demo.yaw=k[3]+y}else{B.step({f:0,s:0,jump:false,sprint:false,sneak:false,yaw:demo.yaw});demo.k=[0,0,0];if(++demo.end>16)endDemo()}keys();return}
-  A.step(input());const p=A.p;keys();if(p.bounced)beep([300,520],.07);
+  const held=ctx.race&&!ctx.on&&performance.now()<ctx.race.at; // everyone waits for the countdown
+  A.step(held?{f:0,s:0,jump:false,sneak:false,sprint:false,yaw}:input());const p=A.p;keys();room?.sample(p,yaw,pitch,{x:ctx.id||'free',g:ctx.i||0,r:ctx.race?.r||''});if(p.bounced)beep([300,520],.07);
   if(ctx.k==='free'){const b=p.ground&&W.w.get(Math.floor(p.x),Math.floor(p.y-.5),Math.floor(p.z));
     if(p.ground&&b&&p.y===1){queue.push([p.x,1,p.z,yaw]);if(queue.length>12)safe=queue.shift()}
     if(b==='pad'){const d=W.pads.find(d=>d.x===Math.floor(p.x)&&d.z===Math.floor(p.z));if(d&&d!==padOff){padOff=d;return enter(d.id)}}else if(b)padOff=null;
@@ -150,7 +152,7 @@ function strip(log,j,d){const el=$('strip');if(!j){el.hidden=true;return}el.hidd
   const a=j.t-14,row=(n,f)=>`<div class="r"><b>${n}</b>${Array.from({length:26},(_,i)=>{const k=log[a+i];return`<i class="${k&&f(k)?'on':''}${a+i===j.t?' j':''}"></i>`}).join('')}</div>`;
   $('stripR').innerHTML=row('W',k=>k.w)+row('ספרינט',k=>k.s)+row('רווח',k=>k.j);
   const t=need&&technique(log);$('stripN').textContent=need&&need!=='s45'&&t.offset!==null?t.offset===0?'W ורווח באותו טיק':t.offset>0?`רווח ${t.offset} טיקים אחרי W`:`רווח ${-t.offset} טיקים לפני W`:`${d?'קפיצה':'קפצת'} ${j.rem.toFixed(2)} בלוקים לפני הקצה${j.sprint?'':', בלי ספרינט'}`}
-function ui(){const k=ctx.k,id=ctx.id,z=id?zoneOf(id):null,h=k==='ex'?R(id).h:[];
+function ui(){$('emo').hidden=!room||mode!=='play';const k=ctx.k,id=ctx.id,z=id?zoneOf(id):null,h=k==='ex'?R(id).h:[];
   $('hud').hidden=mode!=='play';$('cross').hidden=mode!=='play'||view>0||!!demo;$('slow').hidden=!slow;$('demoTag').hidden=!demo;$('top').hidden=k==='free';
   if(k!=='free'){$('zone').textContent=z.name;$('zone').style.background=z.color;$('name').textContent=nameOf(id);$('tip').textContent=k==='ex'?ctx.q.tip:k==='course'?ctx.c.tip:'קופצים מפלטפורמה לפלטפורמה. נפילה אחת מסיימת.';
     $('stars').innerHTML=k==='ex'?STAR(stars(id)):'';$('dots').hidden=k!=='ex';$('dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${h[i]===1?'ok':h[i]===0?'no':''}"></i>`).join('');$('dots').ariaLabel=`${sum(h)} הצלחות מתוך ${h.length}`;
@@ -161,8 +163,55 @@ function ui(){const k=ctx.k,id=ctx.id,z=id?zoneOf(id):null,h=k==='ex'?R(id).h:[]
 /* ---------- menu ---------- */
 let cur='day';
 const total=()=>sum(EX.map(e=>stars(e.id)));
-function tab(t){cur=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));for(const p of['day','zones','records','set'])$('p-'+p).hidden=p!==t;
+/* ---------- friends ---------- */
+let room=null,roomMsg='',mods=null,invite=null;const crew=new Map,places=new Set(['free','endless',...EX.map(e=>e.id),...W.courses.map(c=>c.id)]),LIVE='https://mindmaze23.github.io/Emil-Backgammon/parkour/dist/';
+if(S.nick===null||!NICKS[S.nick])S.nick=Math.floor(Math.random()*NICKS.length);if(S.look===null||!LOOKS[S.look])S.look=location.hash.startsWith('#room-')?1+Math.floor(Math.random()*7):0;save();
+const invited=()=>{const c=location.hash.slice(6);return location.hash.startsWith('#room-')&&validCode(c)?c:null};
+const linkOf=c=>(/^https?:/.test(location.protocol)&&!/claude/.test(location.host+document.referrer)?location.href.split('#')[0]:LIVE)+'#room-'+c;
+function openRoom(code){closeRoom();roomMsg='';room=new Room(code,{n:S.nick,c:S.look},places,{
+    state:s=>{if(s==='failed'){closeRoom();roomMsg='לא הצלחנו להתחבר. בדקו שיש אינטרנט ושהמשחק פתוח בלינק הרגיל, ונסו שוב.'}social()},
+    full:()=>{closeRoom();roomMsg='החדר מלא. אפשר לשחק עד 6 יחד.';social()},
+    change:(p,why)=>{if(why==='left'){const c=crew.get(p.id);if(c){dropHero(c.h);dropSign(c.tag);if(c.bub)dropSign(c.bub);crew.delete(p.id)}}
+      else if(why!=='place'){const o=crew.get(p.id);if(o){dropHero(o.h);dropSign(o.tag)}const tag=sign(NICKS[p.n],LOOKS[p.c][0],-1);tag.scale.set(1.9,.56,1);scene.add(tag);const h=hero(mods,false,p.c);h.g.visible=tag.visible=false;crew.set(p.id,{h,tag})}
+      if(mode==='play'&&why==='joined')say(NICKS[p.n]+' הצטרף למשחק!','good');if(mode==='play'&&why==='left')say(NICKS[p.n]+' יצא.');social()},
+    race:(m,p)=>{if(ctx.race&&!ctx.race.t)return;invite={c:m.c,r:m.r,at:performance.now()+m.in,n:NICKS[p.n]};if(courseOf(m.c))say(`${invite.n} מזמין למרוץ: ${nameOf(m.c)}. לחץ J להצטרף!`,'good')},
+    fin:(m,p)=>{if(ctx.race?.r===m.r)say(`${NICKS[p.n]} סיים את המרוץ ב-${fmt(m.t)} שניות.`);social()},
+    emote:(e,p)=>bubble(crew.get(p.id),e)});
+  try{history.replaceState(null,'','#room-'+code)}catch{}social()}
+function closeRoom(){if(!room)return;const r=room;room=null;invite=null;for(const c of crew.values()){dropHero(c.h);dropSign(c.tag);if(c.bub)dropSign(c.bub)}crew.clear();r.leave();if(ctx.race)delete ctx.race;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+addEventListener('pagehide',()=>room?.ev({k:'bye'}));
+function bubble(c,e){if(!c)return;if(c.bub)dropSign(c.bub);c.bub=sign(EMOTES[e],'#ffd02e',-1);c.bub.scale.set(2.4,.7,1);c.until=performance.now()+3000;scene.add(c.bub)}
+let lastEmo=0;function emote(e){if(!room)return;const n=performance.now();if(n-lastEmo<900)return;lastEmo=n;room.ev({k:'emo',e});say('אמרת: '+EMOTES[e])}
+const RACE_WAIT=10000;
+function startRace(id){if(!room)return;const r=newCode().slice(0,6);room.ev({k:'race',c:id,r,in:RACE_WAIT});invite=null;goRace({c:id,r,at:performance.now()+RACE_WAIT})}
+function joinRace(){if(!invite||performance.now()>invite.at)return say(room?'אין עכשיו מרוץ פתוח.':'מרוצים עובדים כשמשחקים עם חברים.');const i=invite;invite=null;goRace(i)}
+function goRace(i){$('msg').hidden=true;enter(i.c);ctx.race={r:i.r,at:i.at};ui();social()}
+function place(p){return p.x==='free'?'מסתובב בעולם':p.x==='endless'?`אינסופי, ${p.g} ברצף`:nameOf(p.x)}
+function social(){if(!room){$('crew').hidden=true}else{const R=ctx.race,me_={n:S.nick,c:S.look,you:1,rid:R?.r,g:ctx.i||0,fin:R?.t?{r:R.r,t:R.t}:null};let L=[...room.peers.values()];
+    if(R)L=[me_,...L.filter(p=>p.rid===R.r||p.fin?.r===R.r)].sort((a,b)=>{const f=p=>p.fin?.r===R.r?p.fin.t:1e7-p.g;return f(a)-f(b)});
+    $('crew').hidden=false;$('crew').innerHTML=`<b>${R?'מרוץ: '+nameOf(ctx.id):L.length?'חברים בחדר':room.state==='open'?'מחכים לחברים':'מתחברים…'}</b>`+L.map((p,i)=>`<div><i style="background:${LOOKS[p.c][0]}"></i><span>${R?i+1+'. ':''}${NICKS[p.n]}${p.you?' (אני)':''}</span><small>${R?p.fin?.r===R.r?fmt(p.fin.t)+' שנ׳':'קטע '+(p.g+1):place(p)}</small></div>`).join('')}
+  if(cur==='pals'&&mode==='menu')pals()}
+function pals(){const inv=invited(),el=$('p-pals');
+  const who=`<h2>מי אני?</h2><div class="who"><label for="nick">כינוי<select id="nick">${NICKS.map((n,i)=>`<option value="${i}"${i===S.nick?' selected':''}>${n}</option>`).join('')}</select></label><div class="looks" role="group" aria-label="צבע">${LOOKS.map((l,i)=>`<button data-look="${i}" aria-pressed="${i===S.look}" aria-label="מראה ${i+1}" style="--h:${l[0]};--r:${l[1]}"></button>`).join('')}</div></div>`;
+  const err=roomMsg?`<p class="err" role="alert">${roomMsg}</p>`:'';
+  if(!room)el.innerHTML=(inv?`<div id="inv"><h2>הזמינו אותך לשחק ביחד!</h2><button data-act="join" class="big">הצטרפות לחדר</button></div>`:`<h2>לשחק עם חברים</h2><p>פותחים חדר, שולחים את הלינק, ורואים אחד את השני בעולם. עד 6 שחקנים.</p><button data-act="new" class="big">פתיחת חדר חדש</button>`)+err+who+`<p class="note">אין צ׳אט ואין שמות אמיתיים, רק כינויים ותגובות מוכנות. רק מי שקיבל את הלינק יכול להיכנס, אז שולחים אותו רק לחברים. הדפדפנים מתחברים ישירות זה לזה, ולכן כתובת הרשת (IP) גלויה למי שבחדר.</p>`;
+  else el.innerHTML=`<h2>${room.state==='open'?'החדר פתוח':'מתחברים…'}</h2><p>שולחים את הלינק הזה לחברים:</p><div class="lnk"><input id="rl" readonly dir="ltr" value="${linkOf(room.code)}" aria-label="לינק לחדר"><button data-act="copy">העתקה</button></div>
+    <h2>בחדר</h2><div class="pl">${[...room.peers.values()].map(p=>`<div><i style="background:${LOOKS[p.c][0]}"></i><b>${NICKS[p.n]}</b><span>${place(p)}</span>${p.x!=='free'&&p.x!=='endless'?`<button data-go="${p.x}">אליו</button>`:''}</div>`).join('')||'<p>עוד אין כאן אף אחד. אפשר להיכנס לעולם ולחכות שם.</p>'}</div>
+    <h2>מרוץ</h2><p>בוחרים מסלול. לכולם מופיעה הזמנה, ואחרי 10 שניות יוצאים יחד.</p><div class="g">${W.courses.map(c=>`<button data-race="${c.id}"><span>${c.name}</span><em>${c.n} קטעים</em></button>`).join('')}</div>${err}${who}<button data-act="leave" class="out">יציאה מהחדר</button>`}
+$('p-pals').addEventListener('change',e=>{if(e.target.id==='nick'){S.nick=+e.target.value;save();room?.look({n:S.nick,c:S.look})}});
+$('p-pals').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+  if(b.dataset.look){S.look=+b.dataset.look;save();dropHero(me);me=hero(mods,false,S.look);room?.look({n:S.nick,c:S.look});pals()}
+  if(b.dataset.race){startRace(b.dataset.race);play()}
+  if(a==='new')openRoom(newCode());if(a==='join')openRoom(invited());if(a==='leave'){closeRoom();social()}
+  if(a==='copy'){const i=$('rl');try{await navigator.clipboard.writeText(i.value)}catch{i.select();document.execCommand('copy')}b.textContent='הועתק'}});
+function drawCrew(dt){const now=performance.now();if(!room)return;for(const p of room.peers.values()){const c=crew.get(p.id);if(!c)continue;const v=p.x==='endless'?null:room.view(p,dt);const near=v&&mode==='play'&&view===0&&!demo&&Math.hypot(v.x-A.p.x,v.y-A.p.y,v.z-A.p.z)<1.4;c.h.g.visible=!!v&&!near;c.tag.visible=!!v&&!near; // never look out from inside a friend's head
+   
+    if(v){pose(c.h,v,{ground:!v.air,vy:v.air?1:0,sneak:v.sneak},v.yaw,v.pitch);c.tag.position.set(v.x,v.y+2.35,v.z)}
+    if(c.bub){if(now>c.until||!v){dropSign(c.bub);c.bub=null}else c.bub.position.set(v.x,v.y+3.05,v.z)}}
+  const R=ctx.race;if(R&&!R.gone){const s=Math.ceil((R.at-now)/1000),el=$('count');el.hidden=mode!=='play'||s<-0;el.textContent=s>0?s:'יוצאים!';if(s!==R.s){R.s=s;if(mode==='play'&&s<=3&&s>=0)beep([s?520:1040],.12)}if(s<0){el.hidden=true;R.gone=1}}else if(!R)$('count').hidden=true}
+function tab(t){cur=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));for(const p of['day','zones','pals','records','set'])$('p-'+p).hidden=p!==t;
   $('total').textContent=total();$('totalM').textContent=EX.length*3;
+  if(t==='pals')pals();
   if(t==='day'){const a=advise(),d=day(),L=['חימום','הקפיצה של היום','לסיום'];
     $('adv').innerHTML=`<b>${nameOf(a.id)}</b><span>${a.why}</span>`;$('advB').dataset.go=a.id;
     $('plan').innerHTML=d.plan.map(([id,n],i)=>`<button data-go="${id}" class="${d.p[i]>=n?'ok':''}"><b>${L[i]}: ${nameOf(id)}</b><span>${d.p[i]>=n?'בוצע':byId[id]?`${d.p[i]} מתוך ${n} הצלחות`:id==='endless'?'להגיע ל-5 ברצף':'להגיע לסוף'}</span></button>`).join('')}
@@ -185,7 +234,7 @@ function frame(t){requestAnimationFrame(frame);draw(t)}
 function draw(t){
   const w=innerWidth,h=innerHeight;if(rend.domElement.width!==Math.floor(w*rend.getPixelRatio())||rend._h!==h){rend._h=h;rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.setSize(w,h);cam.aspect=w/h}
   let a=1;if(mode==='play'){const st=slow||demo?100:50;acc+=Math.max(0,Math.min(250,t-last));while(acc>=st){tick();acc-=st}a=acc/st}
-  edge(Math.min(50,t-last));last=t;anim(t);if(mode==='load')return;
+  const dt=Math.max(0,Math.min(250,t-last));edge(Math.min(50,dt));last=t;anim(t);if(mode==='load')return;drawCrew(dt);
   const sp=mode==='play'&&!demo&&A.p.sprint;fovK+=((sp?1.15:1)-fovK)*.18;cam.fov=demo?60:mode==='menu'?52:Math.min(120,S.fov*fovK);blob.visible=beacon.visible=false;gh.g.visible=!!demo;
   if(mode==='menu')menuCam(t);
   else{const r=demo?B:A,q=r.at(a);me.g.visible=view>0&&!demo;
@@ -201,6 +250,6 @@ function draw(t){
   cam.updateProjectionMatrix();sky.position.copy(cam.position);rend.render(scene,cam)}
 let adv='b1';setInterval(()=>{if(mode==='play'&&ctx.k==='free')adv=advise().id},1500);
 document.fonts?.ready.then(()=>setTimeout(()=>{for(const id in signs)signs[id].redraw(byId[id]?stars(id):-1)},400));
-models.then(m=>{me=hero(m);gh=hero(m,true);anim=scenery(m,W.gates,SIDE);mode='menu';adv=advise().id;leave();$('play').disabled=false;$('play').textContent='כניסה לעולם';tab('day');ui()}).catch(e=>{console.error(e);$('play').textContent='הטעינה נכשלה. נסו לרענן.'});
+models.then(m=>{mods=m;me=hero(m,false,S.look);gh=hero(m,true);anim=scenery(m,W.gates,SIDE);mode='menu';adv=advise().id;leave();$('play').disabled=false;$('play').textContent='כניסה לעולם';tab(invited()?'pals':'day');ui()}).catch(e=>{console.error(e);$('play').textContent='הטעינה נכשלה. נסו לרענן.'});
 requestAnimationFrame(frame);
-window.__g={W,A,B,tick,draw,enter,leave,down,startDemo,respawn,DEMOS,advise,tab,menu,play,stars,get S(){return S},get ctx(){return ctx},set mode(m){mode=m;$('menu').hidden=m!=='menu';ui()},get mode(){return mode},set yaw(v){yaw=v},get yaw(){return yaw},set pitch(v){pitch=v},set view(v){view=v;ui()},get demo(){return demo}};
+window.__g={get room(){return room},crew,openRoom,startRace,joinRace,emote,W,A,B,tick,draw,enter,leave,down,startDemo,respawn,DEMOS,advise,tab,menu,play,stars,get S(){return S},get ctx(){return ctx},set mode(m){mode=m;$('menu').hidden=m!=='menu';ui()},get mode(){return mode},set yaw(v){yaw=v},get yaw(){return yaw},set pitch(v){pitch=v},set view(v){view=v;ui()},get demo(){return demo}};
