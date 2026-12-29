@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#102e35">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="לחיים! הדג קופץ מכוס לכוס">
+<meta property="og:description" content="פותחים את הלינק, משיקים טלפונים, והדג עובר אליכם.">
+<link rel="apple-touch-icon" href="icon180.png">
+<title>לחיים! · המשחקייה של אמיל</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#0b2229;color:#fff6e0;font:17px/1.45 Arial,sans-serif;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas#glass{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button,a{font:inherit;font-weight:700;color:inherit;touch-action:manipulation;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#home{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0b2229b8;font-size:21px;color:#ffdb9e}
+#count{position:fixed;z-index:2;top:max(10px,env(safe-area-inset-top));left:12px;min-height:44px;padding:0 16px;border-radius:22px;display:grid;place-items:center;background:#0b2229b8;color:#ffdb9e;font-weight:700}
+.card{position:fixed;z-index:2;inset:0;margin:auto;width:min(88vw,370px);height:fit-content;max-height:calc(100dvh - 130px);overflow:auto;padding:22px 20px;border-radius:24px;background:#0f2f38f2;box-shadow:0 16px 40px #0008}
+h1{margin:0 0 6px;font-size:44px;line-height:1.1;color:#ffdb9e}
+.card p{margin:8px 0 16px}
+.gold{display:block;width:100%;min-height:54px;border:0;border-radius:16px;background:#f5c784;color:#251d18;font-size:20px}
+.plain{display:block;width:100%;min-height:46px;margin-top:8px;border:1px solid #ffffff40;border-radius:16px;background:none}
+#qr{display:block;width:min(56vw,200px,32vh);margin:0 auto 14px;border-radius:12px;image-rendering:pixelated}
+#foot{position:fixed;z-index:2;inset:auto 0 0;padding:0 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;pointer-events:none}
+#say{margin:0;padding:7px 18px;border-radius:20px;background:#0b2229c4;font-weight:700}
+#say:empty{display:none}
+#tap{pointer-events:auto;min-height:52px;padding:0 34px;border:0;border-radius:26px;background:#f5c784;color:#251d18;font-size:19px;box-shadow:0 5px 0 #a8763a}
+#tap:active{transform:translateY(4px);box-shadow:0 1px 0 #a8763a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="glass" aria-hidden="true"></canvas>
+<a id="home" href="./" aria-label="כל המשחקים">⌂</a>
+<div id="count" hidden></div>
+<main>
+<section id="start" class="card"><h1>לחיים!</h1><p id="intro"></p><button class="gold" id="go"></button></section>
+<section id="invite" class="card" hidden><canvas id="qr" role="img" aria-label="קוד QR לכניסה מהטלפון השני"></canvas><p>סורקים מהטלפון השני, או שולחים לו לינק.</p><button class="gold" id="share">שליחת לינק</button><button class="plain" id="copy">העתקת לינק</button></section>
+</main>
+<div id="foot"><p id="say" role="status"></p><button id="tap" hidden>לחיים!</button></div>
+<script src="bg-journal-config.js"></script><script src="cheers-core.js"></script><script src="cheers-scene.js"></script><script src="cheers.js"></script>
+</body></html>

@@ -71,3 +71,16 @@ recording script and estimate in `production/`. No paid speech generation has
 been submitted. The current estimate is 236 clips, 9,652 characters and 1,230
 Kolbo credits at 5 credits per started 100 characters **per clip**. Actual charges
 and retakes must be checked at production time.
+
+## Cheers (cheers.html)
+
+Two phones, each a glass of water, and one fish. A clink of both phones within a
+second makes the fish jump to the other glass. The room is a random 12-character
+code in the link and holds two players. Bumps and the fish's place travel through
+Supabase Realtime broadcast; there are no names, text, accounts or stored records,
+and the page needs no family login. `cheers-core.js` holds the room rules, the
+motion meter and the QR code. The holder of the fish decides each jump, and the
+highest version number wins, so both sides agree after a reload or a lost message.
+Phones without motion access use the on-screen button, pressed on both sides.
+The picture is drawn by `cheers/scene.js` (Three.js: a modelled goldfish, refraction,
+caustics, drops). Rebuild `cheers-scene.js` with `(cd parkour && npm ci) && node cheers/build.mjs`.
