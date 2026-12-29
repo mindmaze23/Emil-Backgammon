@@ -90,3 +90,10 @@ That relates the two orientation sensors (no compass, Bluetooth or location is u
 A swipe up throws; 1.5 seconds later the catcher's phone checks that the two phones
 face each other within 22 degrees. If not, the fish returns to the thrower. Distance
 is not measured, and a catcher who turns away counts as out of place.
+
+## Losing chess (#antichess)
+
+Opened from the chess screen. `anti.js` holds the rules and the search. Captures are
+compulsory, the king is an ordinary piece, and a side with no pieces or no move wins.
+Move generation matches the published perft counts to depth 5. The eight exercises
+are checked by exhaustive search in `tests/anti.test.cjs`. Scores are kept per profile.

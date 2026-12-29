@@ -52,7 +52,7 @@
    const game=new URLSearchParams(location.search).get('game')||'chess';
    if(game==='chess')for(const src of ['chess.js','engine.js','lessons.js','school.js'])await load(src);
    else for(const src of ['engine.js','bg-engine.js','maya-courses.js','maya-school.js'])await load(src);
-  }else for(const src of ['practice.js','chess.js','engine.js','app.js'])await load(src);
+  }else for(const src of ['practice.js','chess.js','engine.js','anti.js','app.js'])await load(src);
   document.documentElement.classList.remove('club-loading');
  }catch(error){
   document.documentElement.classList.remove('club-loading');
