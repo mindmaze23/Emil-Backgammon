@@ -158,6 +158,9 @@ $('go').onclick=async()=>{
  listen();watch();setInterval(()=>room.tick(),120);room.hi();
  $('start').hidden=true;show();
 };
+document.querySelectorAll('.helpOpen').forEach(b=>b.onclick=()=>{$('help').showModal();$('help').scrollTop=0});
+$('helpClose').onclick=()=>$('help').close();
+$('help').onclick=e=>{if(e.target===$('help'))$('help').close()};
 $('tap').onclick=()=>room.bump(Cheers.HIGH+1);
 $('aim').onclick=()=>{if(room.off!==null){room.unaim(true);tell('מכוונים אל החבר את גב הטלפון ולוחצים שוב')}else if(!room.aim())tell('הטלפון לא נותן כיוון');show()};
 const text='לחיים! פותחים, משיקים טלפונים, והדג קופץ אליכם';
