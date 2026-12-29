@@ -69,3 +69,7 @@ test('facing is the same upright, tilted and flat, and turning right adds degree
  for(const beta of[5,45,90,110]){assert.ok(Math.abs(turn(facing(0,beta,0)))<1,'beta '+beta);assert.ok(Math.abs(turn(facing(330,beta,0)-30))<1)}
  assert.ok(Math.abs(turn(facing(90,45,0)+90))<1);assert.equal(facing(null,1,1),null);
 });
+test('the page asks for scripts of the current release, so a browser cache cannot mix versions',()=>{
+ const read=f=>require('node:fs').readFileSync(__dirname+'/../'+f,'utf8'),release=read('sw.js').match(/mobile-(\d+)/)[1],scripts=[...read('cheers.html').matchAll(/src="[^"?]+\.js(?:\?v=(\d+))?"/g)];
+ assert.equal(scripts.length,4);for(const s of scripts)assert.equal(s[1],release);
+});
