@@ -1,5 +1,5 @@
 (()=>{
-const $=id=>document.getElementById(id),{Room,Relay,hitMeter,qr,rand,validCode}=Cheers;
+const $=id=>document.getElementById(id),{Room,Relay,hitMeter,facing,qr,rand,validCode}=Cheers;
 const joining=validCode(location.hash.slice(1));
 const code=joining?location.hash.slice(1):rand(12),store='emil.cheers.'+code;
 let saved=null;try{saved=JSON.parse(sessionStorage.getItem(store))}catch{}
@@ -21,7 +21,7 @@ function splash(x,power){
  for(let i=0;i<power*26;i++)bubbles.push({x:x+(Math.random()-.5)*G.s*.5,y:surface(x)+10+Math.random()*H*.26*power,r:1+Math.random()**3*7,kind:2,w:Math.random()*7});
 }
 function aim(x,y){const r=G.half-G.s*.52;fish.tx=x??G.cx+(Math.random()<.5?-1:1)*r*(.35+Math.random()*.65);fish.ty=y??H*(.38+Math.random()*.42);fish.next=time+1.6+Math.random()*3}
-function leap(){if(!fish.on)return;fish.mode='out';fish.t=0;fish.sx=fish.x;fish.sy=fish.y;fish.wet=true}
+function leap(high){if(!fish.on)return;fish.mode='out';fish.high=high;fish.t=0;fish.sx=fish.x;fish.sy=fish.y;fish.wet=true}
 function drop(){fish.on=true;fish.mode='in';fish.t=0;fish.x=G.cx+(Math.random()-.5)*G.half*.3;fish.y=-G.s*.7;fish.vy=H*.3;fish.vx=0;fish.wet=false;fish.dir=Math.random()<.5?-1:1;fish.face=fish.dir}
 function step(dt){
  time+=dt;ring=Math.max(0,ring-dt*2.2);tilt+=(tiltTo-tilt)*Math.min(1,dt*5);
@@ -64,7 +64,11 @@ function frame(t){
 }
 try{view=CheersScene.create(cv)}catch(e){console.error(e);$('intro').textContent='הטלפון הזה לא מצליח להציג את המשחק. כדאי לעדכן את הדפדפן.'}
 addEventListener('resize',size);size();fish.on=!joining;if(view)requestAnimationFrame(frame);
-cv.addEventListener('pointerdown',e=>{if(fish.mode==='swim'&&e.clientY>surface(e.clientX))aim(e.clientX,e.clientY)});
+// a tap calls the fish; a quick swipe up throws it the way the phone points
+let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:e.timeStamp};if(fish.mode==='swim'&&e.clientY>surface(e.clientX))aim(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(!down||!room)return;const dy=down.y-e.clientY,dt=Math.max(1,e.timeStamp-down.t);if(dy>60&&dy>Math.abs(e.clientX-down.x)&&dy/dt>.3&&fish.mode==='swim'&&fish.on)room.throwFish();down=null});
+addEventListener('pointercancel',()=>down=null);
 
 /* ---- sound: glass partials, and noise with bubbles for water ---- */
 let ac=null,noise=null;
@@ -77,6 +81,7 @@ function clink(){
  ring=1;for(let i=0;i<COLS;i++)vel[i]+=Math.sin(i*.9)*150;try{navigator.vibrate?.(60)}catch{}
  if(!ac)return;hiss(0,.025,.3,6000,4000);for(const[f,v,l]of[[1480,.1,1.1],[2217,.16,1.5],[2229,.1,1.4],[3790,.09,.9],[5630,.06,.55],[7840,.035,.3]])tone(f*(1+(Math.random()-.5)*.012),0,l,v);
 }
+function whoosh(){if(ac)hiss(0,.55,.16,500,2400)}
 function plop(p){if(!ac)return;hiss(0,.5,.5*p,900,2600);hiss(.05,.9,.16*p,3200,1200);tone(170,0,.13,.5*p,420);for(let i=0;i<9;i++){const f=380+Math.random()*900;tone(f,.09+Math.random()*.6,.04+Math.random()*.06,.09*p,f*1.7)}}
 
 /* ---- words on screen ---- */
@@ -84,10 +89,22 @@ function show(){
  const alone=!together;
  $('invite').hidden=!room||!alone||joining||full;
  $('tap').hidden=!room||alone;
- $('count').hidden=!room?.n;if(room?.n)$('count').textContent=room.n===1?'לחיים אחד':room.n+' לחיים';
- $('say').textContent=!room?'':full&&alone?'כבר יש שניים בחדר הזה.':!online?'מתחברים…':alone?(joining?'מחכים לכוס השנייה…':''):flash||(room.mineNow?'הדג אצלכם. משיקים!':'הדג בכוס השנייה. משיקים!');
+ const many=(n,one,more)=>n?[n===1?one:n+' '+more]:[],score=room?[...many(room.n,'לחיים אחד','לחיים'),...many(room.c,'תפיסה אחת','תפיסות')].join(' · '):'';
+ $('count').hidden=!score;$('count').textContent=score;
+ const ready=room&&room.off!==null,sense=room&&room.dir!==null;
+ $('aim').hidden=alone||!sense||!!room?.flight;$('aim').textContent=ready?'כיוון מחדש':'מצב זריקה';$('aim').classList.toggle('small',!!ready);
+ $('radar').hidden=alone||!ready;
+ $('say').textContent=!room?'':full&&alone?'כבר יש שניים בחדר הזה.':!online?'מתחברים…':alone?(joining?'מחכים לכוס השנייה…':''):flash||(room.flight?'הדג באוויר…':room.coming?'הדג בדרך! פונים אל החבר':room.myAim?'מחכים שגם החבר ילחץ…':room.theirAim?'החבר מוכן. מכוונים אליו את גב הטלפון ולוחצים':ready?(room.mineNow?'מכוונים אל החבר ומחליקים למעלה':'פונים אל החבר כדי לתפוס'):room.mineNow?'הדג אצלכם. משיקים!':'הדג בכוס השנייה. משיקים!');
 }
 let flashTimer;function tell(text){flash=text;show();clearTimeout(flashTimer);flashTimer=setTimeout(()=>{flash='';show()},2200)}
+
+/* ---- where the friend is: a mark that slides along the top, in line when it is in the middle ---- */
+function radar(){
+ const e=room?.error(room.coming?.h);if(e===null||e===undefined||$('radar').hidden)return;
+ const on=Math.abs(e)<=Cheers.TOL,x=Math.max(-1,Math.min(1,-e/70));
+ $('radar').classList.toggle('on',on);$('mark').style.transform=`translateX(${x*($('radar').clientWidth/2-26)}px)`;
+ $('mark').textContent=Math.abs(e)>70?(e>0?'◀':'▶'):room.coming?'🐟':'🙋';
+}
 
 /* ---- phone movement ---- */
 function listen(){
@@ -102,6 +119,14 @@ function listen(){
   if(s>=Cheers.LOW)room.bump(s);
  });
 }
+function watch(){
+ let had=false;
+ addEventListener('deviceorientation',e=>{
+  const h=facing(e.alpha,e.beta,e.gamma,screen.orientation?.angle??window.orientation??0);if(h===null)return;
+  room.face(h);if(!had){had=true;show()}
+ });
+ const loop=()=>{radar();requestAnimationFrame(loop)};loop();
+}
 let lock;async function awake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
 
 /* ---- start ---- */
@@ -112,27 +137,34 @@ $('go').onclick=async()=>{
  $('go').disabled=true;
  try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
  // must be asked from a tap on iPhone; without it the button on screen still works
- try{await window.DeviceMotionEvent?.requestPermission?.()}catch{}
+ await Promise.allSettled([window.DeviceMotionEvent,window.DeviceOrientationEvent].map(async E=>E?.requestPermission?.()));
  awake();history.replaceState(null,'','#'+code);
  let on=()=>{};const state=ok=>{online=ok;if(ok)room?.hi();show()};
  relay=window.__relay?window.__relay(code,m=>on(m),state):new Relay(BG_JOURNAL_CONFIG,code,m=>on(m),state);
  room=new Room(relay,{
   peer(yes){together=yes;if(yes)full=false;else tell('');keep();show()},
   leap(){clink();leap();keep();tell('לחיים!')},
-  arrive(n,why){keep();if(why==='clink'){clink();setTimeout(drop,260);tell('לחיים! הדג אצלכם')}else if(!fish.on){drop();show()}},
-  gone(){fish.on=false;fish.mode='swim';keep();show()},
+  aim(){show();if(room.off!==null)tell('מכוונים! עכשיו אפשר לזרוק')},
+  thrown(){whoosh();leap(true);show()},
+  incoming(){whoosh();try{navigator.vibrate?.([40,60,40])}catch{}show()},
+  landed(){ring=1;keep();tell('בול! נפל לחבר בכוס')},
+  miss(side,back){const where=side>0?'הדג עף ימינה מהחבר':side<0?'הדג עף שמאלה מהחבר':'הדג לא הגיע';
+   if(back){fish.on=false;fish.mode='swim';drop();tell(where+' וחזר אליכם')}else tell('פספוס! הדג חזר לזורק')},
+  arrive(n,why){keep();if(why==='catch'){drop();ring=1;tell('תפסתם!')}else if(why==='clink'){clink();setTimeout(drop,260);tell('לחיים! הדג אצלכם')}else if(!fish.on){drop();show()}},
+  gone(){if(fish.mode==='out')return;fish.on=false;fish.mode='swim';keep();show()},
   full(){full=true;show()}
  },{host:!joining,saved});
  on=m=>{room.recv(m);keep()};fish.on=room.mineNow;keep();
- listen();setInterval(()=>room.tick(),500);room.hi();
+ listen();watch();setInterval(()=>room.tick(),120);room.hi();
  $('start').hidden=true;show();
 };
 $('tap').onclick=()=>room.bump(Cheers.HIGH+1);
+$('aim').onclick=()=>{if(room.off!==null){room.unaim(true);tell('מכוונים אל החבר את גב הטלפון ולוחצים שוב')}else if(!room.aim())tell('הטלפון לא נותן כיוון');show()};
 const text='לחיים! פותחים, משיקים טלפונים, והדג קופץ אליכם';
 $('share').onclick=async()=>{if(navigator.share)try{await navigator.share({title:'לחיים!',text,url:link});return}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(text+'\n'+link),'_blank','noopener')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('copy').textContent='הלינק הועתק'}catch{prompt('הלינק:',link)}setTimeout(()=>$('copy').textContent='העתקת לינק',2000)};
 {const m=qr(link),c=$('qr');if(m){const k=6,q=4;c.width=c.height=(m.length+q*2)*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';m.forEach((r,i)=>r.forEach((b,j)=>b&&x.fillRect((j+q)*k,(i+q)*k,k,k)))}else c.hidden=true}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;ac?.resume();if(room){awake();relay.wake?.();room.hi()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;ac?.resume();if(room){room.unaim(true);awake();relay.wake?.();room.hi()}});
 addEventListener('pagehide',()=>{if(room){keep();room.leave()}});
 addEventListener('pageshow',e=>{if(e.persisted&&room){relay.wake?.();room.hi()}});
 addEventListener('hashchange',()=>location.reload());

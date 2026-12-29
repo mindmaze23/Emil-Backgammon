@@ -30,6 +30,13 @@ h1{margin:0 0 6px;font-size:44px;line-height:1.1;color:#ffdb9e}
 #say:empty{display:none}
 #tap{pointer-events:auto;min-height:52px;padding:0 34px;border:0;border-radius:26px;background:#f5c784;color:#251d18;font-size:19px;box-shadow:0 5px 0 #a8763a}
 #tap:active{transform:translateY(4px);box-shadow:0 1px 0 #a8763a}
+#keys{display:flex;gap:10px;align-items:center;pointer-events:auto}
+#aim{min-height:52px;padding:0 22px;border:0;border-radius:26px;background:#0f2f38;color:#ffdb9e;font-size:17px}
+#aim.small{min-height:44px;padding:0 16px;font-size:14px}
+#radar{position:fixed;z-index:2;top:calc(max(10px,env(safe-area-inset-top)) + 56px);left:0;right:0;margin:auto;width:min(86vw,360px);height:48px;border-radius:24px;background:#0b2229b8;pointer-events:none;direction:ltr}
+#radar i{position:absolute;inset:4px calc(50% - 24px);border:2px dashed #ffdb9e;border-radius:20px}
+#radar b{position:absolute;left:calc(50% - 22px);top:4px;width:44px;height:40px;display:grid;place-items:center;font-size:25px}
+#radar.on{background:#1c7a4ed9}#radar.on i{border-style:solid;border-color:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -41,6 +48,7 @@ h1{margin:0 0 6px;font-size:44px;line-height:1.1;color:#ffdb9e}
 <section id="start" class="card"><h1>לחיים!</h1><p id="intro"></p><button class="gold" id="go"></button></section>
 <section id="invite" class="card" hidden><canvas id="qr" role="img" aria-label="קוד QR לכניסה מהטלפון השני"></canvas><p>סורקים מהטלפון השני, או שולחים לו לינק.</p><button class="gold" id="share">שליחת לינק</button><button class="plain" id="copy">העתקת לינק</button></section>
 </main>
-<div id="foot"><p id="say" role="status"></p><button id="tap" hidden>לחיים!</button></div>
+<div id="foot"><p id="say" role="status"></p><div id="keys"><button id="aim" hidden></button><button id="tap" hidden>לחיים!</button></div></div>
+<div id="radar" aria-hidden="true" hidden><i></i><b id="mark"></b></div>
 <script src="bg-journal-config.js"></script><script src="cheers-core.js"></script><script src="cheers-scene.js"></script><script src="cheers.js"></script>
 </body></html>

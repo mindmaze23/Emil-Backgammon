@@ -84,3 +84,9 @@ highest version number wins, so both sides agree after a reload or a lost messag
 Phones without motion access use the on-screen button, pressed on both sides.
 The picture is drawn by `cheers/scene.js` (Three.js: a modelled goldfish, refraction,
 caustics, drops). Rebuild `cheers-scene.js` with `(cd parkour && npm ci) && node cheers/build.mjs`.
+
+Throwing: both players point the backs of their phones at each other and press once.
+That relates the two orientation sensors (no compass, Bluetooth or location is used).
+A swipe up throws; 1.5 seconds later the catcher's phone checks that the two phones
+face each other within 22 degrees. If not, the fish returns to the thrower. Distance
+is not measured, and a catcher who turns away counts as out of place.
